@@ -218,7 +218,7 @@ function Graph(el, nodes, edges, labels = {}) {
     const d = document.createElement('div'); d.className = 'gn ' + (cls || '');
     Object.assign(d.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
     const icon = nodes[id][7];
-    d.innerHTML = icon ? `<img src="${ICONS[icon]}" alt=""><div><b>${t}</b>` + (sub ? `<span>${sub}</span>` : '') + '</div>' : `<b>${t}</b>` + (sub ? `<span>${sub}</span>` : '');
+    d.innerHTML = icon ? `<img src="${ICONS[icon]}" alt="" data-k="${icon}"><div><b>${t}</b>` + (sub ? `<span>${sub}</span>` : '') + '</div>' : `<b>${t}</b>` + (sub ? `<span>${sub}</span>` : '');
     if (icon) d.classList.add('ic'); el.appendChild(d); N[id] = { d, x, y, w, h, base: (cls || '') + (icon ? ' ic' : '') };
   }
   const geo = (a, b, force) => {

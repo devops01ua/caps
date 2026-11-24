@@ -22,7 +22,7 @@ Ask, or restate and confirm, these things:
 - the language;
 - how much internal detail it may show (hostnames, account ids, ticket keys), and whether it will be shared by link.
 
-Developer audience: 7-9 slides told from the developer's daily actions, no operations jargon, no inventories (those go in a separate document).
+Developer audience: 7-9 slides told from the developer's daily actions, no operations jargon, no inventories (those go in a separate document). Ask of every card and sentence: "does a developer need this to act?" Operations-side mechanics (service quotas, pattern-matching tricks, how a rule is wired) go to the notes.
 
 A deck grows with follow-up requests, so check that each addition still belongs in it.
 
@@ -62,6 +62,13 @@ Layout that fits:
   5. The problem found on the way.
   6. The result before and after.
   7. "Thanks to what" as 3-4 cards.
+- **Agreement decks** (a list, a rule or a rollout the room must sign off):
+  1. Where the thing sits and what it does, as a diagram.
+  2. How it decides, on real requests: one that passes, ones that fail and why.
+  3. The exceptions found so far, as a timeline with the outcome of each.
+  4. The fresh data and exactly how it was collected (source, time window, threshold, volume).
+  5. The state of the list by owner, with every status the source has (confirmed, unconfirmed, new, needs a decision). Re-read the source just before building; a missing status category is the first thing the audience notices.
+  6. Last slide: **Action items**, written as neutral actions ("Agree the validation deadline", "Name the owners of ..."), never "Question for <name>", even when one person decides. An open question for the room is an item too; keep your own proposals for it in the notes so the room answers first. Include the standing rule the teams must follow after the meeting (e.g. "a new endpoint with a large payload needs a ticket to the platform team before release").
 
 ## Engines
 | Engine | Use for | State per step |
@@ -82,14 +89,17 @@ Graph rules:
 - An edge `'a>b~v'` or `'a>b~h'` forces the route. Without it the route is horizontal only when the boxes do not overlap in x. Force it when a curve would cross a box.
 - A point label that collides with a neighbour in MeaningMap: give it label side `'r'`, or move the point.
 
-## Cloud icons
-For AWS diagrams, use the official AWS Architecture Icons, not hand-drawn shapes.
-1. Download the current "Icon package" zip from aws.amazon.com/architecture/icons into its own empty folder and unzip it.
+## Cloud icons and vendor logos
+For AWS diagrams, use the official AWS Architecture Icons, not hand-drawn shapes, and put them in the **first** version: every service, resource, client and vendor box gets its icon, and the title slide carries the main logos. Audiences notice their absence.
+1. Download the current "Icon package" zip from aws.amazon.com/architecture/icons into its own empty folder and unzip it. A package left in an old temp folder may have been emptied by cleanup, so check the file count before relying on it.
 2. Build the icon map: `python3 -I aws_icons.py <pkg> lambda=Architecture-Service-Icons_*/Arch_Compute/48/Arch_AWS-Lambda_48.svg ...`
 3. Replace `const ICONS = {}` with the output. A Graph node takes the key as its 8th field.
 4. Group boxes (AWS Cloud, Region, Account) are `.grp` divs with the group icon, coloured as in the package: Cloud `#232F3E` solid, Region `#00A4A6` dashed, Account `#E7157B` solid.
 
-Keep the icon package out of any repository you publish; generate the map per deck.
+5. Useful general icons: `Res_General-Icons/Res_48_Light/Res_Mobile-client`, `Res_Client`, `Res_Internet`, `Res_User`.
+6. **Vendor logos** (a CDN, a SaaS, a git host): take the SVG the vendor's own site uses, check it for `<script` and `onload`, and inline it through `aws_icons.py`. Render it once on the light stage first: a "light" logo variant is meant for dark backgrounds and disappears on white. A wordmark is wide, so size it separately (the engine puts `data-k="<key>"` on the img, e.g. `.gn.ic img[data-k="vendor"]{width:92px;height:auto}`) and leave the node title empty.
+
+Keep the icon package and vendor logos out of any repository you publish; generate the map per deck.
 
 ## Numbers
 - **Source:** every figure comes from a live read, an export, or a run made for this deck, and the notes name the source and date. An estimate is labelled "estimate" on the slide.
@@ -99,12 +109,12 @@ Keep the icon package out of any repository you publish; generate the map per de
   2. Update them in one pass.
 
 ## Text
-- **Plain-language pass:** before shipping, reread the narration for AI-sounding patterns. If a humanizer-style skill is installed, run it on the deck text. The usual hits:
+- **Plain-language pass:** before the **first** publish, not later on request, reread the narration for AI-sounding patterns. If a humanizer-style skill is installed, run it on the deck text. The usual hits:
   - "not X but Y" contrasts;
   - one-line closers that repeat the slide title;
-  - bold scattered through sentences;
+  - bold on whole sentences, or on several phrases in one step;
   - "That is the real win" style endings.
-- **Bold:** only in titles, tiles and card headings, never inside narration sentences.
+- **Bold:** the main thought should be visible at a glance. Bold one key phrase in every narration step and every card text, plus titles, tiles and card headings. One phrase per step, not whole sentences; style it as `.narr .t b{font-weight:700;color:var(--ink)}` and `.ask span b{display:inline;font:inherit;font-weight:700}` so it does not pick up block or accent styles.
 - **Terms:** in a non-English deck, keep technical terms in English and explain each once.
 
 ## Look
@@ -124,8 +134,10 @@ Keep the icon package out of any repository you publish; generate the map per de
 For a recorded deck: keyboard only, `cursor:none`, no click targets, and the bottom-right corner left empty for a face cam.
 
 ## Ship
-1. **Back up first.** Before big edits, copy the file as `deck.vNN-before-<what>.html`.
-2. **Check every slide.** Run `bash check_deck.sh deck.html <out dir>` and read every PNG. Look for:
+0. **Before the first publish, check:** one bold key phrase per step; icons and logos on every service and vendor box; every slide passes "does this audience need it?"; the last slide is action items; the plain-language pass is done.
+1. **Build from parts** once the deck has more than a few slides: `css-base.css` (from the example), `custom.css`, `body.html`, `engine.js`, `icons.js`, `render.js`, `nav.js`, and a small script that concatenates them into `deck.html`. Cut the engine and navigation out of the example by searching for their markers, not by line numbers, and syntax-check the built script (`node -e "new Function(js)"`) before taking screenshots. Do not name a custom class `big`: the example CSS has `.big{color:var(--muted)}`, which greys out everything inside.
+2. **Back up first.** Before big edits, copy the file as `deck.vNN-before-<what>.html`.
+3. **Check every slide.** Run `bash check_deck.sh deck.html <out dir>` and read every PNG. Look for:
    - the h2 over the `.uc` line;
    - text past the narration strip;
    - labels on top of each other;
@@ -133,8 +145,8 @@ For a recorded deck: keyboard only, `cursor:none`, no click targets, and the bot
    - truncated `.uc` lines.
 
    Headless capture can show the step before the one asked for. The printed counter from the DOM dump is the truth.
-3. **Publish** the single HTML file wherever the audience reads it. For a page that is already shared, every update is visible at once: say so before editing, and list what changed.
-4. **Links.** After inserting a slide, say that the `#sN` links have shifted.
+4. **Publish** the single HTML file wherever the audience reads it. For a page that is already shared, every update is visible at once: say so before editing, and list what changed.
+5. **Links.** After inserting a slide, say that the `#sN` links have shifted.
 
 ## Common mistakes
 | Mistake | Fix |
@@ -148,6 +160,11 @@ For a recorded deck: keyboard only, `cursor:none`, no click targets, and the bot
 | Price or count from memory | Price list or live read, date in the notes |
 | "not built yet" left after the thing shipped | Search for stale words on every state change |
 | Hand-drawn cloud boxes | `aws_icons.py` with the official package |
-| AI-sounding narration, bold everywhere | Plain-language pass, bold only in headings |
+| AI-sounding narration | Plain-language pass before the first publish |
+| Main thoughts not bold | One bold key phrase per narration step and card |
+| No icons or vendor logos in the first version | Icons on every service and vendor box from the start |
+| Operations internals on a developer slide | Move them to the notes |
+| "Question for <name>" on the last slide | Neutral action items |
+| A status category of the source list left out | Re-read the source, show every status |
 | Counter "wrong" in a screenshot | Read the DOM dump line from `check_deck.sh` |
 | Demo in a separate page | Interactive demo slides inside the same deck |
