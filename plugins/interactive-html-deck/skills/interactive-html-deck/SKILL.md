@@ -92,7 +92,7 @@ Graph rules:
 ## Icons and logos
 Diagrams use the official icons of whatever they show, not hand-drawn shapes, and the **first** version already has them: every service, resource, client and vendor box gets its icon, and the title slide carries the main logos. Audiences notice their absence. Ask which platforms the deck covers if it is not obvious.
 
-**Where to get them** (download each set yourself into its own empty folder, under its own terms; never commit them to a repository you publish):
+**Where to get them** (download each set yourself into its own empty folder, under its own terms; do not commit the icon package itself to a repository you publish, only finished diagrams where the provider's terms allow it - AWS allows its icons in architecture diagrams and presentations):
 
 | Subject | Official source |
 |---|---|
@@ -137,7 +137,13 @@ Steps:
   - ink `#0f1726`, accent blue `#1d5bd6`;
   - amber `#c05a00` for warnings, red `#c62828` for errors, green `#11804a` for OK.
 - **No dark theme:** dark slides wash out on projectors and in screen shares.
-- **Type:** h1 54-56px, h2 30px, body 20-23px, mono for names.
+- **Type scale** (px on the 1280x720 stage; a 1080p full screen shows 1.5x):
+  - h1 54-56, line-height 1.08; h2 30, line-height 1.18, at most 2 lines;
+  - narration and body 20-22, line-height 1.45; scenario line 18;
+  - card text 16-17, line-height 1.4-1.45;
+  - floor: **nothing on the stage under 15px** (diagram subtitles, edge labels, legends, list tags). If a label does not fit at 15px, shorten it or widen the box; do not shrink the font.
+- **Fonts:** one sans for text (Onest) and one mono for names (JetBrains Mono), loaded with `display=swap` and only the weights used (400, 500, 600, 700; mono 400, 600). Preconnect both `fonts.googleapis.com` and `fonts.gstatic.com` (`crossorigin`). Keep a system fallback in the stack so the deck works offline.
+- **Text rendering:** `text-wrap:balance` on headings, `text-wrap:pretty` on body text, `font-variant-numeric:tabular-nums` on counters, tiles and bar values so numbers do not jump between steps, `font-synthesis:none`.
 
 ## Controls
 - → / Space / PageDown / Enter / click: next step. ← / PageUp: back. Home and End.
@@ -170,6 +176,7 @@ For a recorded deck: keyboard only, `cursor:none`, no click targets, and the bot
 | Scenario revealed step by step | Scenario line always visible under the title |
 | Renderer mutates the previous state | Rebuild the whole state for step k |
 | Two-line h2 at 34px or two-line `.uc` overlaps the stage | h2 30px, `.uc` one line, layout table above |
+| 12-13px labels nobody at the back can read | 15px floor; shorten the label instead |
 | Notes hidden in a deck read alone | `body.shownotes` by default |
 | Price or count from memory | Price list or live read, date in the notes |
 | "not built yet" left after the thing shipped | Search for stale words on every state change |

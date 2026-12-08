@@ -4,7 +4,7 @@ A Claude Code plugin with one skill, `interactive-html-deck`. It teaches Claude 
 
 Each deck is a fixed 16:9 stage (1280x720, scaled to the window). Slides build in steps, and diagrams move between steps: packets travel along the edges of an architecture graph, pods move between nodes, points settle on a "map of meaning", ranked lists merge, and bars grow from before to after. Every slide has one message, a one-line scenario under the title, a narration strip that changes with each step, and speaker notes. A deck meant to be read alone opens with the notes visible.
 
-Live demo: https://devops01ua.github.io/caps/ - arrow keys or click to step, N for notes.
+Live demo: https://devops01ua.github.io/caps/ - arrow keys or click to step, N for notes. It is built from `example.html` and `template.html` by `docs/build.py`; slide 3 shows an architecture graph with official AWS Architecture Icons.
 
 ## Install
 
@@ -34,7 +34,7 @@ Nothing runs on its own. The skill has no hooks, MCP servers or network calls.
 - `check_deck.sh` starts a local headless Chrome (path in `CHROME`, macOS default otherwise) on a local file and writes PNG screenshots to the folder you pass.
 - The HTML files load two fonts from Google Fonts (Onest, JetBrains Mono). Remove the `<link>` tags to work fully offline; the system font fallback is defined.
 
-No icons or logos are included. Download the sets you need under their own terms:
+The plugin ships no icon files. The demo page inlines AWS Architecture Icons in its diagram, which AWS allows ("We allow customers and partners to use these toolkits and assets to create architecture diagrams"). Download the sets you need under their own terms:
 
 - AWS: https://aws.amazon.com/architecture/icons/
 - Microsoft Azure: https://learn.microsoft.com/azure/architecture/icons/
