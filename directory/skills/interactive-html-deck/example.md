@@ -1,3 +1,10 @@
+# example.md
+
+A 6-slide example deck with the Graph, MeaningMap, Lists, Terminal and bar engines. Every number and every line of output in it is illustrative.
+
+Copy everything inside the fenced block into a new `.html` file; the block is the complete page.
+
+```html
 <!doctype html>
 <html lang="en">
 <head>
@@ -560,3 +567,4 @@ if (new URLSearchParams(location.search).has('print')) printAll(); // headless -
 </script>
 </body>
 </html>
+```

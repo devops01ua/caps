@@ -38,10 +38,10 @@ Then ask Claude for a deck, a briefing or an "explain it in simple words" piece.
 | File | Purpose |
 |---|---|
 | `skills/interactive-html-deck/SKILL.md` | The method: intake questions, slide recipe, story order, engines, numbers, text, look, controls and the checks before publishing |
-| `template.html` | The stage, the controls and the engine for objects moving between boxes |
-| `example.html` | A 6-slide example with the graph, map of meaning, lists, terminal and bar engines |
+| `template.md` | The starting HTML page in one fenced block: the stage, the controls and the engine for objects moving between boxes |
+| `example.md` | The HTML page of a 6-slide example, in one fenced block, with the graph, map of meaning, lists, terminal and bar engines |
 
-Open `example.html` in a browser: arrow keys, click or swipe to step, N for notes, F for full screen, Ctrl+P for a PDF with one page per slide.
+The plugin holds only Markdown: the directory does not take HTML or scripts from unverified publishers, so each page sits in a fenced block that Claude copies into an `.html` file. To try the example yourself, copy the block from `example.md` into `example.html` and open it in a browser: arrow keys, click or swipe to step, N for notes, F for full screen, Ctrl+P for a PDF with one page per slide.
 
 ## Lite and full
 

@@ -9,8 +9,8 @@ description: Use when asked for an interactive presentation, a deck, slides, a t
 A deck here is a fixed 16:9 stage (1280x720, scaled to the window) with step builds and diagrams that move. It is not a scrolling page with cards, buttons and forms: audiences read that as a web page, not a presentation. The result is one self-contained HTML file with no build step.
 
 Files next to this one:
-- `template.html`: the stage, the controls and the Sim engine for "objects in boxes" (pods on nodes, jobs on workers).
-- `example.html`: a 6-slide deck with the other engines (Graph, MeaningMap, Lists, Terminal, bars) and notes open by default. Copy its `<style>` and the engine part of its `<script>`; replace the slides and the `R` renderers.
+- `template.md`: the HTML page in one fenced block (copy the block into `deck.html`): the stage, the controls and the Sim engine for "objects in boxes" (pods on nodes, jobs on workers).
+- `example.md`: the HTML page in one fenced block: a 6-slide deck with the other engines (Graph, MeaningMap, Lists, Terminal, bars) and notes open by default. Copy its `<style>` and the engine part of its `<script>`; replace the slides and the `R` renderers.
 - The full plugin (https://github.com/devops01ua/caps/tree/main/plugins/interactive-html-deck) adds `icons.py`, which builds the icon map below, and `check_deck.sh`, which runs the slide check below. This lite version ships no scripts, so you do both steps directly.
 
 ## Before building
@@ -74,12 +74,12 @@ Layout that fits:
 ## Engines
 | Engine | Use for | State per step |
 |---|---|---|
-| Sim (`template.html`) | objects moving between boxes | `[[box, label, cls, ['item:st<from']]]` |
-| Graph (`example.html`) | architecture, flows, timelines | `{on, hi, ok, bad, warn, dim, e, f, fb}`; nodes `[x,y,w,h,title,sub,cls,iconKey]` |
-| MeaningMap (`example.html`) | "points close by meaning" (embeddings, clusters) | `{on, cls, at: {id:[x,y]}, lines: [[a,b,cls]]}` |
-| Lists (`example.html`) | rankings merging, items moving between columns | `{id: [col, row, cls]}` |
+| Sim (`template.md`) | objects moving between boxes | `[[box, label, cls, ['item:st<from']]]` |
+| Graph (`example.md`) | architecture, flows, timelines | `{on, hi, ok, bad, warn, dim, e, f, fb}`; nodes `[x,y,w,h,title,sub,cls,iconKey]` |
+| MeaningMap (`example.md`) | "points close by meaning" (embeddings, clusters) | `{on, cls, at: {id:[x,y]}, lines: [[a,b,cls]]}` |
+| Lists (`example.md`) | rankings merging, items moving between columns | `{id: [col, row, cls]}` |
 | bars | before/after numbers | grow `width` on entry, reset on leave |
-| Terminal (`example.html`) | a command and its output: a CLI, a script, an agent's tool calls | `[{k, m, lines: [[cls, text]], hl, clear}]`; step k shows every line up to k |
+| Terminal (`example.md`) | a command and its output: a CLI, a script, an agent's tool calls | `[{k, m, lines: [[cls, text]], hl, clear}]`; step k shows every line up to k |
 
 Sim rules:
 - Positions are states. A step says where every object is, and CSS transitions on `transform` move them (0.6-0.7 s, `cubic-bezier(.3,.7,.2,1)`).

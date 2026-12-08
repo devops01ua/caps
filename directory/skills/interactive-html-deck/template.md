@@ -1,3 +1,10 @@
+# template.md
+
+The starting point of every deck: the stage, the controls and the Sim engine (objects moving between boxes).
+
+Copy everything inside the fenced block into a new `.html` file; the block is the complete page.
+
+```html
 <!doctype html>
 <html lang="en">
 <head>
@@ -231,3 +238,4 @@ if (new URLSearchParams(location.search).has('print')) printAll(); // headless -
 </script>
 </body>
 </html>
+```
