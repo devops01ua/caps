@@ -47,6 +47,8 @@ Layout that fits:
 | stage | top 210px, 1152 x 340 |
 | `.narr` | top 562px |
 
+**Title slide:** the title, one sentence under it, then up to six short chips (two or three words each) for what the deck covers, and at most one call-to-action card (an install command, a link, a date). Never a paragraph that lists things: if the sentence has a comma-separated list, the list goes into chips. Everything on the left stays inside its column; the right half holds one small diagram or the main logo.
+
 ## Story order
 - **Problem decks:**
   1. The problem, on a live example from real data.

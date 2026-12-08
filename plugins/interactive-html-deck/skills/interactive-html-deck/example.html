@@ -58,7 +58,7 @@ code{font-family:var(--f-mono);font-size:.88em;background:var(--surface-2);paddi
 .g path.e.on{stroke-dashoffset:0}
 .g path.e.hot{stroke:var(--accent);stroke-width:3}
 .g path.e.bad{stroke:var(--bad);stroke-width:3}
-.gn{position:absolute;border:2px solid var(--line);border-radius:12px;background:var(--surface);padding:7px 12px;opacity:0;transform:translateY(10px) scale(.97);transition:opacity .5s,transform .6s cubic-bezier(.3,.7,.2,1),border-color .35s,background .35s}
+.gn{position:absolute;display:flex;flex-direction:column;justify-content:center;border:2px solid var(--line);border-radius:12px;background:var(--surface);padding:7px 12px;opacity:0;transform:translateY(10px) scale(.97);transition:opacity .5s,transform .6s cubic-bezier(.3,.7,.2,1),border-color .35s,background .35s}
 .gn.on{opacity:1;transform:none}
 .gn b{display:block;font:600 16px/1.25 var(--f-mono)}
 .gn span{display:block;font:15px/1.3 var(--f-body);color:var(--muted);margin-top:3px}
@@ -67,7 +67,7 @@ code{font-family:var(--f-mono);font-size:.88em;background:var(--surface-2);paddi
 .gn.bad{border-color:var(--bad);background:var(--bad-soft)} .gn.bad b{color:var(--bad)}
 .gn.warn{border-color:var(--amber);background:var(--amber-soft)} .gn.warn b{color:var(--amber)}
 .gn.on.dim{opacity:.32}
-.gn.ic{display:flex;gap:10px;align-items:center;padding:7px 10px}
+.gn.ic{flex-direction:row;justify-content:flex-start;gap:10px;align-items:center;padding:7px 10px}
 .gn.ic img{width:40px;height:40px;flex:none}
 .gn.ic b{font-size:15px} .gn.ic span{font-size:15px}
 .grp{position:absolute;border:2px solid;font:600 12.5px var(--f-body);padding:0}
@@ -142,6 +142,18 @@ pre.entry .ln.k0{opacity:1}
 .li.on{opacity:1} .li i{font:500 15px var(--f-body);font-style:normal;color:var(--muted)}
 .li.ok{background:var(--ok-soft);color:var(--ok)} .li.gone{opacity:0}
 
+/* title slide: a one-sentence subtitle, short feature chips, one call-to-action card; no paragraph lists */
+.sub{font:22px/1.45 var(--f-body);color:var(--muted);margin-top:20px;max-width:560px;text-wrap:pretty}
+.sub b{font-weight:700;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;max-width:580px}
+.chips span{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font:600 16px var(--f-body)}
+.chips span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.cta{position:absolute;left:64px;width:580px;border-radius:14px;background:var(--accent-soft);padding:14px 18px}
+.cta .lab{font:600 15px var(--f-body);color:var(--accent)}
+.cta code{display:block;margin-top:6px;background:none;padding:0;font:600 16px/1.5 var(--f-mono);color:var(--ink)}
+.cta a{display:inline-block;margin-top:8px;font:600 16px var(--f-mono);color:var(--accent);text-decoration:none}
+.cta a:hover,.cta a:focus-visible{text-decoration:underline}
+
 /* terminal: a command and its output, step by step; real output only */
 .term{position:absolute;left:64px;top:210px;width:1152px;height:340px;background:#0f1726;border-radius:12px;padding:14px 20px;font:15px/1.55 var(--f-mono);color:#d5deeb;overflow:hidden}
 .term div{white-space:pre;overflow:hidden;text-overflow:ellipsis;min-height:1.55em}
@@ -181,9 +193,10 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
 <section class="slide" data-steps="1" data-id="title">
   <div class="eyebrow" style="margin-top:28px">Example deck · hybrid search</div>
   <h1 style="margin-top:22px;max-width:600px">How hybrid search finds a page</h1>
-  <p class="big" style="margin-top:24px;max-width:560px">A short demo of <b>the engines in this skill</b>: a graph with moving packets, a map of meaning, lists that merge, a terminal and before/after bars. All numbers are illustrative.</p>
+  <p class="sub">A short demo of <b>the engines in this skill</b> on one example: how hybrid search finds a page.</p>
+  <div class="chips"><span>Graph</span><span>Map of meaning</span><span>Lists</span><span>Terminal</span><span>Bars</span></div>
   <div class="g" id="g-title" style="left:690px;top:170px;width:530px;height:400px"></div>
-  <p style="position:absolute;left:64px;bottom:44px;font:15px var(--f-mono);color:var(--muted)">→ / click: next step · ← back · N: notes · F: full screen</p>
+  <p style="position:absolute;left:64px;bottom:44px;font:15px var(--f-mono);color:var(--muted)">→ / click / swipe: next step · ← back · N: notes · F: full screen</p>
   <aside><b>How to read.</b> Each slide builds in steps: right arrow or click. The strip under the diagram explains the step. This yellow panel holds detail and sources. Every number in this example deck is made up for the demo.</aside>
 </section>
 

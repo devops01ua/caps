@@ -51,10 +51,6 @@ s = rep(s, "<title>Hybrid search example</title>",
         '<title>Interactive HTML deck - what the skill builds</title>\n'
         '<meta name="description" content="A live demo of the interactive-html-deck Claude Code skill: a 16:9 HTML stage with step builds and animated diagrams.">')
 s = rep(s, "</style>", sim_css + """
-.links{position:absolute;left:64px;top:440px;display:flex;flex-direction:column;gap:10px;font:16px var(--f-mono)}
-.links a{color:var(--accent);text-decoration:none;font-weight:600}
-.links a:hover,.links a:focus-visible{text-decoration:underline}
-.links code{font-size:15px}
 .ask span b,.ask li b{display:inline;font:inherit;font-weight:700;color:var(--ink)}
 .narr .t b{font-weight:700;color:var(--ink)}
 </style>""")
@@ -64,15 +60,16 @@ s = rep(s, '<div class="eyebrow" style="margin-top:28px">Example deck · hybrid 
         '<div class="eyebrow" style="margin-top:28px">Claude Code skill · interactive-html-deck</div>')
 s = rep(s, '<h1 style="margin-top:22px;max-width:600px">How hybrid search finds a page</h1>',
         '<h1 style="margin-top:22px;max-width:600px">Decks that move, in one HTML file</h1>')
-s = rep(s, 'A short demo of <b>the engines in this skill</b>: a graph with moving packets, a map of meaning, lists that merge, a terminal and before/after bars. All numbers are illustrative.',
-        'Click through <b>what the skill builds</b>: how a deck gets made, a terminal replay, diagrams with official cloud icons, objects moving between boxes, a map of meaning, merging lists and before/after bars. It prints to PDF. Numbers are illustrative.')
+s = rep(s, '<p class="sub">A short demo of <b>the engines in this skill</b> on one example: how hybrid search finds a page.</p>',
+        '<p class="sub">Claude builds presentations that <b>show a process moving</b>, as one HTML file you share by link.</p>')
+s = rep(s, '<div class="chips"><span>Graph</span><span>Map of meaning</span><span>Lists</span><span>Terminal</span><span>Bars</span></div>',
+        '<div class="chips"><span>Animated diagrams</span><span>Official cloud icons</span><span>Terminal replay</span><span>Speaker notes</span><span>Print to PDF</span><span>Every slide checked</span></div>')
 hint = s[s.index('<p style="position:absolute;left:64px;bottom:44px;'):]
 hint = hint[:hint.index('</p>') + 4]
-s = rep(s, "→ / click: next step", "→ / click / swipe: next step")
-hint = hint.replace("→ / click: next step", "→ / click / swipe: next step")
-s = rep(s, hint, '''<div class="links">
+s = rep(s, hint, '''<div class="cta" style="top:458px">
+    <div class="lab">Install in Claude Code</div>
+    <code>/plugin install interactive-html-deck<br>&nbsp;&nbsp;--marketplace devops01ua/caps</code>
     <a href="https://github.com/devops01ua/caps/tree/main/plugins/interactive-html-deck">github.com/devops01ua/caps →</a>
-    <span>Install: <code>/plugin install interactive-html-deck --marketplace devops01ua/caps</code></span>
   </div>
   ''' + hint)
 s = rep(s, "<aside><b>How to read.</b>",
