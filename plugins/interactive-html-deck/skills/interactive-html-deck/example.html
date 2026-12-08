@@ -23,7 +23,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);display:fle
 .bar .sp{flex:1}
 .bar button{font:600 14px var(--f-mono);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:7px;padding:6px 11px;cursor:pointer}
 .prog{position:absolute;left:0;bottom:0;height:4px;background:var(--accent);transition:width .4s}
-.notes{display:none;max-height:24vh;overflow:auto;padding:10px 18px;background:var(--amber-soft);font-size:16px;line-height:1.55;border-top:2px solid var(--amber)}
+.notes{display:none;max-height:30vh;overflow:auto;padding:12px max(20px,calc((100vw - 1100px) / 2));background:var(--amber-soft);font-size:clamp(16px,1.15vw,21px);line-height:1.55;border-top:2px solid var(--amber)}
+.notes p{margin:0 0 .4em} .notes ul,.notes ol{margin:0 0 .4em;padding-left:1.3em} .notes li{margin:.1em 0}
 .notes b{color:var(--amber)}
 body.shownotes .notes{display:block}
 
@@ -41,6 +42,8 @@ code{font-family:var(--f-mono);font-size:.88em;background:var(--surface-2);paddi
 
 .uc{position:absolute;left:64px;right:64px;top:154px;font:500 18px/1.4 var(--f-body);background:var(--accent-soft);border-radius:10px;padding:9px 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .uc b{color:var(--accent)}
+.narr .t b,.big b{font-weight:700;color:var(--ink)}
+.ask span b,.ask li b{display:inline;font:inherit;font-weight:700;color:var(--ink)}
 .simbox{position:absolute;left:64px;top:210px;width:1152px;height:340px}
 .narr{position:absolute;left:64px;right:64px;top:562px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:26px;border-top:2px solid var(--line);padding-top:16px}
 .narr .k{font:600 16px var(--f-body);color:var(--accent);padding-top:3px}
@@ -128,8 +131,8 @@ pre.entry .ln.k0{opacity:1}
 .pt{position:absolute;left:0;top:0;opacity:0;transition:transform .8s cubic-bezier(.3,.7,.2,1),opacity .5s}
 .pt.on{opacity:1}
 .pt i{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:#8a98b0;transition:background .4s,box-shadow .4s}
-.pt b{position:absolute;left:14px;top:-11px;white-space:nowrap;font:500 15px var(--f-body);color:var(--muted)}
-.pt b.r{left:auto;right:14px}
+.pt b{position:absolute;left:20px;top:-11px;white-space:nowrap;font:500 15px var(--f-body);color:var(--muted)}
+.pt b.r{left:auto;right:20px}
 .pt.q i{background:var(--amber);box-shadow:0 0 0 6px rgba(192,90,0,.18)} .pt.q b{color:var(--amber);font-weight:700}
 .pt.ok i{background:var(--ok);box-shadow:0 0 0 6px rgba(17,128,74,.18)} .pt.ok b{color:var(--ok);font-weight:600}
 .pt.bad i{background:var(--bad)} .pt.bad b{color:var(--bad);font-weight:600}
@@ -138,6 +141,19 @@ pre.entry .ln.k0{opacity:1}
 .li{position:absolute;left:0;top:0;width:340px;height:42px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;padding:0 14px;background:var(--accent-soft);color:var(--ink);font:600 16px var(--f-mono);opacity:0;transition:transform .8s cubic-bezier(.3,.7,.2,1),opacity .5s,background .4s}
 .li.on{opacity:1} .li i{font:500 15px var(--f-body);font-style:normal;color:var(--muted)}
 .li.ok{background:var(--ok-soft);color:var(--ok)} .li.gone{opacity:0}
+
+/* terminal: a command and its output, step by step; real output only */
+.term{position:absolute;left:64px;top:210px;width:1152px;height:340px;background:#0f1726;border-radius:12px;padding:14px 20px;font:15px/1.55 var(--f-mono);color:#d5deeb;overflow:hidden}
+.term div{white-space:pre;overflow:hidden;text-overflow:ellipsis;min-height:1.55em}
+.term .cm{color:#9cc1ff;font-weight:600}
+.term .gr{color:#9aabc2}
+.term .ok{color:#86e3ae}
+.term .bad{color:#ffaaaa}
+.term .hit{background:rgba(17,128,74,.6);color:#fff;border-radius:4px}
+.term .nw{animation:tin .25s both}
+.term .cm.nw{animation:type .7s steps(32) both}
+@keyframes tin{from{opacity:0;transform:translateY(4px)}}
+@keyframes type{from{max-width:0}to{max-width:100%}}
 
 /* type: one scale for a 1280x720 stage; nothing on the stage under 15px (about 22px on a 1080p screen) */
 body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
@@ -154,7 +170,8 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
   .stage{position:static;transform:none;width:1280px;height:auto;border-radius:0;box-shadow:none;overflow:visible;background:none}
   .slide{position:relative;inset:auto;width:1280px;height:720px;opacity:1;visibility:visible;overflow:hidden;break-after:page;background:var(--stage)}
   .bar,.prog,.notes{display:none!important}
-  .map .ml{opacity:1!important} /* lines fade in on the next frame, which print does not wait for */
+  .map .ml{opacity:1!important}
+  .term div{animation:none!important} /* lines fade in on the next frame, which print does not wait for */
 }
 </style>
 </head>
@@ -164,7 +181,7 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
 <section class="slide" data-steps="1" data-id="title">
   <div class="eyebrow" style="margin-top:28px">Example deck · hybrid search</div>
   <h1 style="margin-top:22px;max-width:600px">How hybrid search finds a page</h1>
-  <p class="big" style="margin-top:24px;max-width:560px">A short demo of the engines in this skill: a graph with moving packets, a map of meaning, lists that merge, and before/after bars. All numbers are illustrative.</p>
+  <p class="big" style="margin-top:24px;max-width:560px">A short demo of <b>the engines in this skill</b>: a graph with moving packets, a map of meaning, lists that merge, a terminal and before/after bars. All numbers are illustrative.</p>
   <div class="g" id="g-title" style="left:690px;top:170px;width:530px;height:400px"></div>
   <p style="position:absolute;left:64px;bottom:44px;font:15px var(--f-mono);color:var(--muted)">→ / click: next step · ← back · N: notes · F: full screen</p>
   <aside><b>How to read.</b> Each slide builds in steps: right arrow or click. The strip under the diagram explains the step. This yellow panel holds detail and sources. Every number in this example deck is made up for the demo.</aside>
@@ -172,17 +189,17 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
 
 <!-- 2 -->
 <section class="slide" data-steps="3" data-id="built">
-  <div class="eyebrow">Graph engine · 1 of 4</div>
+  <div class="eyebrow">Graph engine · 1 of 5</div>
   <h2>A document is indexed twice: once by its words, once by its meaning</h2>
   <div class="uc"><b>Scenario.</b> Someone saves a new page. A minute later both indexes know about it.</div>
   <div class="simbox g" id="g-built"></div>
   <div class="narr"><div class="k" id="built-k"></div><div class="t" id="built-t"></div></div>
-  <aside>Graph nodes are <code>[x, y, w, h, title, subtitle, cls, iconKey]</code>. This example has no icon keys; to use official icons (any cloud, Kubernetes, vendor logos), build an <code>ICONS</code> map with <code>icons.py</code> and add the key as the 8th field. Edges are <code>'a>b'</code>; add <code>~h</code> or <code>~v</code> to force the route.</aside>
+  <aside><ul><li>Graph nodes are <code>[x, y, w, h, title, subtitle, cls, iconKey]</code>.</li><li>Edges are <code>'a>b'</code>; add <code>~h</code> or <code>~v</code> to force the route.</li><li>This example has no icon keys. For official icons (any cloud, Kubernetes, vendor logos), build an <code>ICONS</code> map and add the key as the 8th field.</li></ul></aside>
 </section>
 
 <!-- 3 -->
 <section class="slide" data-steps="3" data-id="meaning">
-  <div class="eyebrow">MeaningMap engine · 2 of 4</div>
+  <div class="eyebrow">MeaningMap engine · 2 of 5</div>
   <h2>Pages about the same topic sit close together, even when the words differ</h2>
   <div class="uc"><b>What an embedding is.</b> A model turns text into a list of numbers, a point on a "map of meaning".</div>
   <div class="simbox map" id="map-meaning"></div>
@@ -192,7 +209,7 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
 
 <!-- 4 -->
 <section class="slide" data-steps="3" data-id="fuse">
-  <div class="eyebrow">Lists engine · 3 of 4</div>
+  <div class="eyebrow">Lists engine · 3 of 5</div>
   <h2>Two ranked lists merge: full keyword matches stay first, a vote orders the rest</h2>
   <div class="uc"><b>Scenario.</b> The query "network policy blocks egress" goes to both searches at once.</div>
   <div class="simbox" id="fuse-box"></div>
@@ -201,8 +218,18 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
 </section>
 
 <!-- 5 -->
+<section class="slide" data-steps="3" data-id="term">
+  <div class="eyebrow">Terminal engine · 4 of 5</div>
+  <h2>The same query from the command line: one flag moves the outage report up</h2>
+  <div class="uc"><b>Scenario.</b> An engineer checks the search from a terminal before trusting it in a chat tool.</div>
+  <div class="term" id="term-term"></div>
+  <div class="narr"><div class="k" id="term-k"></div><div class="t" id="term-t"></div></div>
+  <aside><p>Step k shows the lines of every step up to k, like a real terminal; <code>clear: true</code> starts a fresh screen. Commands (<code>cm</code>) type in, then their output follows. Line classes:</p><ul><li><code>gr</code> grey, <code>ok</code> green, <code>bad</code> red;</li><li><code>hit</code>: a highlight that switches on from the first step with <code>hl: true</code>.</li></ul><p>In a real deck, paste output from a real run, trimmed. <b>The commands and output on this slide are made up for the demo.</b></p></aside>
+</section>
+
+<!-- 6 -->
 <section class="slide" data-steps="2" data-id="result">
-  <div class="eyebrow">Bars · 4 of 4</div>
+  <div class="eyebrow">Bars · 5 of 5</div>
   <h2>Before and after on the same set of queries</h2>
   <div id="res-rows" style="position:absolute;left:64px;right:64px;top:172px"></div>
   <div class="tiles" style="top:470px;grid-template-columns:repeat(3,1fr);gap:14px" data-step="1">
@@ -372,9 +399,9 @@ R.built = graphSlide('built', {
   vec: [760, 230, 190, 80, 'Vector index', '"map of meaning"'],
   cli: [985, 120, 167, 80, 'Search client', 'people, agents']
 }, ['doc>job', 'job>kw', 'job>emb', 'emb>vec~h', 'cli>kw', 'cli>vec~v'], [
-  { k: 'Index', on: 'doc job kw emb vec', f: 'doc>job job>kw job>emb emb>vec~h', m: 'A sync job picks up only the changed page and sends it to both indexes: words to the keyword index, meaning through the embedding model to the vector index.' },
-  { k: 'Search', on: '*', e: 'doc>job job>kw job>emb emb>vec~h', f: 'cli>kw cli>vec~v', m: 'A search asks both indexes at the same time.' },
-  { k: 'Done', on: '*', ok: 'kw vec', e: '*', m: 'Both indexes are current. Green marks the parts that answer the query.' }
+  { k: 'Index', on: 'doc job kw emb vec', f: 'doc>job job>kw job>emb emb>vec~h', m: 'A sync job picks up <b>only the changed page</b> and sends it to both indexes: words to the keyword index, meaning through the embedding model to the vector index.' },
+  { k: 'Search', on: '*', e: 'doc>job job>kw job>emb emb>vec~h', f: 'cli>kw cli>vec~v', m: 'A search asks <b>both indexes at the same time</b>.' },
+  { k: 'Done', on: '*', ok: 'kw vec', e: '*', m: 'Both indexes are current. <b>Green marks the parts that answer the query</b>.' }
 ]);
 
 R.meaning = mapSlide('meaning', [
@@ -389,9 +416,9 @@ R.meaning = mapSlide('meaning', [
   a1: [560, 260, 'no data'], a2: [650, 290, 'heartbeat'],
   q: [576, 20, 'query: "NetworkPolicy blocks egress"', 'q']
 }, [
-  { k: 'The map', on: 'inc dec np v1 v2 n1 n2 a1 a2', m: 'Every page is a point. Pages on the same topic sit close together, even when they use different words.' },
-  { k: 'Query', on: '*', cls: { q: 'q' }, at: { q: [345, 150] }, m: 'The query becomes a point too, and lands next to the networking pages.' },
-  { k: 'Nearest', on: '*', cls: { q: 'q', inc: 'ok', dec: 'ok', np: 'ok' }, at: { q: [345, 150] }, lines: [['q', 'inc', 'ok'], ['q', 'dec', 'ok'], ['q', 'np', 'ok']], m: 'The search returns the nearest points, including the outage report that spells it "network policy".' }
+  { k: 'The map', on: 'inc dec np v1 v2 n1 n2 a1 a2', m: 'Every page is a point. <b>Pages on the same topic sit close together</b>, even when they use different words.' },
+  { k: 'Query', on: '*', cls: { q: 'q' }, at: { q: [345, 150] }, m: 'The query becomes a point too, and lands <b>next to the networking pages</b>.' },
+  { k: 'Nearest', on: '*', cls: { q: 'q', inc: 'ok', dec: 'ok', np: 'ok' }, at: { q: [345, 150] }, lines: [['q', 'inc', 'ok'], ['q', 'dec', 'ok'], ['q', 'np', 'ok']], m: 'The search returns the nearest points, including <b>the outage report</b> that spells it "network policy".' }
 ]);
 
 R.fuse = (() => {
@@ -402,9 +429,9 @@ R.fuse = (() => {
     m1: ['isolation decision', 'meaning'], m2: ['policy defaults', 'meaning'], m3: ['egress outage report', 'meaning']
   };
   const steps = [
-    { st: { w1: [0, 0], w2: [0, 1], w3: [0, 2], w4: [0, 3], m1: [1, 0], m2: [1, 1], m3: [1, 2] }, k: 'Two lists', m: 'Each search returns its own ranked list.' },
-    { st: { w1: [2, 0, 'ok'], w2: [0, 1], w3: [0, 2], w4: [0, 3], m1: [1, 0], m2: [1, 1], m3: [1, 2] }, k: 'All words first', m: 'A page that contains every query word goes first, so exact error strings still work as before.' },
-    { st: { w1: [2, 0, 'ok'], w2: [2, 1, 'ok'], m3: [2, 1, 'gone'], m1: [2, 2], w3: [2, 3], m2: [2, 4] }, k: 'Vote', m: 'A vote orders the rest: the outage report is high in both lists, so it moves up to second place.' }
+    { st: { w1: [0, 0], w2: [0, 1], w3: [0, 2], w4: [0, 3], m1: [1, 0], m2: [1, 1], m3: [1, 2] }, k: 'Two lists', m: 'Each search returns <b>its own ranked list</b>.' },
+    { st: { w1: [2, 0, 'ok'], w2: [0, 1], w3: [0, 2], w4: [0, 3], m1: [1, 0], m2: [1, 1], m3: [1, 2] }, k: 'All words first', m: 'A page that contains <b>every query word goes first</b>, so exact error strings still work as before.' },
+    { st: { w1: [2, 0, 'ok'], w2: [2, 1, 'ok'], m3: [2, 1, 'gone'], m1: [2, 2], w3: [2, 3], m2: [2, 4] }, k: 'Vote', m: 'A vote orders the rest: the outage report is high in both lists, so it <b>moves up to second place</b>.' }
   ];
   return k => { if (!show) show = Lists($$('#fuse-box'), cols, items); show(steps[k].st); narrate('fuse', steps[k].k, steps[k].m); };
 })();
@@ -425,6 +452,35 @@ R.result = (() => {
     rows.forEach(([, b, a], i) => requestAnimationFrame(() => { $$('#rb' + i).style.width = b + '%'; $$('#ra' + i).style.width = a + '%'; }));
   };
 })();
+
+/* terminal: steps [{k, m, lines: [[cls, text]], hl, clear}]; step k shows the lines of steps up to k, the newest type in */
+function termSlide(p, steps) {
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  return k => {
+    const hl = steps.some((st, i) => i <= k && st.hl);
+    let from = 0; steps.forEach((st, i) => { if (i <= k && st.clear) from = i; });
+    let html = '';
+    for (let i = from; i <= k; i++) {
+      const now = i === k; let d = 0;
+      if (i > from && (steps[i].lines || []).length) html += '<div></div>';
+      for (const [cls0, text] of steps[i].lines || []) {
+        const cls = (cls0 === 'hit' && !hl ? '' : cls0) + (now ? ' nw' : '');
+        html += `<div class="${cls}"${now ? ` style="animation-delay:${d.toFixed(2)}s"` : ''}>${esc(text)}</div>`;
+        d += cls0 === 'cm' ? 0.8 : 0.12;
+      }
+    }
+    const box = $(`#${p}-term`); box.innerHTML = html; box.scrollTop = box.scrollHeight; // fills from the top, old lines scroll off
+    narrate(p, steps[k].k, steps[k].m);
+  };
+}
+R.term = termSlide('term', [
+  { k: 'Sync', lines: [['cm', '$ search-index sync ./pages'], ['', 'scanned 412 pages, 3 changed'], ['ok', 'keyword index: 3 updated'], ['ok', 'vector index: 3 updated']],
+    m: 'Before searching, the sync job <b>updates both indexes</b> from the changed pages only.' },
+  { k: 'By words', lines: [['cm', '$ search "network policy blocks egress"'], ['', '1  egress-policy-guide.md    all words'], ['', '2  proxy-settings.md         some words'], ['', '3  egress-outage-report.md   some words']],
+    m: 'By words alone the outage report is <b>third</b>, behind a page that only shares words with the query.' },
+  { k: 'Hybrid', hl: true, lines: [['cm', '$ search "network policy blocks egress" --hybrid'], ['', '1  egress-policy-guide.md    all words'], ['hit', '2  egress-outage-report.md   words + meaning'], ['', '3  isolation-decision.md     meaning']],
+    m: 'With <code>--hybrid</code> it moves up to <b>second</b>: it is close to the query by meaning too.' }
+]);
 
 /* ---------- navigation ---------- */
 const slides = [...document.querySelectorAll('.slide')];

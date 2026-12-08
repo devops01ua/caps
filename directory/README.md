@@ -1,0 +1,43 @@
+# Interactive HTML Deck Lite
+
+A Claude Code skill that builds a presentation as one self-contained HTML file. Each deck is a fixed 16:9 stage that scales to the window. Slides build in steps, and the diagram moves between steps: packets travel along the edges of an architecture graph, servers are replaced while their workloads move, points settle on a map of meaning, ranked lists merge, and a terminal replays a command with its real output. Every slide has one message, a scenario line, a narration strip and speaker notes, and a deck meant to be read alone opens with the notes visible.
+
+Live demo, built with the full plugin: https://devops01ua.github.io/caps/
+
+## Install
+
+```
+/plugin install interactive-html-deck-lite --marketplace devops01ua/caps
+```
+
+Then ask Claude for a deck, a briefing or an "explain it in simple words" piece. It asks who the audience is, what they should do after the deck, and whether it is presented live or read alone.
+
+## What is in it
+
+| File | Purpose |
+|---|---|
+| `skills/interactive-html-deck/SKILL.md` | The method: intake questions, slide recipe, story order, engines, numbers, text, look, controls and the checks before publishing |
+| `template.html` | The stage, the controls and the engine for objects moving between boxes |
+| `example.html` | A 6-slide example with the graph, map of meaning, lists, terminal and bar engines |
+
+Open `example.html` in a browser: arrow keys, click or swipe to step, N for notes, F for full screen, Ctrl+P for a PDF with one page per slide.
+
+## Lite and full
+
+This lite version is the skill alone. The full plugin, `interactive-html-deck` in the same repository, adds two helper scripts: `icons.py` builds an icon map from official cloud, Kubernetes and vendor icon sets, and `check_deck.sh` screenshots every slide in headless Chrome and prints the deck to PDF. Without them, the skill tells Claude how to do both steps directly.
+
+```
+/plugin install interactive-html-deck --marketplace devops01ua/caps
+```
+
+## Privacy
+
+The plugin contains no hooks, MCP servers or scripts, collects nothing and sends nothing anywhere. The HTML files it writes load two fonts from Google Fonts (Onest and JetBrains Mono); remove the two `<link>` tags to work fully offline, and the system fonts take over.
+
+## Support
+
+Questions and bugs: https://github.com/devops01ua/caps/issues
+
+## License
+
+MIT, see `LICENSE`.

@@ -14,7 +14,7 @@ Most HTML deck skills (frontend-slides, html-slides and others) make styled slid
 |---|---|---|
 | Builds inside a slide | Each step draws a full state; back and forward both work | Elements fade in once when the slide opens |
 | Animation | The process moves: packets along edges, pods between nodes, rows between ranked lists | Entrance effects on text and cards |
-| Diagrams | Four engines (graph, objects in boxes, map of meaning, lists) plus bars | None, or static Mermaid |
+| Diagrams | Five engines (graph, objects in boxes, map of meaning, lists, terminal) plus bars | None, or static Mermaid |
 | Icons | Official cloud, Kubernetes and vendor icons through `icons.py` | Abstract shapes |
 | Speaker notes | On N, and open by default for a deck read alone | Only in the PPTX export, if any |
 | Check | `check_deck.sh` screenshots every slide in headless Chrome and prints the step counters | Manual |
@@ -31,13 +31,15 @@ If you want a good-looking pitch deck with a theme to pick from, one of the othe
 
 On older Claude Code: `/plugin marketplace add devops01ua/caps`, then `/plugin install interactive-html-deck@caps`.
 
+A skill-only version without the two scripts, `interactive-html-deck-lite`, is in `directory/` of this repository; it is the one submitted to the Claude plugin directory.
+
 ## What is in it
 
 | File | Purpose |
 |---|---|
 | `skills/interactive-html-deck/SKILL.md` | The method: intake questions, slide recipe, story order, engines, numbers, text, look, controls, shipping checks |
 | `template.html` | Stage, controls and the Sim engine (objects in boxes) |
-| `example.html` | A 5-slide English example with the Graph, MeaningMap, Lists and bar engines; all numbers are illustrative |
+| `example.html` | A 6-slide English example with the Graph, MeaningMap, Lists, Terminal and bar engines; all numbers and output are illustrative |
 | `icons.py` | Builds a `const ICONS = {...}` map from icon files you download yourself: AWS, Azure or Google Cloud architecture icons, Kubernetes/CNCF icons, vendor logos, or a generic set such as Lucide |
 | `check_deck.sh` | Takes a headless Chrome screenshot of the last step of every slide, prints each step counter and prints the deck to `deck.pdf` |
 

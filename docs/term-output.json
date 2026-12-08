@@ -1,0 +1,62 @@
+{
+ "icons": [
+  [
+   "cm",
+   "$ python3 -I icons.py aws-icons/ lambda='…/Arch_AWS-Lambda_48.svg' s3='…/Arch_Amazon-Simple-Storage-Service_48.svg'"
+  ],
+  [
+   "",
+   "const ICONS = {\"lambda\": \"data:image/svg+xml;base64,PD94bWwg…\", \"s3\": \"data:image/svg+xml;base64,PD94bWwg…\"};"
+  ]
+ ],
+ "deck": [
+  [
+   "cm",
+   "$ bash check_deck.sh docs/index.html out/"
+  ],
+  [
+   "",
+   "s1: 1/10 -> out/s1.png"
+  ],
+  [
+   "hit",
+   "s2: 2/10 · step 4/4 -> out/s2.png"
+  ],
+  [
+   "",
+   "s3: 3/10 · step 3/3 -> out/s3.png"
+  ],
+  [
+   "",
+   "s4: 4/10 · step 4/4 -> out/s4.png"
+  ],
+  [
+   "",
+   "s5: 5/10 · step 4/4 -> out/s5.png"
+  ],
+  [
+   "",
+   "s6: 6/10 · step 3/3 -> out/s6.png"
+  ],
+  [
+   "",
+   "s7: 7/10 · step 3/3 -> out/s7.png"
+  ],
+  [
+   "",
+   "s8: 8/10 · step 2/2 -> out/s8.png"
+  ],
+  [
+   "",
+   "s9: 9/10 · step 2/2 -> out/s9.png"
+  ],
+  [
+   "",
+   "s10: 10/10 · step 4/4 -> out/s10.png"
+  ],
+  [
+   "ok",
+   "pdf: out/deck.pdf"
+  ]
+ ]
+}

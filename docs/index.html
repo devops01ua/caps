@@ -24,7 +24,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);display:fle
 .bar .sp{flex:1}
 .bar button{font:600 14px var(--f-mono);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:7px;padding:6px 11px;cursor:pointer}
 .prog{position:absolute;left:0;bottom:0;height:4px;background:var(--accent);transition:width .4s}
-.notes{display:none;max-height:24vh;overflow:auto;padding:10px 18px;background:var(--amber-soft);font-size:16px;line-height:1.55;border-top:2px solid var(--amber)}
+.notes{display:none;max-height:30vh;overflow:auto;padding:12px max(20px,calc((100vw - 1100px) / 2));background:var(--amber-soft);font-size:clamp(16px,1.15vw,21px);line-height:1.55;border-top:2px solid var(--amber)}
+.notes p{margin:0 0 .4em} .notes ul,.notes ol{margin:0 0 .4em;padding-left:1.3em} .notes li{margin:.1em 0}
 .notes b{color:var(--amber)}
 body.shownotes .notes{display:block}
 
@@ -42,6 +43,8 @@ code{font-family:var(--f-mono);font-size:.88em;background:var(--surface-2);paddi
 
 .uc{position:absolute;left:64px;right:64px;top:154px;font:500 18px/1.4 var(--f-body);background:var(--accent-soft);border-radius:10px;padding:9px 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .uc b{color:var(--accent)}
+.narr .t b,.big b{font-weight:700;color:var(--ink)}
+.ask span b,.ask li b{display:inline;font:inherit;font-weight:700;color:var(--ink)}
 .simbox{position:absolute;left:64px;top:210px;width:1152px;height:340px}
 .narr{position:absolute;left:64px;right:64px;top:562px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:26px;border-top:2px solid var(--line);padding-top:16px}
 .narr .k{font:600 16px var(--f-body);color:var(--accent);padding-top:3px}
@@ -129,8 +132,8 @@ pre.entry .ln.k0{opacity:1}
 .pt{position:absolute;left:0;top:0;opacity:0;transition:transform .8s cubic-bezier(.3,.7,.2,1),opacity .5s}
 .pt.on{opacity:1}
 .pt i{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:#8a98b0;transition:background .4s,box-shadow .4s}
-.pt b{position:absolute;left:14px;top:-11px;white-space:nowrap;font:500 15px var(--f-body);color:var(--muted)}
-.pt b.r{left:auto;right:14px}
+.pt b{position:absolute;left:20px;top:-11px;white-space:nowrap;font:500 15px var(--f-body);color:var(--muted)}
+.pt b.r{left:auto;right:20px}
 .pt.q i{background:var(--amber);box-shadow:0 0 0 6px rgba(192,90,0,.18)} .pt.q b{color:var(--amber);font-weight:700}
 .pt.ok i{background:var(--ok);box-shadow:0 0 0 6px rgba(17,128,74,.18)} .pt.ok b{color:var(--ok);font-weight:600}
 .pt.bad i{background:var(--bad)} .pt.bad b{color:var(--bad);font-weight:600}
@@ -139,6 +142,19 @@ pre.entry .ln.k0{opacity:1}
 .li{position:absolute;left:0;top:0;width:340px;height:42px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;padding:0 14px;background:var(--accent-soft);color:var(--ink);font:600 16px var(--f-mono);opacity:0;transition:transform .8s cubic-bezier(.3,.7,.2,1),opacity .5s,background .4s}
 .li.on{opacity:1} .li i{font:500 15px var(--f-body);font-style:normal;color:var(--muted)}
 .li.ok{background:var(--ok-soft);color:var(--ok)} .li.gone{opacity:0}
+
+/* terminal: a command and its output, step by step; real output only */
+.term{position:absolute;left:64px;top:210px;width:1152px;height:340px;background:#0f1726;border-radius:12px;padding:14px 20px;font:15px/1.55 var(--f-mono);color:#d5deeb;overflow:hidden}
+.term div{white-space:pre;overflow:hidden;text-overflow:ellipsis;min-height:1.55em}
+.term .cm{color:#9cc1ff;font-weight:600}
+.term .gr{color:#9aabc2}
+.term .ok{color:#86e3ae}
+.term .bad{color:#ffaaaa}
+.term .hit{background:rgba(17,128,74,.6);color:#fff;border-radius:4px}
+.term .nw{animation:tin .25s both}
+.term .cm.nw{animation:type .7s steps(32) both}
+@keyframes tin{from{opacity:0;transform:translateY(4px)}}
+@keyframes type{from{max-width:0}to{max-width:100%}}
 
 /* type: one scale for a 1280x720 stage; nothing on the stage under 15px (about 22px on a 1080p screen) */
 body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
@@ -155,7 +171,8 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
   .stage{position:static;transform:none;width:1280px;height:auto;border-radius:0;box-shadow:none;overflow:visible;background:none}
   .slide{position:relative;inset:auto;width:1280px;height:720px;opacity:1;visibility:visible;overflow:hidden;break-after:page;background:var(--stage)}
   .bar,.prog,.notes{display:none!important}
-  .map .ml{opacity:1!important} /* lines fade in on the next frame, which print does not wait for */
+  .map .ml{opacity:1!important}
+  .term div{animation:none!important} /* lines fade in on the next frame, which print does not wait for */
 }
 /* sim: boxes with slots, items move between them */
 .box{position:absolute;top:0;border:2.5px solid var(--line);border-radius:16px;background:var(--surface);transition:left .7s cubic-bezier(.3,.7,.2,1),opacity .6s,border-color .4s}
@@ -183,52 +200,62 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
 <section class="slide" data-steps="1" data-id="title">
   <div class="eyebrow" style="margin-top:28px">Claude Code skill · interactive-html-deck</div>
   <h1 style="margin-top:22px;max-width:600px">Decks that move, in one HTML file</h1>
-  <p class="big" style="margin-top:24px;max-width:560px">Click through what the skill builds: animated diagrams with official cloud icons, objects moving between boxes, a map of meaning, merging lists, before/after bars and an action-items close. All numbers are illustrative.</p>
+  <p class="big" style="margin-top:24px;max-width:560px">Click through <b>what the skill builds</b>: how a deck gets made, a terminal replay, diagrams with official cloud icons, objects moving between boxes, a map of meaning, merging lists and before/after bars. It prints to PDF. Numbers are illustrative.</p>
   <div class="g" id="g-title" style="left:690px;top:170px;width:530px;height:400px"></div>
   <div class="links">
     <a href="https://github.com/devops01ua/caps/tree/main/plugins/interactive-html-deck">github.com/devops01ua/caps →</a>
     <span>Install: <code>/plugin install interactive-html-deck --marketplace devops01ua/caps</code></span>
   </div>
-  <p style="position:absolute;left:64px;bottom:44px;font:15px var(--f-mono);color:var(--muted)">→ / click: next step · ← back · N: notes · F: full screen</p>
+  <p style="position:absolute;left:64px;bottom:44px;font:15px var(--f-mono);color:var(--muted)">→ / click / swipe: next step · ← back · N: notes · F: full screen</p>
   <aside><b>How to read.</b> This deck is itself built with the skill: the same template, engines and checks you get after installing it.  Each slide builds in steps: right arrow or click. The strip under the diagram explains the step. This yellow panel holds detail and sources. Every number in this example deck is made up for the demo.</aside>
 </section>
 
-<!-- 2 -->
-<section class="slide" data-steps="3" data-id="built">
-  <div class="eyebrow">Graph engine · 1 of 6</div>
-  <h2>A document is indexed twice: once by its words, once by its meaning</h2>
-  <div class="uc"><b>Scenario.</b> Someone saves a new page. A minute later both indexes know about it.</div>
-  <div class="simbox g" id="g-built"></div>
-  <div class="narr"><div class="k" id="built-k"></div><div class="t" id="built-t"></div></div>
-  <aside>Graph nodes are <code>[x, y, w, h, title, subtitle, cls, iconKey]</code>. This example has no icon keys; to use official icons (any cloud, Kubernetes, vendor logos), build an <code>ICONS</code> map with <code>icons.py</code> and add the key as the 8th field. Edges are <code>'a>b'</code>; add <code>~h</code> or <code>~v</code> to force the route.</aside>
+<!-- flow -->
+<section class="slide" data-steps="4" data-id="flow">
+  <div class="eyebrow">How a deck gets made · 1 of 8</div>
+  <h2>You name the audience and the goal; the skill turns that into a checked deck</h2>
+  <div class="uc"><b>Scenario.</b> A team lead needs a 10-minute briefing on a server replacement, also read later by people who missed it.</div>
+  <div class="simbox g" id="g-flow"></div>
+  <div class="narr"><div class="k" id="flow-k"></div><div class="t" id="flow-t"></div></div>
+  <aside><p>What the skill asks first:</p><ul><li>who the audience is;</li><li>the one goal, and what the audience should do after it;</li><li>live, recorded or read alone;</li><li>the language, and how much internal detail it may show.</li></ul><p>Every slide follows the same six-part recipe from the skill. <b>The check is a script</b>: it screenshots the last step of every slide, so an overlap is fixed before anyone sees it.</p></aside>
+</section>
+
+<!-- term -->
+<section class="slide" data-steps="3" data-id="term">
+  <div class="eyebrow">Terminal engine · 2 of 8</div>
+  <h2>A command and its real output, one step at a time</h2>
+  <div class="uc"><b>Scenario.</b> The two tools that ship with the skill, run on the deck you are reading.</div>
+  <div class="term" id="term-term"></div>
+  <div class="narr"><div class="k" id="term-k"></div><div class="t" id="term-t"></div></div>
+  <aside><p><b>This output is real</b>: <code>icons.py</code> and <code>check_deck.sh</code> were run on this deck when it was built, and the lines are pasted as they came out, trimmed (icon data cut after a few characters).</p><p>Use the engine for a CLI, a script or an agent's tool calls. Paste output from a real run, never from memory.</p></aside>
 </section>
 
 <!-- aws -->
 <section class="slide" data-steps="4" data-id="aws">
-  <div class="eyebrow">Graph engine with AWS icons · 2 of 6</div>
-  <h2>The same search on AWS: official icons, group boxes, and a service that fails</h2>
+  <div class="eyebrow">Graph engine with AWS icons · 3 of 8</div>
+  <h2>A search on AWS: official icons, group boxes, and a service that fails</h2>
   <div class="uc"><b>Scenario.</b> A user searches the docs site; a minute earlier an author uploaded a new page.</div>
   <div class="simbox g" id="g-aws">
     <div class="grp cloud" style="left:168px;top:0;width:984px;height:338px"><div class="gl"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iNDBweCIgaGVpZ2h0PSI0MHB4IiB2aWV3Qm94PSIwIDAgNDAgNDAiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8dGl0bGU+SWNvbi1BcmNoaXRlY3R1cmUtR3JvdXAvMzIvQVdTLUNsb3VkXzMyPC90aXRsZT4KICAgIDxnIGlkPSJJY29uLUFyY2hpdGVjdHVyZS1Hcm91cC8zMi9BV1MtQ2xvdWRfMzIiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxyZWN0IGlkPSJSZWN0YW5nbGUiIGZpbGw9IiMyNDJGM0UiIHg9IjAiIHk9IjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PC9yZWN0PgogICAgICAgIDxwYXRoIGQ9Ik0yOC45OTMsMjcuOTk1MjY4OSBMMTEuNDg3LDI3Ljk3NjI2ODkgQzkuMTIxLDI3Ljk3NDI2ODkgNy4xNTQsMjYuMTI5MjY4OSA3LjAxMiwyMy43NzUyNjg5IEM3LjAwNCwyMy42NTIyNjg5IDcsMjMuNTI2MjY4OSA3LDIzLjM5NzI2ODkgQzcsMjAuMjk5MjY4OSA5LjA5MSwxOS4yODcyNjg5IDEwLjMzNywxOC45NTkyNjg5IEMxMC41NzcsMTguODk2MjY4OSAxMC43MzUsMTguNjY2MjY4OSAxMC43MDcsMTguNDE5MjY4OSBDMTAuNjc2LDE4LjE0OTI2ODkgMTAuNjU5LDE3Ljg3NTI2ODkgMTAuNjU5LDE3LjU5NjI2ODkgQzEwLjY1OSwxNS4xMzIyNjg5IDEyLjMwOCwxMi40ODIyNjg5IDE0LjQxNSwxMS41NjMyNjg5IEMxNS4zNTksMTEuMTUwMjY4OSAxNi4yMzIsMTAuOTg2MjY4OSAxNy4wMjMsMTAuOTg2MjY4OSBDMTkuMjc2LDEwLjk4NjI2ODkgMjAuODY3LDEyLjMxNTI2ODkgMjEuNTYxLDEzLjAzMzI2ODkgQzIyLjMyOSwxMy44MjYyNjg5IDIyLjkyNywxNC44MzgyNjg5IDIzLjM0LDE2LjA0MjI2ODkgQzIzLjQsMTYuMjE5MjY4OSAyMy41NTUsMTYuMzQ3MjY4OSAyMy43NCwxNi4zNzQyNjg5IEMyMy45MTgsMTYuNDAxMjY4OSAyNC4xMDksMTYuMzIzMjY4OSAyNC4yMTksMTYuMTcxMjY4OSBDMjQuODA3LDE1LjM1MDI2ODkgMjUuNzY2LDE0Ljk4MjI2ODkgMjYuNjU5LDE1LjIzOTI2ODkgQzI3Ljc4MiwxNS41NjAyNjg5IDI4LjUxNiwxNi43MjcyNjg5IDI4LjYyLDE4LjMwNzI2ODkgQzI4LjU3OCwxOC41NzYyNjg5IDI4Ljc1OSwxOC44MjkyNjg5IDI5LjAyNywxOC44NzcyNjg5IEMzMC4yMjIsMTkuMDg5MjY4OSAzMywxOS45NTcyNjg5IDMzLDIzLjQ0MDI2ODkgQzMzLDI3LjU4OTI2ODkgMjkuMTE0LDI3Ljk4MjI2ODkgMjguOTkzLDI3Ljk5NTI2ODkgTTI5LjU5NCwxNy45NzQyNjg5IEMyOS4zNzksMTYuMDY3MjY4OSAyOC40LDE0LjY5NjI2ODkgMjYuOTM0LDE0LjI3ODI2ODkgQzI1Ljg5OSwxMy45ODIyNjg5IDI0LjgxMSwxNC4yNDUyNjg5IDIzLjk4OSwxNC45NTAyNjg5IEMyMy41NTMsMTMuOTM2MjY4OSAyMi45NzksMTMuMDYwMjY4OSAyMi4yOCwxMi4zMzgyNjg5IEMyMC4wMjMsMTAuMDA1MjY4OSAxNi45MzMsOS4zNzIyNjg4OSAxNC4wMTQsMTAuNjQ2MjY4OSBDMTEuNTMxLDExLjczMDI2ODkgOS42NTksMTQuNzE4MjY4OSA5LjY1OSwxNy41OTYyNjg5IEM5LjY1OSwxNy43NzAyNjg5IDkuNjY1LDE3Ljk0MzI2ODkgOS42NzYsMTguMTE0MjY4OSBDOC4zMTksMTguNTczMjY4OSA2LDE5Ljg3NTI2ODkgNiwyMy4zOTcyNjg5IEM2LDIzLjU0OTI2ODkgNi4wMDQsMjMuNjk2MjY4OSA2LjAxNCwyMy44MzgyNjg5IEM2LjE4OCwyNi43MTYyNjg5IDguNTkzLDI4Ljk3MzI2ODkgMTEuNDg2LDI4Ljk3NjI2ODkgTDI5LjAzNCwyOC45OTMyNjg5IEMyOS4wODQsMjguOTg5MjY4OSAzNCwyOC41MTkyNjg5IDM0LDIzLjQ0MDI2ODkgQzM0LDE5LjUwMjI2ODkgMzEuMDAzLDE4LjMxNDI2ODkgMjkuNTk0LDE3Ljk3NDI2ODkiIGlkPSJGaWxsLTEiIGZpbGw9IiNGRkZGRkYiPjwvcGF0aD4KICAgIDwvZz4KPC9zdmc+" alt="">AWS Cloud</div></div>
     <div class="grp region" style="left:404px;top:36px;width:736px;height:290px"><div class="gl"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iNDBweCIgaGVpZ2h0PSI0MHB4IiB2aWV3Qm94PSIwIDAgNDAgNDAiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8dGl0bGU+SWNvbi1BcmNoaXRlY3R1cmUtR3JvdXAvMzIvUmVnaW9uXzMyPC90aXRsZT4KICAgIDxnIGlkPSJJY29uLUFyY2hpdGVjdHVyZS1Hcm91cC8zMi9SZWdpb25fMzIiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxyZWN0IGlkPSJSZWN0YW5nbGUiIGZpbGw9IiMwMEE0QTYiIHg9IjAiIHk9IjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PC9yZWN0PgogICAgICAgIDxwYXRoIGQ9Ik0xNCwyMC4wMjYgTDE0LDExLjAyNiBMMjkuMjkzLDExLjAyNiBMMjUuMTQ2LDE1LjE3MiBDMjQuOTUxLDE1LjM2OCAyNC45NTEsMTUuNjg0IDI1LjE0NiwxNS44OCBMMjkuMjkzLDIwLjAyNiBMMTQsMjAuMDI2IFogTTI2LjIwNywxNS41MjYgTDMwLjg1NCwxMC44OCBDMzAuOTk2LDEwLjczNiAzMS4wMzksMTAuNTIyIDMwLjk2MiwxMC4zMzUgQzMwLjg4NSwxMC4xNDggMzAuNzAyLDEwLjAyNiAzMC41LDEwLjAyNiBMMTQsMTAuMDI2IEwxNCw4Ljk3IEMxNC41OTYsOC43NiAxNS4wMjYsOC4xOTggMTUuMDI2LDcuNTMxIEMxNS4wMjYsNi42ODcgMTQuMzQsNiAxMy40OTUsNiBDMTIuNjUsNiAxMS45NjMsNi42ODcgMTEuOTYzLDcuNTMxIEMxMS45NjMsOC4yMDEgMTIuMzk4LDguNzY2IDEzLDguOTczIEwxMywzMy4wMjYgTDEwLDMzLjAyNiBMMTAsMzQuMDI2IEwxNywzNC4wMjYgTDE3LDMzLjAyNiBMMTQsMzMuMDI2IEwxNCwyMS4wMjYgTDMwLjUsMjEuMDI2IEMzMC43MDIsMjEuMDI2IDMwLjg4NSwyMC45MDQgMzAuOTYyLDIwLjcxNyBDMzEuMDM5LDIwLjUzIDMwLjk5NiwyMC4zMTYgMzAuODU0LDIwLjE3MiBMMjYuMjA3LDE1LjUyNiBaIiBpZD0iRmlsbC0xIiBmaWxsPSIjRkZGRkZGIj48L3BhdGg+CiAgICA8L2c+Cjwvc3ZnPg==" alt="">Region</div></div>
   </div>
   <div class="narr"><div class="k" id="aws-k"></div><div class="t" id="aws-t"></div></div>
-  <aside>Icons are the official <b>AWS Architecture Icons</b> (package of 07/31/2026), inlined as data URIs with <code>icons.py</code>. AWS: "We allow customers and partners to use these toolkits and assets to create architecture diagrams." A node takes the icon key as its 8th field: <code>[x, y, w, h, 'Lambda', 'search-api', '', 'lambda']</code>. Group boxes are <code>.grp cloud</code> and <code>.grp region</code> divs in the provider's colours. The same works with Azure, Google Cloud, Kubernetes icons or vendor logos. The architecture is an example, not a recommendation.</aside>
+  <aside><p>Icons are the official <b>AWS Architecture Icons</b> (package of 07/31/2026), inlined as data URIs with <code>icons.py</code>. AWS allows them in architecture diagrams.</p><ul><li>A node takes the icon key as its 8th field: <code>[x, y, w, h, 'Lambda', 'search-api', '', 'lambda']</code>.</li><li>Group boxes are <code>.grp cloud</code> and <code>.grp region</code> divs in the provider's colours.</li><li>The same works with Azure, Google Cloud, Kubernetes icons or vendor logos.</li></ul><p>The architecture is an example, not a recommendation.</p></aside>
 </section>
 
 <!-- sim -->
 <section class="slide" data-steps="4" data-id="sim">
-  <div class="eyebrow">Sim engine · 3 of 6</div>
+  <div class="eyebrow">Sim engine · 4 of 8</div>
   <h2>Objects move between boxes: a server is replaced while the service keeps running</h2>
   <div class="uc"><b>Scenario.</b> The search API runs as 2 copies; one of the servers under it has to be replaced tonight.</div>
   <div class="simbox" id="s-sim"></div>
   <div class="narr"><div class="k" id="s-k"></div><div class="t" id="s-t"></div></div>
-  <aside>Sim state for every step is the full list of boxes and the items in each: <code>[[box, label, cls, ['item:state&lt;from']]]</code>. An item written as <code>api-3:s&lt;api-2</code> flies in from where <code>api-2</code> was. The counter under the boxes counts ready copies per service. Boxes can be servers, Kubernetes nodes, queues, warehouses or teams.</aside>
+  <aside><ul><li>Every step passes the full list of boxes and their items: <code>[[box, label, cls, ['item:state&lt;from']]]</code>.</li><li><code>api-3:s&lt;api-2</code> flies in from where <code>api-2</code> was.</li><li>The counter under the boxes counts ready copies per service.</li></ul><p>Boxes can be servers, Kubernetes nodes, queues, warehouses or teams.</p></aside>
 </section>
 
 <!-- 3 -->
 <section class="slide" data-steps="3" data-id="meaning">
-  <div class="eyebrow">MeaningMap engine · 4 of 6</div>
+  <div class="eyebrow">MeaningMap engine · 5 of 8</div>
   <h2>Pages about the same topic sit close together, even when the words differ</h2>
   <div class="uc"><b>What an embedding is.</b> A model turns text into a list of numbers, a point on a "map of meaning".</div>
   <div class="simbox map" id="map-meaning"></div>
@@ -238,7 +265,7 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
 
 <!-- 4 -->
 <section class="slide" data-steps="3" data-id="fuse">
-  <div class="eyebrow">Lists engine · 5 of 6</div>
+  <div class="eyebrow">Lists engine · 6 of 8</div>
   <h2>Two ranked lists merge: full keyword matches stay first, a vote orders the rest</h2>
   <div class="uc"><b>Scenario.</b> The query "network policy blocks egress" goes to both searches at once.</div>
   <div class="simbox" id="fuse-box"></div>
@@ -246,9 +273,9 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
   <aside>The vote is reciprocal rank fusion: each page scores 1/(60 + rank) from each list and the scores add up. Each step passes <code>{id: [column, row, cls]}</code> for every visible item.</aside>
 </section>
 
-<!-- 5 -->
+<!-- 6 -->
 <section class="slide" data-steps="2" data-id="result">
-  <div class="eyebrow">Bars · 6 of 6</div>
+  <div class="eyebrow">Bars · 7 of 8</div>
   <h2>Before and after on the same set of queries</h2>
   <div id="res-rows" style="position:absolute;left:64px;right:64px;top:172px"></div>
   <div class="tiles" style="top:470px;grid-template-columns:repeat(3,1fr);gap:14px" data-step="1">
@@ -257,6 +284,22 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
     <div class="tile" style="padding:10px 16px"><div class="n" style="font-size:30px">source + date</div><div class="d">belong in the notes for every real number</div></div>
   </div>
   <aside>In a real deck, every figure here comes from a measurement you ran, and the notes name the source and the date. An estimate is labelled "estimate" on the slide.</aside>
+</section>
+
+<!-- ctl -->
+<section class="slide" data-steps="2" data-id="ctl">
+  <div class="eyebrow">Controls and outputs · 8 of 8</div>
+  <h2>One HTML file works on a projector, in a browser tab, on a phone and on paper</h2>
+  <div style="position:absolute;left:64px;right:64px;top:150px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+    <div class="ask" data-step="0"><div class="no">→</div><div><b>Step through</b><span>→, Space, click or <b>swipe</b>; ← goes back. <code>#s5-3</code> opens slide 5 at step 3.</span></div></div>
+    <div class="ask" data-step="0"><div class="no">N</div><div><b>Read alone</b><span>N shows the notes. A deck sent by link <b>opens with them</b>, so it works without a presenter.</span></div></div>
+    <div class="ask" data-step="0"><div class="no">F</div><div><b>Full screen</b><span>The stage <b>keeps 16:9</b> and scales to any screen; nothing on it is under 15px.</span></div></div>
+    <div class="ask" data-step="1"><div class="no">P</div><div><b>Print to PDF</b><span>Ctrl+P, or <code>check_deck.sh</code>, gives <b>one page per slide</b> at its last step.</span></div></div>
+    <div class="ask" data-step="1"><div class="no">~</div><div><b>Reduced motion</b><span>With the system setting on, <b>steps change without movement</b>.</span></div></div>
+    <div class="ask" data-step="1"><div class="no">1</div><div><b>One file</b><span>Only the fonts load from outside; without them it <b>falls back to system fonts</b> and works offline.</span></div></div>
+  </div>
+  <div class="narr"><div class="k" id="ctl-k"></div><div class="t" id="ctl-t"></div></div>
+  <aside>Try them here: swipe on a phone, press N, press F, or print this page. Reduced motion is the operating system setting (macOS: Accessibility, Display, Reduce motion).</aside>
 </section>
 
 <!-- close -->
@@ -431,9 +474,9 @@ R.built = graphSlide('built', {
   vec: [760, 230, 190, 80, 'Vector index', '"map of meaning"'],
   cli: [985, 120, 167, 80, 'Search client', 'people, agents']
 }, ['doc>job', 'job>kw', 'job>emb', 'emb>vec~h', 'cli>kw', 'cli>vec~v'], [
-  { k: 'Index', on: 'doc job kw emb vec', f: 'doc>job job>kw job>emb emb>vec~h', m: 'A sync job picks up only the changed page and sends it to both indexes: words to the keyword index, meaning through the embedding model to the vector index.' },
-  { k: 'Search', on: '*', e: 'doc>job job>kw job>emb emb>vec~h', f: 'cli>kw cli>vec~v', m: 'A search asks both indexes at the same time.' },
-  { k: 'Done', on: '*', ok: 'kw vec', e: '*', m: 'Both indexes are current. Green marks the parts that answer the query.' }
+  { k: 'Index', on: 'doc job kw emb vec', f: 'doc>job job>kw job>emb emb>vec~h', m: 'A sync job picks up <b>only the changed page</b> and sends it to both indexes: words to the keyword index, meaning through the embedding model to the vector index.' },
+  { k: 'Search', on: '*', e: 'doc>job job>kw job>emb emb>vec~h', f: 'cli>kw cli>vec~v', m: 'A search asks <b>both indexes at the same time</b>.' },
+  { k: 'Done', on: '*', ok: 'kw vec', e: '*', m: 'Both indexes are current. <b>Green marks the parts that answer the query</b>.' }
 ]);
 
 R.meaning = mapSlide('meaning', [
@@ -448,9 +491,9 @@ R.meaning = mapSlide('meaning', [
   a1: [560, 260, 'no data'], a2: [650, 290, 'heartbeat'],
   q: [576, 20, 'query: "NetworkPolicy blocks egress"', 'q']
 }, [
-  { k: 'The map', on: 'inc dec np v1 v2 n1 n2 a1 a2', m: 'Every page is a point. Pages on the same topic sit close together, even when they use different words.' },
-  { k: 'Query', on: '*', cls: { q: 'q' }, at: { q: [345, 150] }, m: 'The query becomes a point too, and lands next to the networking pages.' },
-  { k: 'Nearest', on: '*', cls: { q: 'q', inc: 'ok', dec: 'ok', np: 'ok' }, at: { q: [345, 150] }, lines: [['q', 'inc', 'ok'], ['q', 'dec', 'ok'], ['q', 'np', 'ok']], m: 'The search returns the nearest points, including the outage report that spells it "network policy".' }
+  { k: 'The map', on: 'inc dec np v1 v2 n1 n2 a1 a2', m: 'Every page is a point. <b>Pages on the same topic sit close together</b>, even when they use different words.' },
+  { k: 'Query', on: '*', cls: { q: 'q' }, at: { q: [345, 150] }, m: 'The query becomes a point too, and lands <b>next to the networking pages</b>.' },
+  { k: 'Nearest', on: '*', cls: { q: 'q', inc: 'ok', dec: 'ok', np: 'ok' }, at: { q: [345, 150] }, lines: [['q', 'inc', 'ok'], ['q', 'dec', 'ok'], ['q', 'np', 'ok']], m: 'The search returns the nearest points, including <b>the outage report</b> that spells it "network policy".' }
 ]);
 
 R.fuse = (() => {
@@ -461,9 +504,9 @@ R.fuse = (() => {
     m1: ['isolation decision', 'meaning'], m2: ['policy defaults', 'meaning'], m3: ['egress outage report', 'meaning']
   };
   const steps = [
-    { st: { w1: [0, 0], w2: [0, 1], w3: [0, 2], w4: [0, 3], m1: [1, 0], m2: [1, 1], m3: [1, 2] }, k: 'Two lists', m: 'Each search returns its own ranked list.' },
-    { st: { w1: [2, 0, 'ok'], w2: [0, 1], w3: [0, 2], w4: [0, 3], m1: [1, 0], m2: [1, 1], m3: [1, 2] }, k: 'All words first', m: 'A page that contains every query word goes first, so exact error strings still work as before.' },
-    { st: { w1: [2, 0, 'ok'], w2: [2, 1, 'ok'], m3: [2, 1, 'gone'], m1: [2, 2], w3: [2, 3], m2: [2, 4] }, k: 'Vote', m: 'A vote orders the rest: the outage report is high in both lists, so it moves up to second place.' }
+    { st: { w1: [0, 0], w2: [0, 1], w3: [0, 2], w4: [0, 3], m1: [1, 0], m2: [1, 1], m3: [1, 2] }, k: 'Two lists', m: 'Each search returns <b>its own ranked list</b>.' },
+    { st: { w1: [2, 0, 'ok'], w2: [0, 1], w3: [0, 2], w4: [0, 3], m1: [1, 0], m2: [1, 1], m3: [1, 2] }, k: 'All words first', m: 'A page that contains <b>every query word goes first</b>, so exact error strings still work as before.' },
+    { st: { w1: [2, 0, 'ok'], w2: [2, 1, 'ok'], m3: [2, 1, 'gone'], m1: [2, 2], w3: [2, 3], m2: [2, 4] }, k: 'Vote', m: 'A vote orders the rest: the outage report is high in both lists, so it <b>moves up to second place</b>.' }
   ];
   return k => { if (!show) show = Lists($$('#fuse-box'), cols, items); show(steps[k].st); narrate('fuse', steps[k].k, steps[k].m); };
 })();
@@ -484,6 +527,35 @@ R.result = (() => {
     rows.forEach(([, b, a], i) => requestAnimationFrame(() => { $$('#rb' + i).style.width = b + '%'; $$('#ra' + i).style.width = a + '%'; }));
   };
 })();
+
+/* terminal: steps [{k, m, lines: [[cls, text]], hl, clear}]; step k shows the lines of steps up to k, the newest type in */
+function termSlide(p, steps) {
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  return k => {
+    const hl = steps.some((st, i) => i <= k && st.hl);
+    let from = 0; steps.forEach((st, i) => { if (i <= k && st.clear) from = i; });
+    let html = '';
+    for (let i = from; i <= k; i++) {
+      const now = i === k; let d = 0;
+      if (i > from && (steps[i].lines || []).length) html += '<div></div>';
+      for (const [cls0, text] of steps[i].lines || []) {
+        const cls = (cls0 === 'hit' && !hl ? '' : cls0) + (now ? ' nw' : '');
+        html += `<div class="${cls}"${now ? ` style="animation-delay:${d.toFixed(2)}s"` : ''}>${esc(text)}</div>`;
+        d += cls0 === 'cm' ? 0.8 : 0.12;
+      }
+    }
+    const box = $(`#${p}-term`); box.innerHTML = html; box.scrollTop = box.scrollHeight; // fills from the top, old lines scroll off
+    narrate(p, steps[k].k, steps[k].m);
+  };
+}
+R.term = termSlide('term', [
+  { k: 'Sync', lines: [['cm', '$ search-index sync ./pages'], ['', 'scanned 412 pages, 3 changed'], ['ok', 'keyword index: 3 updated'], ['ok', 'vector index: 3 updated']],
+    m: 'Before searching, the sync job <b>updates both indexes</b> from the changed pages only.' },
+  { k: 'By words', lines: [['cm', '$ search "network policy blocks egress"'], ['', '1  egress-policy-guide.md    all words'], ['', '2  proxy-settings.md         some words'], ['', '3  egress-outage-report.md   some words']],
+    m: 'By words alone the outage report is <b>third</b>, behind a page that only shares words with the query.' },
+  { k: 'Hybrid', hl: true, lines: [['cm', '$ search "network policy blocks egress" --hybrid'], ['', '1  egress-policy-guide.md    all words'], ['hit', '2  egress-outage-report.md   words + meaning'], ['', '3  isolation-decision.md     meaning']],
+    m: 'With <code>--hybrid</code> it moves up to <b>second</b>: it is close to the query by meaning too.' }
+]);
 
 function Sim(el, W, GAP, slots) {
   const boxes = {}, items = {}, TOP = 52, PITCH = 52;
@@ -543,6 +615,31 @@ R.sim = simSlide('s', 300, 50, 4, { api: 2 }, [
   { k: 'Move', m: 'server-B stops taking work; its copy is <b>stopping while a new copy starts</b> on server-C.', n: [['A', 'server-A', '', ['api-1:r', 'db-1:r']], ['B', 'server-B', 'cordon', ['api-2:t']], ['C', 'server-C', 'new', ['api-3:s<api-2']]] },
   { k: 'Done', m: 'server-B is gone and the API had <b>at least one ready copy the whole time</b>.', n: [['A', 'server-A', '', ['api-1:r', 'db-1:r']], ['C', 'server-C', '', ['api-3:r']]] }
 ]);
+R.flow = graphSlide('flow', {
+  you: [0, 139, 160, 62, 'You', 'audience + goal'],
+  ask: [210, 139, 180, 62, 'Intake', 'what Claude asks'],
+  rec: [450, 40, 210, 62, 'Slides', 'recipe + story'],
+  eng: [450, 238, 210, 62, 'Diagrams', 'engines + icons'],
+  chk: [720, 139, 200, 62, 'check_deck.sh', 'every slide'],
+  html: [980, 60, 172, 62, 'deck.html', 'one file'],
+  pdf: [980, 218, 172, 62, 'deck.pdf', 'page per slide']
+}, ['you>ask', 'ask>rec', 'ask>eng', 'rec>chk', 'eng>chk', 'chk>html', 'chk>pdf'], [
+  { k: 'Ask', on: 'you ask', f: 'you>ask', m: 'You say who the deck is for and <b>the one thing they should do after it</b>.' },
+  { k: 'Intake', on: 'you ask rec eng', e: 'you>ask', f: 'ask>rec ask>eng', hi: 'ask', m: 'Claude asks the rest: live or <b>read alone</b>, language, how much internal detail.' },
+  { k: 'Check', on: 'you ask rec eng chk', e: 'you>ask ask>rec ask>eng', f: 'rec>chk eng>chk', warn: 'chk', m: 'A script screenshots <b>the last step of every slide</b>; overlaps get fixed before anyone sees them.' },
+  { k: 'Ship', on: '*', e: 'you>ask ask>rec ask>eng rec>chk eng>chk', f: 'chk>html chk>pdf', ok: 'html pdf', m: 'One HTML file to share by link, and <b>a PDF</b> for people who cannot open it.' }
+]);
+R.term = termSlide('term', [
+  { k: 'Icons', lines: [["cm", "$ python3 -I icons.py aws-icons/ lambda='\u2026/Arch_AWS-Lambda_48.svg' s3='\u2026/Arch_Amazon-Simple-Storage-Service_48.svg'"], ["", "const ICONS = {\"lambda\": \"data:image/svg+xml;base64,PD94bWwg\u2026\", \"s3\": \"data:image/svg+xml;base64,PD94bWwg\u2026\"};"]],
+    m: '<code>icons.py</code> turns the official AWS icon files into <b>one map inlined in the deck</b>, and refuses SVGs with scripts.' },
+  { k: 'Check', clear: true, lines: [["cm", "$ bash check_deck.sh docs/index.html out/"], ["", "s1: 1/10 -> out/s1.png"], ["hit", "s2: 2/10 \u00b7 step 4/4 -> out/s2.png"], ["", "s3: 3/10 \u00b7 step 3/3 -> out/s3.png"], ["", "s4: 4/10 \u00b7 step 4/4 -> out/s4.png"], ["", "s5: 5/10 \u00b7 step 4/4 -> out/s5.png"], ["", "s6: 6/10 \u00b7 step 3/3 -> out/s6.png"], ["", "s7: 7/10 \u00b7 step 3/3 -> out/s7.png"], ["", "s8: 8/10 \u00b7 step 2/2 -> out/s8.png"], ["", "s9: 9/10 \u00b7 step 2/2 -> out/s9.png"], ["", "s10: 10/10 \u00b7 step 4/4 -> out/s10.png"], ["ok", "pdf: out/deck.pdf"]],
+    m: '<code>check_deck.sh</code> takes <b>a screenshot of the last step of every slide</b> and prints the PDF.' },
+  { k: 'Counter', hl: true, lines: [],
+    m: 'The counter is read from the page, so <b>"step 4/4" proves the screenshot shows the last step</b>.' }
+]);
+R.ctl = k => narrate('ctl', ['On screen', 'Elsewhere'][k], [
+  'Keyboard, click and swipe, <b>notes for reading alone</b>, full screen.',
+  'For paper and calm screens: <b>a PDF</b>, reduced motion, and nothing to install.'][k]);
 R.close = k => narrate('close', ['Close', 'Install', 'Ask', 'Check'][k], [
   'Three neutral actions, <b>one per step</b>.',
   'One command in Claude Code, <b>no hooks, servers or network calls</b>.',

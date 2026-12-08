@@ -10,7 +10,7 @@ A deck here is a fixed 16:9 stage (1280x720, scaled to the window) with step bui
 
 Files next to this one:
 - `template.html`: the stage, the controls and the Sim engine for "objects in boxes" (pods on nodes, jobs on workers).
-- `example.html`: a 5-slide deck with the other engines (Graph, MeaningMap, Lists, bars) and notes open by default. Copy its `<style>` and the engine part of its `<script>`; replace the slides and the `R` renderers.
+- `example.html`: a 6-slide deck with the other engines (Graph, MeaningMap, Lists, Terminal, bars) and notes open by default. Copy its `<style>` and the engine part of its `<script>`; replace the slides and the `R` renderers.
 - `icons.py`: builds `const ICONS = {...}` from any icon files on disk (official cloud architecture icons, Kubernetes/CNCF icons, vendor logos, general icon sets), for Graph nodes and group boxes.
 - `check_deck.sh`: screenshots the last step of every slide with headless Chrome, prints each step counter and prints the deck to `deck.pdf`.
 
@@ -78,6 +78,7 @@ Layout that fits:
 | MeaningMap (`example.html`) | "points close by meaning" (embeddings, clusters) | `{on, cls, at: {id:[x,y]}, lines: [[a,b,cls]]}` |
 | Lists (`example.html`) | rankings merging, items moving between columns | `{id: [col, row, cls]}` |
 | bars | before/after numbers | grow `width` on entry, reset on leave |
+| Terminal (`example.html`) | a command and its output: a CLI, a script, an agent's tool calls | `[{k, m, lines: [[cls, text]], hl, clear}]`; step k shows every line up to k |
 
 Sim rules:
 - Positions are states. A step says where every object is, and CSS transitions on `transform` move them (0.6-0.7 s, `cubic-bezier(.3,.7,.2,1)`).
@@ -88,6 +89,12 @@ Graph rules:
 - `e` draws an edge, `f` puts moving packets on it, `fb` makes them red.
 - An edge `'a>b~v'` or `'a>b~h'` forces the route. Without it the route is horizontal only when the boxes do not overlap in x. Force it when a curve would cross a box.
 - A point label that collides with a neighbour in MeaningMap: give it label side `'r'`, or move the point.
+
+Terminal rules:
+- Output comes from a real run of the real command, trimmed to what the step needs. Never type output from memory: the audience runs the same command later.
+- One command per step. The command types in, then its output follows. Mark the line the step is about with `hit` and `hl: true`, rather than adding a second highlight colour.
+- Hide hostnames, account ids and tokens before pasting. Keep paths and flags as they are.
+- `clear: true` starts a fresh screen when the story moves to a new topic. Lines past the box scroll off the top.
 
 ## Icons and logos
 Diagrams use the official icons of whatever they show, not hand-drawn shapes, and the **first** version already has them: every service, resource, client and vendor box gets its icon, and the title slide carries the main logos. Audiences notice their absence. Ask which platforms the deck covers if it is not obvious.
@@ -136,6 +143,7 @@ Steps:
   - stage `#fbfcfe` on `#d9dee6`;
   - ink `#0f1726`, accent blue `#1d5bd6`;
   - amber `#c05a00` for warnings, red `#c62828` for errors, green `#11804a` for OK.
+- **Notes panel:** a text column of at most about 1100px, centred, with a font that grows with the screen (`clamp(16px,1.15vw,21px)`); a full-width line of 16px text is unreadable on a wide monitor. Notes are HTML: paragraphs, lists and one bold phrase, like the slides.
 - **Reduced motion:** with the system setting `prefers-reduced-motion`, steps change without travel and flow packets are hidden. The state of every step must still read without the movement.
 - **No dark theme:** dark slides wash out on projectors and in screen shares.
 - **Type scale** (px on the 1280x720 stage; a 1080p full screen shows 1.5x):

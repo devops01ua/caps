@@ -1,8 +1,8 @@
 {
   "name": "interactive-html-deck",
   "displayName": "Interactive HTML deck",
-  "version": "0.4.0",
-  "description": "Build presentations as one self-contained HTML file: a fixed 16:9 stage with step builds, animated diagrams (graphs with moving packets, objects moving between boxes, a map of meaning, merging lists, before/after bars), speaker notes, keyboard and touch controls, a PDF export and a headless-Chrome check of every slide. Works with official icons of any cloud (AWS, Azure, Google Cloud), Kubernetes and vendor logos.",
+  "version": "0.5.0",
+  "description": "Build presentations as one self-contained HTML file: a fixed 16:9 stage with step builds, animated diagrams (graphs with moving packets, objects moving between boxes, a map of meaning, merging lists, before/after bars), a terminal replay, speaker notes, keyboard and touch controls, a PDF export and a headless-Chrome check of every slide. Works with official icons of any cloud (AWS, Azure, Google Cloud), Kubernetes and vendor logos.",
   "author": {
     "name": "devops01ua"
   },

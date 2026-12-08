@@ -4,6 +4,8 @@ usage: python3 -I docs/build.py <unzipped AWS Architecture Icons package dir>
 The AWS icons are inlined into docs/index.html only (a diagram, which AWS allows:
 "We allow customers and partners to use these toolkits and assets to create architecture diagrams").
 The icon package itself is not committed. Get it from https://aws.amazon.com/architecture/icons/
+Slides about the skill itself live in docs/slides/. The terminal slide replays docs/term-output.json:
+after a change that adds or removes slides, run docs/term_output.py with the same argument, then this script again.
 """
 import json, subprocess, sys
 from pathlib import Path
@@ -62,10 +64,12 @@ s = rep(s, '<div class="eyebrow" style="margin-top:28px">Example deck · hybrid 
         '<div class="eyebrow" style="margin-top:28px">Claude Code skill · interactive-html-deck</div>')
 s = rep(s, '<h1 style="margin-top:22px;max-width:600px">How hybrid search finds a page</h1>',
         '<h1 style="margin-top:22px;max-width:600px">Decks that move, in one HTML file</h1>')
-s = rep(s, 'A short demo of the engines in this skill: a graph with moving packets, a map of meaning, lists that merge, and before/after bars. All numbers are illustrative.',
-        'Click through what the skill builds: animated diagrams with official cloud icons, objects moving between boxes, a map of meaning, merging lists, before/after bars and an action-items close. All numbers are illustrative.')
+s = rep(s, 'A short demo of <b>the engines in this skill</b>: a graph with moving packets, a map of meaning, lists that merge, a terminal and before/after bars. All numbers are illustrative.',
+        'Click through <b>what the skill builds</b>: how a deck gets made, a terminal replay, diagrams with official cloud icons, objects moving between boxes, a map of meaning, merging lists and before/after bars. It prints to PDF. Numbers are illustrative.')
 hint = s[s.index('<p style="position:absolute;left:64px;bottom:44px;'):]
 hint = hint[:hint.index('</p>') + 4]
+s = rep(s, "→ / click: next step", "→ / click / swipe: next step")
+hint = hint.replace("→ / click: next step", "→ / click / swipe: next step")
 s = rep(s, hint, '''<div class="links">
     <a href="https://github.com/devops01ua/caps/tree/main/plugins/interactive-html-deck">github.com/devops01ua/caps →</a>
     <span>Install: <code>/plugin install interactive-html-deck --marketplace devops01ua/caps</code></span>
@@ -74,33 +78,47 @@ s = rep(s, hint, '''<div class="links">
 s = rep(s, "<aside><b>How to read.</b>",
         "<aside><b>How to read.</b> This deck is itself built with the skill: the same template, engines and checks you get after installing it. ")
 
-for old, new in [("Graph engine · 1 of 4", "Graph engine · 1 of 6"), ("MeaningMap engine · 2 of 4", "MeaningMap engine · 4 of 6"),
-                 ("Lists engine · 3 of 4", "Lists engine · 5 of 6"), ("Bars · 4 of 4", "Bars · 6 of 6")]:
+for old, new in [("MeaningMap engine · 2 of 5", "MeaningMap engine · 5 of 8"),
+                 ("Lists engine · 3 of 5", "Lists engine · 6 of 8"), ("Bars · 5 of 5", "Bars · 7 of 8")]:
     s = rep(s, old, new)
+
+
+def section(s, sid):
+    """the <section> with data-id=sid, from its comment line to the blank line after it"""
+    a = s.rindex("<!--", 0, s.index(f'data-id="{sid}"'))
+    return s[a:s.index("</section>", a) + len("</section>\n\n")]
+
+
+# slides about the skill itself replace the example's graph and terminal slides
+DOCS = ROOT / "docs"
+s = rep(s, section(s, "term"), "")
+s = rep(s, section(s, "built"), (DOCS / "slides/flow_term.html").read_text())
+# real output of icons.py and check_deck.sh on this deck: docs/term-output.json, refreshed by docs/term_output.sh
+TERM = json.loads((DOCS / "term-output.json").read_text())
 
 # ---------- new slides: AWS graph, Sim ----------
 aws_slide = f'''<!-- aws -->
 <section class="slide" data-steps="4" data-id="aws">
-  <div class="eyebrow">Graph engine with AWS icons · 2 of 6</div>
-  <h2>The same search on AWS: official icons, group boxes, and a service that fails</h2>
+  <div class="eyebrow">Graph engine with AWS icons · 3 of 8</div>
+  <h2>A search on AWS: official icons, group boxes, and a service that fails</h2>
   <div class="uc"><b>Scenario.</b> A user searches the docs site; a minute earlier an author uploaded a new page.</div>
   <div class="simbox g" id="g-aws">
     <div class="grp cloud" style="left:168px;top:0;width:984px;height:338px"><div class="gl"><img src="{ICONS['g_cloud']}" alt="">AWS Cloud</div></div>
     <div class="grp region" style="left:404px;top:36px;width:736px;height:290px"><div class="gl"><img src="{ICONS['g_region']}" alt="">Region</div></div>
   </div>
   <div class="narr"><div class="k" id="aws-k"></div><div class="t" id="aws-t"></div></div>
-  <aside>Icons are the official <b>AWS Architecture Icons</b> (package of 07/31/2026), inlined as data URIs with <code>icons.py</code>. AWS: "We allow customers and partners to use these toolkits and assets to create architecture diagrams." A node takes the icon key as its 8th field: <code>[x, y, w, h, 'Lambda', 'search-api', '', 'lambda']</code>. Group boxes are <code>.grp cloud</code> and <code>.grp region</code> divs in the provider's colours. The same works with Azure, Google Cloud, Kubernetes icons or vendor logos. The architecture is an example, not a recommendation.</aside>
+  <aside><p>Icons are the official <b>AWS Architecture Icons</b> (package of 07/31/2026), inlined as data URIs with <code>icons.py</code>. AWS allows them in architecture diagrams.</p><ul><li>A node takes the icon key as its 8th field: <code>[x, y, w, h, 'Lambda', 'search-api', '', 'lambda']</code>.</li><li>Group boxes are <code>.grp cloud</code> and <code>.grp region</code> divs in the provider's colours.</li><li>The same works with Azure, Google Cloud, Kubernetes icons or vendor logos.</li></ul><p>The architecture is an example, not a recommendation.</p></aside>
 </section>
 
 '''
 sim_slide = '''<!-- sim -->
 <section class="slide" data-steps="4" data-id="sim">
-  <div class="eyebrow">Sim engine · 3 of 6</div>
+  <div class="eyebrow">Sim engine · 4 of 8</div>
   <h2>Objects move between boxes: a server is replaced while the service keeps running</h2>
   <div class="uc"><b>Scenario.</b> The search API runs as 2 copies; one of the servers under it has to be replaced tonight.</div>
   <div class="simbox" id="s-sim"></div>
   <div class="narr"><div class="k" id="s-k"></div><div class="t" id="s-t"></div></div>
-  <aside>Sim state for every step is the full list of boxes and the items in each: <code>[[box, label, cls, ['item:state&lt;from']]]</code>. An item written as <code>api-3:s&lt;api-2</code> flies in from where <code>api-2</code> was. The counter under the boxes counts ready copies per service. Boxes can be servers, Kubernetes nodes, queues, warehouses or teams.</aside>
+  <aside><ul><li>Every step passes the full list of boxes and their items: <code>[[box, label, cls, ['item:state&lt;from']]]</code>.</li><li><code>api-3:s&lt;api-2</code> flies in from where <code>api-2</code> was.</li><li>The counter under the boxes counts ready copies per service.</li></ul><p>Boxes can be servers, Kubernetes nodes, queues, warehouses or teams.</p></aside>
 </section>
 
 <!-- 3 -->'''
@@ -121,7 +139,7 @@ close = '''
 </section>
 
 </div></div>'''
-s = rep(s, "\n</div></div>", close)
+s = rep(s, "\n</div></div>", "\n" + (DOCS / "slides/ctl.html").read_text() + close)
 
 s = rep(s, "const ICONS = {}; // optional: paste the output of icons.py here",
         icons_js + " // AWS Architecture Icons 07/31/2026, built with icons.py")
@@ -148,7 +166,7 @@ R.sim = simSlide('s', 300, 50, 4, { api: 2 }, [
   { k: 'Move', m: 'server-B stops taking work; its copy is <b>stopping while a new copy starts</b> on server-C.', n: [['A', 'server-A', '', ['api-1:r', 'db-1:r']], ['B', 'server-B', 'cordon', ['api-2:t']], ['C', 'server-C', 'new', ['api-3:s<api-2']]] },
   { k: 'Done', m: 'server-B is gone and the API had <b>at least one ready copy the whole time</b>.', n: [['A', 'server-A', '', ['api-1:r', 'db-1:r']], ['C', 'server-C', '', ['api-3:r']]] }
 ]);
-R.close = k => narrate('close', ['Close', 'Install', 'Ask', 'Check'][k], [
+''' + (DOCS / "slides/render.js").read_text().replace('__ICONS__', json.dumps(TERM['icons'])).replace('__DECK__', json.dumps(TERM['deck'])) + '''R.close = k => narrate('close', ['Close', 'Install', 'Ask', 'Check'][k], [
   'Three neutral actions, <b>one per step</b>.',
   'One command in Claude Code, <b>no hooks, servers or network calls</b>.',
   'The intake questions keep the deck <b>to one goal</b>.',
