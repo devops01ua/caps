@@ -19,7 +19,7 @@ On older Claude Code: `/plugin marketplace add devops01ua/caps`, then `/plugin i
 | `skills/interactive-html-deck/SKILL.md` | The method: intake questions, slide recipe, story order, engines, numbers, text, look, controls, shipping checks |
 | `template.html` | Stage, controls and the Sim engine (objects in boxes) |
 | `example.html` | A 5-slide English example with the Graph, MeaningMap, Lists and bar engines; all numbers are illustrative |
-| `aws_icons.py` | Builds a `const ICONS = {...}` map from the official AWS Architecture Icons package you download yourself |
+| `icons.py` | Builds a `const ICONS = {...}` map from icon files you download yourself: AWS, Azure or Google Cloud architecture icons, Kubernetes/CNCF icons, vendor logos, or a generic set such as Lucide |
 | `check_deck.sh` | Takes a headless Chrome screenshot of the last step of every slide and prints each step counter |
 
 Open `example.html` in a browser to see it: arrow keys or click to step, N for notes, F for full screen, `#s3-2` in the URL to jump to slide 3, step 2.
@@ -28,11 +28,20 @@ Open `example.html` in a browser to see it: arrow keys or click to step, N for n
 
 Nothing runs on its own. The skill has no hooks, MCP servers or network calls.
 
-- `aws_icons.py` reads SVG files from a local folder you pass on the command line and prints JavaScript to stdout.
+- `icons.py` reads SVG/PNG files from a local folder you pass on the command line and prints JavaScript to stdout. It refuses SVGs that contain scripts or event handlers.
 - `check_deck.sh` starts a local headless Chrome (path in `CHROME`, macOS default otherwise) on a local file and writes PNG screenshots to the folder you pass.
 - The HTML files load two fonts from Google Fonts (Onest, JetBrains Mono). Remove the `<link>` tags to work fully offline; the system font fallback is defined.
 
-AWS Architecture Icons are not included. Download them from https://aws.amazon.com/architecture/icons/ under AWS's own terms.
+No icons or logos are included. Download the sets you need under their own terms:
+
+- AWS: https://aws.amazon.com/architecture/icons/
+- Microsoft Azure: https://learn.microsoft.com/azure/architecture/icons/
+- Google Cloud: https://cloud.google.com/icons
+- Kubernetes: https://github.com/kubernetes/community/tree/master/icons
+- CNCF projects: https://github.com/cncf/artwork
+- Generic icons: https://lucide.dev or https://tabler.io/icons
+
+The skill itself is not tied to any cloud: the engines draw boxes, edges and moving objects, and the icons are whatever you feed them.
 
 ## License
 

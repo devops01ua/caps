@@ -72,6 +72,7 @@ code{font-family:var(--f-mono);font-size:.88em;background:var(--surface-2);paddi
 .grp.cloud{border-color:#232F3E} .grp.cloud .gl{color:#232F3E}
 .grp.region{border-color:#00A4A6;border-style:dashed} .grp.region .gl{color:#00A4A6}
 .grp.acct{border-color:#E7157B} .grp.acct .gl{color:#E7157B}
+.grp.zone{border-color:#8a94a6;border-style:dashed} .grp.zone .gl{color:#4a5568} /* neutral group: cluster, network, data centre, any provider */
 .gn.lane{border:none;background:none;padding:0} .gn.lane b{font:600 13px var(--f-body);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
 .pk{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(29,91,214,.18);offset-rotate:0deg;offset-anchor:center;animation:fl 1.7s linear infinite}
 .pk.b{background:var(--bad);box-shadow:0 0 0 4px rgba(198,40,40,.18)}
@@ -157,7 +158,7 @@ pre.entry .ln.k0{opacity:1}
   <div class="uc"><b>Scenario.</b> Someone saves a new page. A minute later both indexes know about it.</div>
   <div class="simbox g" id="g-built"></div>
   <div class="narr"><div class="k" id="built-k"></div><div class="t" id="built-t"></div></div>
-  <aside>Graph nodes are <code>[x, y, w, h, title, subtitle, cls, iconKey]</code>. This example has no icon keys; to use official cloud icons, build an <code>ICONS</code> map with <code>aws_icons.py</code> and add the key as the 8th field. Edges are <code>'a>b'</code>; add <code>~h</code> or <code>~v</code> to force the route.</aside>
+  <aside>Graph nodes are <code>[x, y, w, h, title, subtitle, cls, iconKey]</code>. This example has no icon keys; to use official icons (any cloud, Kubernetes, vendor logos), build an <code>ICONS</code> map with <code>icons.py</code> and add the key as the 8th field. Edges are <code>'a>b'</code>; add <code>~h</code> or <code>~v</code> to force the route.</aside>
 </section>
 
 <!-- 3 -->
@@ -331,7 +332,7 @@ function Lists(el, cols, items) {
 
 const R = {};
 const $$ = s => document.querySelector(s);
-const ICONS = {}; // optional: paste the output of aws_icons.py here
+const ICONS = {}; // optional: paste the output of icons.py here
 
 R.title = (() => {
   let show = null;

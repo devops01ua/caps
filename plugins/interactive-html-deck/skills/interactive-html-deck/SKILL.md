@@ -1,6 +1,6 @@
 ---
 name: interactive-html-deck
-description: Use when asked for an interactive presentation, a deck, slides, a talk, a briefing for management or a vendor, a video backdrop, or an "explain it in simple words" piece built as one HTML file, especially one that has to show a process moving (pods between nodes, requests through services, data through a pipeline, search results merging) or has to be read alone without a presenter.
+description: Use when asked for an interactive presentation, a deck, slides, a talk, a briefing for management, a customer or a vendor, a video backdrop, or an "explain it in simple words" piece built as one HTML file, especially one that has to show a process moving (requests through services on any cloud or on-prem, jobs between workers, data through a pipeline, a customer through a business process, search results merging) or has to be read alone without a presenter.
 ---
 
 # Interactive HTML deck
@@ -11,12 +11,12 @@ A deck here is a fixed 16:9 stage (1280x720, scaled to the window) with step bui
 Files next to this one:
 - `template.html`: the stage, the controls and the Sim engine for "objects in boxes" (pods on nodes, jobs on workers).
 - `example.html`: a 5-slide deck with the other engines (Graph, MeaningMap, Lists, bars) and notes open by default. Copy its `<style>` and the engine part of its `<script>`; replace the slides and the `R` renderers.
-- `aws_icons.py`: builds `const ICONS = {...}` from the official AWS Architecture Icons package, for Graph nodes.
+- `icons.py`: builds `const ICONS = {...}` from any icon files on disk (official cloud architecture icons, Kubernetes/CNCF icons, vendor logos, general icon sets), for Graph nodes and group boxes.
 - `check_deck.sh`: screenshots the last step of every slide with headless Chrome and prints each step counter.
 
 ## Before building
 Ask, or restate and confirm, these things:
-- who the audience is (developers, team lead, management, a vendor, video viewers);
+- who the audience is (developers, team lead, management, a customer, a vendor, video viewers);
 - the one goal of the deck, and what the audience should do after it;
 - whether it is presented live, recorded, or **read alone**;
 - the language;
@@ -89,17 +89,28 @@ Graph rules:
 - An edge `'a>b~v'` or `'a>b~h'` forces the route. Without it the route is horizontal only when the boxes do not overlap in x. Force it when a curve would cross a box.
 - A point label that collides with a neighbour in MeaningMap: give it label side `'r'`, or move the point.
 
-## Cloud icons and vendor logos
-For AWS diagrams, use the official AWS Architecture Icons, not hand-drawn shapes, and put them in the **first** version: every service, resource, client and vendor box gets its icon, and the title slide carries the main logos. Audiences notice their absence.
-1. Download the current "Icon package" zip from aws.amazon.com/architecture/icons into its own empty folder and unzip it. A package left in an old temp folder may have been emptied by cleanup, so check the file count before relying on it.
-2. Build the icon map: `python3 -I aws_icons.py <pkg> lambda=Architecture-Service-Icons_*/Arch_Compute/48/Arch_AWS-Lambda_48.svg ...`
+## Icons and logos
+Diagrams use the official icons of whatever they show, not hand-drawn shapes, and the **first** version already has them: every service, resource, client and vendor box gets its icon, and the title slide carries the main logos. Audiences notice their absence. Ask which platforms the deck covers if it is not obvious.
+
+**Where to get them** (download each set yourself into its own empty folder, under its own terms; never commit them to a repository you publish):
+
+| Subject | Official source |
+|---|---|
+| AWS | Architecture Icons package, aws.amazon.com/architecture/icons |
+| Microsoft Azure | Azure architecture icons, learn.microsoft.com/azure/architecture/icons |
+| Google Cloud | Google Cloud icons, cloud.google.com/icons |
+| Kubernetes objects (pod, node, service, ingress) | github.com/kubernetes/community, folder `icons` |
+| CNCF projects (Prometheus, Argo, Istio, Helm...) | github.com/cncf/artwork |
+| Any company or product logo | the SVG in the header of the vendor's own site, or its press/brand page |
+| Generic things (user, laptop, server, database, queue, document) when no vendor applies | an open icon set such as Lucide or Tabler |
+
+Steps:
+1. Unzip or clone the set into a new empty folder. A set left in an old temp folder may have been emptied by cleanup, so check the file count before relying on it.
+2. Build the map, mixing sets as needed: `python3 -I icons.py <root> lambda='aws/Architecture-Service-Icons_*/Arch_Compute/48/Arch_AWS-Lambda_48.svg' pod=k8s/icons/svg/resources/labeled/pod.svg user=lucide/icons/user.svg`. It refuses SVGs with scripts or event handlers.
 3. Replace `const ICONS = {}` with the output. A Graph node takes the key as its 8th field.
-4. Group boxes (AWS Cloud, Region, Account) are `.grp` divs with the group icon, coloured as in the package: Cloud `#232F3E` solid, Region `#00A4A6` dashed, Account `#E7157B` solid.
-
-5. Useful general icons: `Res_General-Icons/Res_48_Light/Res_Mobile-client`, `Res_Client`, `Res_Internet`, `Res_User`.
-6. **Vendor logos** (a CDN, a SaaS, a git host): take the SVG the vendor's own site uses, check it for `<script` and `onload`, and inline it through `aws_icons.py`. Render it once on the light stage first: a "light" logo variant is meant for dark backgrounds and disappears on white. A wordmark is wide, so size it separately (the engine puts `data-k="<key>"` on the img, e.g. `.gn.ic img[data-k="vendor"]{width:92px;height:auto}`) and leave the node title empty.
-
-Keep the icon package and vendor logos out of any repository you publish; generate the map per deck.
+4. **Group boxes** (cloud, region, account, subscription, project, cluster, network, data centre) are `.grp` divs with the group icon. Use the provider's own group colours when its guide defines them; otherwise a neutral `.grp.zone` (grey dashed). AWS: Cloud `#232F3E` solid, Region `#00A4A6` dashed, Account `#E7157B` solid.
+5. **Logos:** check a vendor SVG for `<script` and `onload` before using it (the script does this too). Render it once on the light stage first: a "light" or "white" logo variant is meant for dark backgrounds and disappears on white. A wordmark is wide, so size it separately (the engine puts `data-k="<key>"` on the img, e.g. `.gn.ic img[data-k="vendor"]{width:92px;height:auto}`) and leave the node title empty.
+6. One style per diagram: do not mix a provider's flat icons with another set's outline icons in the same box row; when sets clash, use the generic set for the odd ones out.
 
 ## Numbers
 - **Source:** every figure comes from a live read, an export, or a run made for this deck, and the notes name the source and date. An estimate is labelled "estimate" on the slide.
@@ -115,7 +126,9 @@ Keep the icon package and vendor logos out of any repository you publish; genera
   - bold on whole sentences, or on several phrases in one step;
   - "That is the real win" style endings.
 - **Bold:** the main thought should be visible at a glance. Bold one key phrase in every narration step and every card text, plus titles, tiles and card headings. One phrase per step, not whole sentences; style it as `.narr .t b{font-weight:700;color:var(--ink)}` and `.ask span b{display:inline;font:inherit;font-weight:700}` so it does not pick up block or accent styles.
-- **Terms:** in a non-English deck, keep technical terms in English and explain each once.
+- **Terms:** in a non-English deck, keep technical terms in English and explain each once. Use short "-" dashes, not long ones.
+- **Enumerations as lists:** never run three or more items together in one line ("replicas 2, budget 1, delay 15 s, timeout 45 s"). Write them as a list: numbered when order or steps matter, bullets otherwise. This holds on slides, in cards and in the notes. A narration sentence may still name two items in prose. In a card use `<ul>` (a mono `ul.kv` for `key: value` settings) and add `.ask li b{display:inline;font:inherit;font-weight:700}`.
+- **Real names:** any setting, field, command or input the audience must use is copied from its current source (the code on the main branch, the form, the API spec), not from memory or an older deck. A name that is almost right sends people to search for something that does not exist.
 
 ## Look
 - **Theme:** one light, high-contrast theme that survives a projector.
@@ -159,12 +172,14 @@ For a recorded deck: keyboard only, `cursor:none`, no click targets, and the bot
 | Notes hidden in a deck read alone | `body.shownotes` by default |
 | Price or count from memory | Price list or live read, date in the notes |
 | "not built yet" left after the thing shipped | Search for stale words on every state change |
-| Hand-drawn cloud boxes | `aws_icons.py` with the official package |
+| Hand-drawn service boxes | Official icons through `icons.py` |
 | AI-sounding narration | Plain-language pass before the first publish |
 | Main thoughts not bold | One bold key phrase per narration step and card |
 | No icons or vendor logos in the first version | Icons on every service and vendor box from the start |
 | Operations internals on a developer slide | Move them to the notes |
 | "Question for <name>" on the last slide | Neutral action items |
 | A status category of the source list left out | Re-read the source, show every status |
+| Three or more items in one line | A numbered or bulleted list |
+| A field or setting name from memory | Copy it from the current source |
 | Counter "wrong" in a screenshot | Read the DOM dump line from `check_deck.sh` |
 | Demo in a separate page | Interactive demo slides inside the same deck |
