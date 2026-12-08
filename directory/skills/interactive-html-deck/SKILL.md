@@ -147,6 +147,10 @@ Steps:
 - **Notes panel:** full width, with a font that grows with the screen (`clamp(16px,1.15vw,21px)`). Every main thought starts on its own line: one `<p>` or list item per thought, never one long paragraph. Each paragraph has one bold key phrase, like the slides.
 - **Links and commands never wrap:** an inline link stays on one line (`a{white-space:nowrap}`); a command, URL or path on its own line gets `class="fit"`, and `fitText()` shrinks its font until it fits. If it would go below 13px, give it a wider box (a full-width card) instead.
 - **Reduced motion:** with the system setting `prefers-reduced-motion`, steps change without travel and flow packets are hidden. The state of every step must still read without the movement.
+- **Fill the stage:** the last step of a slide, which is also its screenshot and PDF page, must not leave half the stage empty.
+  - Size boxes so the widest step fills the 1152px stage.
+  - When items move out of a column, leave them there as ghosts (dimmed, outlined), so the source stays readable.
+  - Keep related blocks (bars and their tiles) within about 40px of each other.
 - **No dark theme:** dark slides wash out on projectors and in screen shares.
 - **Type scale** (px on the 1280x720 stage; a 1080p full screen shows 1.5x):
   - h1 54-56, line-height 1.08; h2 30, line-height 1.18, at most 2 lines;
@@ -202,5 +206,8 @@ For a recorded deck: keyboard only, `cursor:none`, no click targets, and the bot
 | A status category of the source list left out | Re-read the source, show every status |
 | Three or more items in one line | A numbered or bulleted list |
 | A field or setting name from memory | Copy it from the current source |
+| Half the stage empty on the last step | Wider boxes, ghosts in the source columns |
+| A command or link split over two lines | `class="fit"`, or a full-width card |
+| Notes as one long paragraph | One thought per line, one bold phrase each |
 | Counter "wrong" in a screenshot | Read the counter from `--dump-dom` |
 | Demo in a separate page | Interactive demo slides inside the same deck |
