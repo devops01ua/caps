@@ -13,6 +13,16 @@ Live demo, built with the full plugin: https://devops01ua.github.io/caps/
 | Speaker notes | On N, and open by default for a deck read alone | Only in the PPTX export, if any |
 | Story | Intake questions and recipes for problem, "explain in simple words" and agreement decks | Layout rules only |
 
+Why this matters:
+
+- How something works is a change over time. A step here is a full state of the diagram, so moving forward animates the change and moving back shows the previous state again; a link like `#s4-3` opens slide 4 at step 3.
+- Claude writes data for the engines (which boxes are lit, where each item sits), not animation code, so every deck behaves the same way.
+- A deck is usually sent around after the meeting. The scenario line, the narration strip for each step and the notes panel keep it readable without the speaker.
+- Before building, the skill asks about the audience, the goal, live or read alone, and how much internal detail to show; every figure needs a source and a date in the notes.
+- The stage is a fixed 1280x720 that scales to any window, with one light theme and no text below 15px, so the slides stay readable on a projector and in a screen share.
+
+The full plugin, `interactive-html-deck`, adds two scripts: `icons.py` for official cloud and Kubernetes icons, and `check_deck.sh`, which screenshots the last step of every slide in headless Chrome and writes a PDF. Its README has the longer comparison.
+
 For a pitch deck with a theme to pick from, one of the others fits better.
 
 ## Install
