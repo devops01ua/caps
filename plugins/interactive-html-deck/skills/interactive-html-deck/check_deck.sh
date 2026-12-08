@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Screenshot the last step of every slide of a deck, plus a DOM dump of each counter.
 # usage: bash check_deck.sh <deck.html> <out dir>   (needs Chrome or Chromium)
+# Also prints the whole deck to <out dir>/deck.pdf, one page per slide at its last step.
 # Read every PNG: look for the h2 over the .uc line, text past the narration strip, labels on top of
 # each other, edges through boxes. Headless capture can show the step before the one asked for
 # (virtual time); the DOM dump line "N/M · step k/K" is the truth for the counter.
@@ -17,3 +18,6 @@ for k in $steps; do
     | grep -o '<span id="where">[^<]*' | sed 's/<span id="where">//')
   echo "s$i: $where -> $out/s$i.png"
 done
+"$chrome" --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=6000 \
+  --print-to-pdf="$out/deck.pdf" "file://$deck?print" >/dev/null 2>&1
+echo "pdf: $out/deck.pdf"

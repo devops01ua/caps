@@ -12,7 +12,7 @@ Files next to this one:
 - `template.html`: the stage, the controls and the Sim engine for "objects in boxes" (pods on nodes, jobs on workers).
 - `example.html`: a 5-slide deck with the other engines (Graph, MeaningMap, Lists, bars) and notes open by default. Copy its `<style>` and the engine part of its `<script>`; replace the slides and the `R` renderers.
 - `icons.py`: builds `const ICONS = {...}` from any icon files on disk (official cloud architecture icons, Kubernetes/CNCF icons, vendor logos, general icon sets), for Graph nodes and group boxes.
-- `check_deck.sh`: screenshots the last step of every slide with headless Chrome and prints each step counter.
+- `check_deck.sh`: screenshots the last step of every slide with headless Chrome, prints each step counter and prints the deck to `deck.pdf`.
 
 ## Before building
 Ask, or restate and confirm, these things:
@@ -136,6 +136,7 @@ Steps:
   - stage `#fbfcfe` on `#d9dee6`;
   - ink `#0f1726`, accent blue `#1d5bd6`;
   - amber `#c05a00` for warnings, red `#c62828` for errors, green `#11804a` for OK.
+- **Reduced motion:** with the system setting `prefers-reduced-motion`, steps change without travel and flow packets are hidden. The state of every step must still read without the movement.
 - **No dark theme:** dark slides wash out on projectors and in screen shares.
 - **Type scale** (px on the 1280x720 stage; a 1080p full screen shows 1.5x):
   - h1 54-56, line-height 1.08; h2 30, line-height 1.18, at most 2 lines;
@@ -149,6 +150,7 @@ Steps:
 - → / Space / PageDown / Enter / click: next step. ← / PageUp: back. Home and End.
 - N: notes, F: fullscreen. If the audience types in another keyboard layout, bind those keys too (the files bind Cyrillic `т` and `а`).
 - Hash `#s5` or `#s5-3` opens slide 5 at step 3.
+- Touch: swipe left for the next step, right for back; a tap is a click.
 - Bottom bar: counter "5/21 · step 3/6" and a progress bar.
 
 For a recorded deck: keyboard only, `cursor:none`, no click targets, and the bottom-right corner left empty for a face cam.
@@ -165,8 +167,9 @@ For a recorded deck: keyboard only, `cursor:none`, no click targets, and the bot
    - truncated `.uc` lines.
 
    Headless capture can show the step before the one asked for. The printed counter from the DOM dump is the truth.
-4. **Publish** the single HTML file wherever the audience reads it. For a page that is already shared, every update is visible at once: say so before editing, and list what changed.
-5. **Links.** After inserting a slide, say that the `#sN` links have shifted.
+4. **PDF for people who cannot open HTML:** Ctrl+P in the browser, or the `deck.pdf` from `check_deck.sh` (it opens the deck with `?print`). Each slide is one 1280x720 page at its last step; notes are not printed. Anything an engine draws on the next animation frame needs a print rule, like `.map .ml{opacity:1}` in the files.
+5. **Publish** the single HTML file wherever the audience reads it. For a page that is already shared, every update is visible at once: say so before editing, and list what changed.
+6. **Links.** After inserting a slide, say that the `#sN` links have shifted.
 
 ## Common mistakes
 | Mistake | Fix |

@@ -64,6 +64,19 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--surface-2);paddin
 body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 .big,.narr .t,.uc,.notes,.ask span,.tile .d{text-wrap:pretty}
 #where,.tile .n,.lbl,.health,.hbar{font-variant-numeric:tabular-nums}
+/* reduced motion: every step still changes, nothing travels */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation:none!important}.pk{display:none}}
+/* print or PDF: one 1280x720 page per slide at its last step (Ctrl+P, or ?print for headless Chrome) */
+@page{size:1280px 720px;margin:0}
+@media print{
+  *{transition:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{height:auto;overflow:visible;display:block;background:#fff}
+  .viewport{overflow:visible}
+  .stage{position:static;transform:none;width:1280px;height:auto;border-radius:0;box-shadow:none;overflow:visible;background:none}
+  .slide{position:relative;inset:auto;width:1280px;height:720px;opacity:1;visibility:visible;overflow:hidden;break-after:page;background:var(--stage)}
+  .bar,.prog,.notes{display:none!important}
+  .map .ml{opacity:1!important} /* lines fade in on the next frame, which print does not wait for */
+}
 </style>
 </head>
 <body>
@@ -184,7 +197,23 @@ document.addEventListener('keydown', e => {
   else if ('nNтТ'.includes(e.key)) notes(); else if ('fFаА'.includes(e.key)) fs();
 });
 document.addEventListener('fullscreenchange', fit);
+let tx = null; // touch: swipe left = next, swipe right = back, tap = next (the click handler)
+stage.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+stage.addEventListener('touchend', e => {
+  if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null;
+  if (Math.abs(dx) > 50) { e.preventDefault(); (dx < 0 ? next : prev)(); }
+});
+function printAll() { // draw every slide at its last step and show them all; returns where we were
+  const was = [s, k];
+  slides.forEach((el, i) => { s = i; k = +el.dataset.steps - 1; render(); });
+  slides.forEach(el => el.classList.add('on'));
+  return was;
+}
+let was = null;
+addEventListener('beforeprint', () => { was = printAll(); });
+addEventListener('afterprint', () => { if (was) go(...was); was = null; });
 const m = /^#s(\d+)(?:-(\d+))?$/.exec(location.hash); go(m ? +m[1] - 1 : 0, m && m[2] ? +m[2] - 1 : 0);
+if (new URLSearchParams(location.search).has('print')) printAll(); // headless --print-to-pdf
 })();
 </script>
 </body>
