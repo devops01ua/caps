@@ -4,6 +4,8 @@ A Claude Code plugin with one skill, `interactive-html-deck`. It teaches Claude 
 
 Each deck is a fixed 16:9 stage (1280x720, scaled to the window). Slides build in steps, and diagrams move between steps: packets travel along the edges of an architecture graph, pods move between nodes, points settle on a "map of meaning", ranked lists merge, and bars grow from before to after. Every slide has one message, a one-line scenario under the title, a narration strip that changes with each step, and speaker notes. A deck meant to be read alone opens with the notes visible.
 
+Live demo: https://devops01ua.github.io/caps/ - arrow keys or click to step, N for notes.
+
 ## Install
 
 ```
