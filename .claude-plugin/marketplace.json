@@ -10,13 +10,13 @@
     {
       "name": "interactive-html-deck",
       "source": "./plugins/interactive-html-deck",
-      "description": "Presentations as one self-contained HTML file: 16:9 stage, step builds, animated diagrams, notes and a headless-Chrome check of every slide.",
+      "description": "Decks that explain a system: each step redraws the diagram (requests through services, servers replaced, lists merging, terminal replay), where other deck skills only style slides. Official cloud icons, notes, PDF and a screenshot check of every slide.",
       "category": "productivity"
     },
     {
       "name": "interactive-html-deck-lite",
       "source": "./directory",
-      "description": "The interactive-html-deck skill alone, for the Claude plugin directory: no scripts, hooks or network calls.",
+      "description": "The same skill alone, for the Claude plugin directory: animated step-by-step diagrams, notes and PDF, without the helper scripts.",
       "category": "productivity"
     }
   ]

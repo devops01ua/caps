@@ -4,6 +4,8 @@ A Claude Code plugin with one skill, `interactive-html-deck`. It teaches Claude 
 
 Each deck is a fixed 16:9 stage (1280x720, scaled to the window). Slides build in steps, and diagrams move between steps: packets travel along the edges of an architecture graph, pods move between nodes, points settle on a "map of meaning", ranked lists merge, and bars grow from before to after. Every slide has one message, a one-line scenario under the title, a narration strip that changes with each step, and speaker notes. A deck meant to be read alone opens with the notes visible.
 
+Why this one: other HTML deck skills make styled slides with entrance effects. This one is for decks that explain how something works, so the diagram itself changes on every step, back and forward, and a script screenshots every slide before anyone sees it. The comparison is below.
+
 Live demo: https://devops01ua.github.io/caps/ - arrow keys or click to step, N for notes. It is built from `example.html` and `template.html` by `docs/build.py`; slide 3 shows an architecture graph with official AWS Architecture Icons.
 
 ## How it differs from other deck skills

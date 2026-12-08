@@ -4,6 +4,17 @@ A Claude Code skill that builds a presentation as one self-contained HTML file. 
 
 Live demo, built with the full plugin: https://devops01ua.github.io/caps/
 
+## How it differs from other deck skills
+
+| | This skill | Typical HTML deck skill |
+|---|---|---|
+| Builds inside a slide | Each step draws a full state; back and forward both work | Elements fade in once when the slide opens |
+| Animation | The process moves: packets along edges, workloads between servers, rows between ranked lists, a terminal replay | Entrance effects on text and cards |
+| Speaker notes | On N, and open by default for a deck read alone | Only in the PPTX export, if any |
+| Story | Intake questions and recipes for problem, "explain in simple words" and agreement decks | Layout rules only |
+
+For a pitch deck with a theme to pick from, one of the others fits better.
+
 ## Install
 
 ```
