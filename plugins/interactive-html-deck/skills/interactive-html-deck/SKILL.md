@@ -145,7 +145,8 @@ Steps:
   - stage `#fbfcfe` on `#d9dee6`;
   - ink `#0f1726`, accent blue `#1d5bd6`;
   - amber `#c05a00` for warnings, red `#c62828` for errors, green `#11804a` for OK.
-- **Notes panel:** a text column of at most about 1100px, centred, with a font that grows with the screen (`clamp(16px,1.15vw,21px)`); a full-width line of 16px text is unreadable on a wide monitor. Notes are HTML: paragraphs, lists and one bold phrase, like the slides.
+- **Notes panel:** full width, with a font that grows with the screen (`clamp(16px,1.15vw,21px)`). Every main thought starts on its own line: one `<p>` or list item per thought, never one long paragraph. Each paragraph has one bold key phrase, like the slides.
+- **Links and commands never wrap:** an inline link stays on one line (`a{white-space:nowrap}`); a command, URL or path on its own line gets `class="fit"`, and `fitText()` shrinks its font until it fits. If it would go below 13px, give it a wider box (a full-width card) instead.
 - **Reduced motion:** with the system setting `prefers-reduced-motion`, steps change without travel and flow packets are hidden. The state of every step must still read without the movement.
 - **No dark theme:** dark slides wash out on projectors and in screen shares.
 - **Type scale** (px on the 1280x720 stage; a 1080p full screen shows 1.5x):

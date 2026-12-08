@@ -7,7 +7,7 @@ The icon package itself is not committed. Get it from https://aws.amazon.com/arc
 Slides about the skill itself live in docs/slides/. The terminal slide replays docs/term-output.json:
 after a change that adds or removes slides, run docs/term_output.py with the same argument, then this script again.
 """
-import json, subprocess, sys
+import json, re, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -68,12 +68,10 @@ hint = s[s.index('<p style="position:absolute;left:64px;bottom:44px;'):]
 hint = hint[:hint.index('</p>') + 4]
 s = rep(s, hint, '''<div class="cta" style="top:458px">
     <div class="lab">Install in Claude Code</div>
-    <code>/plugin install interactive-html-deck<br>&nbsp;&nbsp;--marketplace devops01ua/caps</code>
-    <a href="https://github.com/devops01ua/caps/tree/main/plugins/interactive-html-deck">github.com/devops01ua/caps →</a>
+    <code class="fit">/plugin install interactive-html-deck --marketplace devops01ua/caps</code>
+    <a class="fit" href="https://github.com/devops01ua/caps/tree/main/plugins/interactive-html-deck">github.com/devops01ua/caps →</a>
   </div>
   ''' + hint)
-s = rep(s, "<aside><b>How to read.</b>",
-        "<aside><b>How to read.</b> This deck is itself built with the skill: the same template, engines and checks you get after installing it. ")
 
 for old, new in [("MeaningMap engine · 2 of 5", "MeaningMap engine · 5 of 8"),
                  ("Lists engine · 3 of 5", "Lists engine · 6 of 8"), ("Bars · 5 of 5", "Bars · 7 of 8")]:
@@ -127,12 +125,13 @@ close = '''
   <div class="eyebrow">Last slide · action items</div>
   <h2>A deck ends with what the room does next</h2>
   <div style="position:absolute;left:64px;right:64px;top:150px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
-    <div class="ask" data-step="1"><div class="no">1</div><div><b>Install the plugin</b><span>In Claude Code run <code>/plugin install interactive-html-deck --marketplace devops01ua/caps</code></span></div></div>
+    <div class="ask" data-step="1"><div class="no">1</div><div><b>Install the plugin</b><span>One command in Claude Code, <b>shown below</b>.</span></div></div>
     <div class="ask" data-step="2"><div class="no">2</div><div><b>Ask for a deck</b><span>Say who it is for and <b>the one thing they should do after it</b>. Claude asks the rest: live or read alone, language, how much internal detail.</span></div></div>
     <div class="ask" data-step="3"><div class="no">3</div><div><b>Check every slide</b><span><code>check_deck.sh</code> takes <b>a screenshot of the last step of each slide</b>, so overlaps are caught before the audience sees them.</span></div></div>
   </div>
+  <div class="cta" data-step="1" style="top:410px;width:1152px"><div class="lab">Install in Claude Code</div><code class="fit">/plugin install interactive-html-deck --marketplace devops01ua/caps</code></div>
   <div class="narr"><div class="k" id="close-k"></div><div class="t" id="close-t"></div></div>
-  <aside>Action items are neutral actions, never "Question for &lt;name&gt;". Open questions for the room are items too; your own proposals go to the notes so the room answers first. Source: <a href="https://github.com/devops01ua/caps">github.com/devops01ua/caps</a>, MIT.</aside>
+  <aside></aside>
 </section>
 
 </div></div>'''
@@ -157,7 +156,7 @@ R.aws = graphSlide('aws', {
   { k: 'New page', on: '*', e: 'user>cf cf>apigw apigw>fn fn>bedrock fn>os', f: 's3>eb eb>os', ok: 'os', m: 'The page uploaded to S3 fires an EventBridge event, so <b>the index catches up within a minute</b>.' },
   { k: 'Failure', on: '*', e: 'user>cf cf>apigw apigw>fn s3>eb eb>os', fb: 'fn>bedrock', f: 'fn>os', bad: 'bedrock', warn: 'fn', m: 'Bedrock throttles: the function <b>falls back to words only</b>, and the user still gets an answer.' }
 ]);
-R.sim = simSlide('s', 300, 50, 4, { api: 2 }, [
+R.sim = simSlide('s', 360, 36, 4, { api: 2 }, [
   { k: 'Start', m: 'Two servers, the search API in <b>2 copies</b>, one on each.', n: [['A', 'server-A', '', ['api-1:r', 'db-1:r']], ['B', 'server-B', '', ['api-2:r']]] },
   { k: 'New server', m: 'A replacement <b>comes up first</b>, empty, before anything is stopped.', n: [['A', 'server-A', '', ['api-1:r', 'db-1:r']], ['B', 'server-B', '', ['api-2:r']], ['C', 'server-C', 'new', []]] },
   { k: 'Move', m: 'server-B stops taking work; its copy is <b>stopping while a new copy starts</b> on server-C.', n: [['A', 'server-A', '', ['api-1:r', 'db-1:r']], ['B', 'server-B', 'cordon', ['api-2:t']], ['C', 'server-C', 'new', ['api-3:s<api-2']]] },
@@ -172,6 +171,10 @@ R.sim = simSlide('s', 300, 50, 4, { api: 2 }, [
 /* ---------- navigation ---------- */'''
 s = rep(s, "/* ---------- navigation ---------- */", renderers)
 s = s.replace("{ s: 'starting', t: 'Terminating', p: 'Pending' }", "{ s: 'starting', t: 'stopping', p: 'waiting' }")
+
+for sid, html in re.findall(r'<aside data-for="([^"]+)">(.*?)</aside>', (DOCS / "slides/notes.html").read_text(), re.S):
+    i = s.index(f'data-id="{sid}"'); a = s.index("<aside>", i); b = s.index("</aside>", a) + len("</aside>")
+    s = s[:a] + f"<aside>{html}</aside>" + s[b:]
 
 out = ROOT / "docs/index.html"
 out.write_text(s)

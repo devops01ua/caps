@@ -24,7 +24,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);display:fle
 .bar .sp{flex:1}
 .bar button{font:600 14px var(--f-mono);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:7px;padding:6px 11px;cursor:pointer}
 .prog{position:absolute;left:0;bottom:0;height:4px;background:var(--accent);transition:width .4s}
-.notes{display:none;max-height:30vh;overflow:auto;padding:12px max(20px,calc((100vw - 1100px) / 2));background:var(--amber-soft);font-size:clamp(16px,1.15vw,21px);line-height:1.55;border-top:2px solid var(--amber)}
+.notes{display:none;max-height:30vh;overflow:auto;padding:12px 24px;background:var(--amber-soft);font-size:clamp(16px,1.15vw,21px);line-height:1.55;border-top:2px solid var(--amber)}
 .notes p{margin:0 0 .4em} .notes ul,.notes ol{margin:0 0 .4em;padding-left:1.3em} .notes li{margin:.1em 0}
 .notes b{color:var(--amber)}
 body.shownotes .notes{display:block}
@@ -142,6 +142,11 @@ pre.entry .ln.k0{opacity:1}
 .li{position:absolute;left:0;top:0;width:340px;height:42px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;padding:0 14px;background:var(--accent-soft);color:var(--ink);font:600 16px var(--f-mono);opacity:0;transition:transform .8s cubic-bezier(.3,.7,.2,1),opacity .5s,background .4s}
 .li.on{opacity:1} .li i{font:500 15px var(--f-body);font-style:normal;color:var(--muted)}
 .li.ok{background:var(--ok-soft);color:var(--ok)} .li.gone{opacity:0}
+.li.on.gh{opacity:0} .li.on.ghost{opacity:.45;background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--muted)}
+
+/* links and commands never break across lines: inline ones keep together, block ones (.fit) shrink to fit */
+a,.notes code{white-space:nowrap}
+.fit{display:block;white-space:nowrap;overflow:hidden}
 
 /* title slide: a one-sentence subtitle, short feature chips, one call-to-action card; no paragraph lists */
 .sub{font:22px/1.45 var(--f-body);color:var(--muted);margin-top:20px;max-width:560px;text-wrap:pretty}
@@ -213,11 +218,11 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
   <div class="g" id="g-title" style="left:690px;top:170px;width:530px;height:400px"></div>
   <div class="cta" style="top:458px">
     <div class="lab">Install in Claude Code</div>
-    <code>/plugin install interactive-html-deck<br>&nbsp;&nbsp;--marketplace devops01ua/caps</code>
-    <a href="https://github.com/devops01ua/caps/tree/main/plugins/interactive-html-deck">github.com/devops01ua/caps →</a>
+    <code class="fit">/plugin install interactive-html-deck --marketplace devops01ua/caps</code>
+    <a class="fit" href="https://github.com/devops01ua/caps/tree/main/plugins/interactive-html-deck">github.com/devops01ua/caps →</a>
   </div>
   <p style="position:absolute;left:64px;bottom:44px;font:15px var(--f-mono);color:var(--muted)">→ / click / swipe: next step · ← back · N: notes · F: full screen</p>
-  <aside><b>How to read.</b> This deck is itself built with the skill: the same template, engines and checks you get after installing it.  Each slide builds in steps: right arrow or click. The strip under the diagram explains the step. This yellow panel holds detail and sources. Every number in this example deck is made up for the demo.</aside>
+  <aside><p><b>How to read.</b> Each slide builds in steps: right arrow, click or swipe.</p><p>This deck is <b>built with the skill itself</b>: the same template, engines and checks you get after installing it.</p><p>The strip under the diagram explains the step; this panel holds <b>detail and sources</b>.</p><p>Numbers in the examples are <b>made up for the demo</b>.</p></aside>
 </section>
 
 <!-- flow -->
@@ -227,7 +232,7 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
   <div class="uc"><b>Scenario.</b> A team lead needs a 10-minute briefing on a server replacement, also read later by people who missed it.</div>
   <div class="simbox g" id="g-flow"></div>
   <div class="narr"><div class="k" id="flow-k"></div><div class="t" id="flow-t"></div></div>
-  <aside><p>What the skill asks first:</p><ul><li>who the audience is;</li><li>the one goal, and what the audience should do after it;</li><li>live, recorded or read alone;</li><li>the language, and how much internal detail it may show.</li></ul><p>Every slide follows the same six-part recipe from the skill. <b>The check is a script</b>: it screenshots the last step of every slide, so an overlap is fixed before anyone sees it.</p></aside>
+  <aside><p>What the skill <b>asks first</b>:</p><ul><li>who the audience is;</li><li>the one goal, and what the audience should do after it;</li><li>live, recorded or read alone;</li><li>the language, and how much internal detail it may show.</li></ul><p>Every slide follows <b>the same six-part recipe</b> from the skill.</p><p><b>The check is a script</b>: it screenshots the last step of every slide, so an overlap is fixed before anyone sees it.</p></aside>
 </section>
 
 <!-- term -->
@@ -237,7 +242,7 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
   <div class="uc"><b>Scenario.</b> The two tools that ship with the skill, run on the deck you are reading.</div>
   <div class="term" id="term-term"></div>
   <div class="narr"><div class="k" id="term-k"></div><div class="t" id="term-t"></div></div>
-  <aside><p><b>This output is real</b>: <code>icons.py</code> and <code>check_deck.sh</code> were run on this deck when it was built, and the lines are pasted as they came out, trimmed (icon data cut after a few characters).</p><p>Use the engine for a CLI, a script or an agent's tool calls. Paste output from a real run, never from memory.</p></aside>
+  <aside><p><b>This output is real</b>: <code>icons.py</code> and <code>check_deck.sh</code> were run on this deck when it was built, and the lines are pasted as they came out, trimmed.</p><p>Use the engine for <b>a CLI, a script or an agent's tool calls</b>.</p><p>Paste output <b>from a real run, never from memory</b>.</p></aside>
 </section>
 
 <!-- aws -->
@@ -250,7 +255,7 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
     <div class="grp region" style="left:404px;top:36px;width:736px;height:290px"><div class="gl"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iNDBweCIgaGVpZ2h0PSI0MHB4IiB2aWV3Qm94PSIwIDAgNDAgNDAiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8dGl0bGU+SWNvbi1BcmNoaXRlY3R1cmUtR3JvdXAvMzIvUmVnaW9uXzMyPC90aXRsZT4KICAgIDxnIGlkPSJJY29uLUFyY2hpdGVjdHVyZS1Hcm91cC8zMi9SZWdpb25fMzIiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxyZWN0IGlkPSJSZWN0YW5nbGUiIGZpbGw9IiMwMEE0QTYiIHg9IjAiIHk9IjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PC9yZWN0PgogICAgICAgIDxwYXRoIGQ9Ik0xNCwyMC4wMjYgTDE0LDExLjAyNiBMMjkuMjkzLDExLjAyNiBMMjUuMTQ2LDE1LjE3MiBDMjQuOTUxLDE1LjM2OCAyNC45NTEsMTUuNjg0IDI1LjE0NiwxNS44OCBMMjkuMjkzLDIwLjAyNiBMMTQsMjAuMDI2IFogTTI2LjIwNywxNS41MjYgTDMwLjg1NCwxMC44OCBDMzAuOTk2LDEwLjczNiAzMS4wMzksMTAuNTIyIDMwLjk2MiwxMC4zMzUgQzMwLjg4NSwxMC4xNDggMzAuNzAyLDEwLjAyNiAzMC41LDEwLjAyNiBMMTQsMTAuMDI2IEwxNCw4Ljk3IEMxNC41OTYsOC43NiAxNS4wMjYsOC4xOTggMTUuMDI2LDcuNTMxIEMxNS4wMjYsNi42ODcgMTQuMzQsNiAxMy40OTUsNiBDMTIuNjUsNiAxMS45NjMsNi42ODcgMTEuOTYzLDcuNTMxIEMxMS45NjMsOC4yMDEgMTIuMzk4LDguNzY2IDEzLDguOTczIEwxMywzMy4wMjYgTDEwLDMzLjAyNiBMMTAsMzQuMDI2IEwxNywzNC4wMjYgTDE3LDMzLjAyNiBMMTQsMzMuMDI2IEwxNCwyMS4wMjYgTDMwLjUsMjEuMDI2IEMzMC43MDIsMjEuMDI2IDMwLjg4NSwyMC45MDQgMzAuOTYyLDIwLjcxNyBDMzEuMDM5LDIwLjUzIDMwLjk5NiwyMC4zMTYgMzAuODU0LDIwLjE3MiBMMjYuMjA3LDE1LjUyNiBaIiBpZD0iRmlsbC0xIiBmaWxsPSIjRkZGRkZGIj48L3BhdGg+CiAgICA8L2c+Cjwvc3ZnPg==" alt="">Region</div></div>
   </div>
   <div class="narr"><div class="k" id="aws-k"></div><div class="t" id="aws-t"></div></div>
-  <aside><p>Icons are the official <b>AWS Architecture Icons</b> (package of 07/31/2026), inlined as data URIs with <code>icons.py</code>. AWS allows them in architecture diagrams.</p><ul><li>A node takes the icon key as its 8th field: <code>[x, y, w, h, 'Lambda', 'search-api', '', 'lambda']</code>.</li><li>Group boxes are <code>.grp cloud</code> and <code>.grp region</code> divs in the provider's colours.</li><li>The same works with Azure, Google Cloud, Kubernetes icons or vendor logos.</li></ul><p>The architecture is an example, not a recommendation.</p></aside>
+  <aside><p>Icons are the official <b>AWS Architecture Icons</b> (package of 07/31/2026), inlined as data URIs with <code>icons.py</code>; AWS allows them in architecture diagrams.</p><ul><li>A node takes <b>the icon key as its 8th field</b>: <code>[x, y, w, h, 'Lambda', 'search-api', '', 'lambda']</code>.</li><li><b>Group boxes</b> are <code>.grp cloud</code> and <code>.grp region</code> divs in the provider's colours.</li><li>The same works with <b>Azure, Google Cloud, Kubernetes icons or vendor logos</b>.</li></ul><p>The architecture is <b>an example, not a recommendation</b>.</p></aside>
 </section>
 
 <!-- sim -->
@@ -260,7 +265,7 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
   <div class="uc"><b>Scenario.</b> The search API runs as 2 copies; one of the servers under it has to be replaced tonight.</div>
   <div class="simbox" id="s-sim"></div>
   <div class="narr"><div class="k" id="s-k"></div><div class="t" id="s-t"></div></div>
-  <aside><ul><li>Every step passes the full list of boxes and their items: <code>[[box, label, cls, ['item:state&lt;from']]]</code>.</li><li><code>api-3:s&lt;api-2</code> flies in from where <code>api-2</code> was.</li><li>The counter under the boxes counts ready copies per service.</li></ul><p>Boxes can be servers, Kubernetes nodes, queues, warehouses or teams.</p></aside>
+  <aside><ul><li>Every step passes <b>the full list of boxes and their items</b>: <code>[[box, label, cls, ['item:state&lt;from']]]</code>.</li><li><code>api-3:s&lt;api-2</code> <b>flies in from where api-2 was</b>.</li><li>The counter under the boxes counts <b>ready copies per service</b>.</li></ul><p>Boxes can be <b>servers, Kubernetes nodes, queues, warehouses or teams</b>.</p></aside>
 </section>
 
 <!-- 3 -->
@@ -270,7 +275,7 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
   <div class="uc"><b>What an embedding is.</b> A model turns text into a list of numbers, a point on a "map of meaning".</div>
   <div class="simbox map" id="map-meaning"></div>
   <div class="narr"><div class="k" id="meaning-k"></div><div class="t" id="meaning-t"></div></div>
-  <aside>The map is two-dimensional for the picture; real embeddings have hundreds or thousands of dimensions. Each step passes a full state: which points are on, their classes, positions and lines.</aside>
+  <aside><p>The map is two-dimensional for the picture; <b>real embeddings have hundreds or thousands of dimensions</b>.</p><p>Each step passes <b>a full state</b>: which points are on, their classes, positions and lines.</p></aside>
 </section>
 
 <!-- 4 -->
@@ -280,7 +285,7 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
   <div class="uc"><b>Scenario.</b> The query "network policy blocks egress" goes to both searches at once.</div>
   <div class="simbox" id="fuse-box"></div>
   <div class="narr"><div class="k" id="fuse-k"></div><div class="t" id="fuse-t"></div></div>
-  <aside>The vote is reciprocal rank fusion: each page scores 1/(60 + rank) from each list and the scores add up. Each step passes <code>{id: [column, row, cls]}</code> for every visible item.</aside>
+  <aside><p>The vote is <b>reciprocal rank fusion</b>: each page scores 1/(60 + rank) from each list, and the scores add up.</p><p>Each step passes <code>{id: [column, row, cls]}</code> for <b>every visible item</b>; items left in a source column are drawn as <b>ghosts</b>.</p></aside>
 </section>
 
 <!-- 6 -->
@@ -288,12 +293,12 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
   <div class="eyebrow">Bars · 7 of 8</div>
   <h2>Before and after on the same set of queries</h2>
   <div id="res-rows" style="position:absolute;left:64px;right:64px;top:172px"></div>
-  <div class="tiles" style="top:470px;grid-template-columns:repeat(3,1fr);gap:14px" data-step="1">
+  <div class="tiles" style="top:410px;grid-template-columns:repeat(3,1fr);gap:14px" data-step="1">
     <div class="tile ok" style="padding:10px 16px"><div class="n" style="font-size:30px">0 of 100</div><div class="d">queries that got worse (illustrative)</div></div>
     <div class="tile warn" style="padding:10px 16px"><div class="n" style="font-size:30px">0.2 → 0.9 s</div><div class="d">time per search (illustrative)</div></div>
     <div class="tile" style="padding:10px 16px"><div class="n" style="font-size:30px">source + date</div><div class="d">belong in the notes for every real number</div></div>
   </div>
-  <aside>In a real deck, every figure here comes from a measurement you ran, and the notes name the source and the date. An estimate is labelled "estimate" on the slide.</aside>
+  <aside><p>In a real deck, <b>every figure comes from a measurement you ran</b>.</p><p>The notes name <b>the source and the date</b>.</p><p>An estimate is labelled <b>"estimate"</b> on the slide.</p></aside>
 </section>
 
 <!-- ctl -->
@@ -309,7 +314,7 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
     <div class="ask" data-step="1"><div class="no">1</div><div><b>One file</b><span>Only the fonts load from outside; without them it <b>falls back to system fonts</b> and works offline.</span></div></div>
   </div>
   <div class="narr"><div class="k" id="ctl-k"></div><div class="t" id="ctl-t"></div></div>
-  <aside>Try them here: swipe on a phone, press N, press F, or print this page. Reduced motion is the operating system setting (macOS: Accessibility, Display, Reduce motion).</aside>
+  <aside><p><b>Try them here</b>: swipe on a phone, press N, press F, or print this page.</p><p>Reduced motion is <b>the operating system setting</b> (macOS: Accessibility, Display, Reduce motion).</p></aside>
 </section>
 
 <!-- close -->
@@ -317,12 +322,13 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
   <div class="eyebrow">Last slide · action items</div>
   <h2>A deck ends with what the room does next</h2>
   <div style="position:absolute;left:64px;right:64px;top:150px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
-    <div class="ask" data-step="1"><div class="no">1</div><div><b>Install the plugin</b><span>In Claude Code run <code>/plugin install interactive-html-deck --marketplace devops01ua/caps</code></span></div></div>
+    <div class="ask" data-step="1"><div class="no">1</div><div><b>Install the plugin</b><span>One command in Claude Code, <b>shown below</b>.</span></div></div>
     <div class="ask" data-step="2"><div class="no">2</div><div><b>Ask for a deck</b><span>Say who it is for and <b>the one thing they should do after it</b>. Claude asks the rest: live or read alone, language, how much internal detail.</span></div></div>
     <div class="ask" data-step="3"><div class="no">3</div><div><b>Check every slide</b><span><code>check_deck.sh</code> takes <b>a screenshot of the last step of each slide</b>, so overlaps are caught before the audience sees them.</span></div></div>
   </div>
+  <div class="cta" data-step="1" style="top:410px;width:1152px"><div class="lab">Install in Claude Code</div><code class="fit">/plugin install interactive-html-deck --marketplace devops01ua/caps</code></div>
   <div class="narr"><div class="k" id="close-k"></div><div class="t" id="close-t"></div></div>
-  <aside>Action items are neutral actions, never "Question for &lt;name&gt;". Open questions for the room are items too; your own proposals go to the notes so the room answers first. Source: <a href="https://github.com/devops01ua/caps">github.com/devops01ua/caps</a>, MIT.</aside>
+  <aside><p>Action items are <b>neutral actions</b>, never "Question for &lt;name&gt;".</p><p>Open questions for the room are items too; <b>your own proposals go to the notes</b>, so the room answers first.</p><p>Source: <a href="https://github.com/devops01ua/caps">github.com/devops01ua/caps</a>, MIT.</p></aside>
 </section>
 
 </div></div>
@@ -513,10 +519,13 @@ R.fuse = (() => {
     w1: ['egress policy guide', 'all words'], w2: ['egress outage report', 'some words'], w3: ['proxy settings', 'some words'], w4: ['firewall FAQ', 'some words'],
     m1: ['isolation decision', 'meaning'], m2: ['policy defaults', 'meaning'], m3: ['egress outage report', 'meaning']
   };
+  for (const id of ['w1', 'w2', 'w3', 'm1', 'm2', 'm3']) items['g' + id] = items[id]; // ghosts left behind in the source columns
+  const G = { gw1: [0, 0], gw2: [0, 1], gw3: [0, 2], gm1: [1, 0], gm2: [1, 1], gm3: [1, 2] };
+  const ghosts = shown => Object.fromEntries(Object.entries(G).map(([id, [c, r]]) => [id, [c, r, shown.includes(id) ? 'ghost' : 'gh']]));
   const steps = [
-    { st: { w1: [0, 0], w2: [0, 1], w3: [0, 2], w4: [0, 3], m1: [1, 0], m2: [1, 1], m3: [1, 2] }, k: 'Two lists', m: 'Each search returns <b>its own ranked list</b>.' },
-    { st: { w1: [2, 0, 'ok'], w2: [0, 1], w3: [0, 2], w4: [0, 3], m1: [1, 0], m2: [1, 1], m3: [1, 2] }, k: 'All words first', m: 'A page that contains <b>every query word goes first</b>, so exact error strings still work as before.' },
-    { st: { w1: [2, 0, 'ok'], w2: [2, 1, 'ok'], m3: [2, 1, 'gone'], m1: [2, 2], w3: [2, 3], m2: [2, 4] }, k: 'Vote', m: 'A vote orders the rest: the outage report is high in both lists, so it <b>moves up to second place</b>.' }
+    { st: { ...ghosts([]), w1: [0, 0], w2: [0, 1], w3: [0, 2], w4: [0, 3], m1: [1, 0], m2: [1, 1], m3: [1, 2] }, k: 'Two lists', m: 'Each search returns <b>its own ranked list</b>.' },
+    { st: { ...ghosts(['gw1']), w1: [2, 0, 'ok'], w2: [0, 1], w3: [0, 2], w4: [0, 3], m1: [1, 0], m2: [1, 1], m3: [1, 2] }, k: 'All words first', m: 'A page that contains <b>every query word goes first</b>, so exact error strings still work as before.' },
+    { st: { ...ghosts(Object.keys(G)), w4: [0, 3, 'ghost'], w1: [2, 0, 'ok'], w2: [2, 1, 'ok'], m3: [2, 1, 'gone'], m1: [2, 2], w3: [2, 3], m2: [2, 4] }, k: 'Vote', m: 'A vote orders the rest: the outage report is high in both lists, so it <b>moves up to second place</b>.' }
   ];
   return k => { if (!show) show = Lists($$('#fuse-box'), cols, items); show(steps[k].st); narrate('fuse', steps[k].k, steps[k].m); };
 })();
@@ -566,6 +575,15 @@ R.term = termSlide('term', [
   { k: 'Hybrid', hl: true, lines: [['cm', '$ search "network policy blocks egress" --hybrid'], ['', '1  egress-policy-guide.md    all words'], ['hit', '2  egress-outage-report.md   words + meaning'], ['', '3  isolation-decision.md     meaning']],
     m: 'With <code>--hybrid</code> it moves up to <b>second</b>: it is close to the query by meaning too.' }
 ]);
+
+/* .fit: shrink the font in half-pixel steps until the line fits its box (links and commands never wrap) */
+function fitText(root) {
+  root.querySelectorAll('.fit').forEach(el => {
+    el.style.fontSize = ''; let f = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > el.clientWidth && f > 11) { f -= 0.5; el.style.fontSize = f + 'px'; }
+  });
+}
+document.fonts.ready.then(() => fitText(stage));
 
 function Sim(el, W, GAP, slots) {
   const boxes = {}, items = {}, TOP = 52, PITCH = 52;
@@ -619,7 +637,7 @@ R.aws = graphSlide('aws', {
   { k: 'New page', on: '*', e: 'user>cf cf>apigw apigw>fn fn>bedrock fn>os', f: 's3>eb eb>os', ok: 'os', m: 'The page uploaded to S3 fires an EventBridge event, so <b>the index catches up within a minute</b>.' },
   { k: 'Failure', on: '*', e: 'user>cf cf>apigw apigw>fn s3>eb eb>os', fb: 'fn>bedrock', f: 'fn>os', bad: 'bedrock', warn: 'fn', m: 'Bedrock throttles: the function <b>falls back to words only</b>, and the user still gets an answer.' }
 ]);
-R.sim = simSlide('s', 300, 50, 4, { api: 2 }, [
+R.sim = simSlide('s', 360, 36, 4, { api: 2 }, [
   { k: 'Start', m: 'Two servers, the search API in <b>2 copies</b>, one on each.', n: [['A', 'server-A', '', ['api-1:r', 'db-1:r']], ['B', 'server-B', '', ['api-2:r']]] },
   { k: 'New server', m: 'A replacement <b>comes up first</b>, empty, before anything is stopped.', n: [['A', 'server-A', '', ['api-1:r', 'db-1:r']], ['B', 'server-B', '', ['api-2:r']], ['C', 'server-C', 'new', []]] },
   { k: 'Move', m: 'server-B stops taking work; its copy is <b>stopping while a new copy starts</b> on server-C.', n: [['A', 'server-A', '', ['api-1:r', 'db-1:r']], ['B', 'server-B', 'cordon', ['api-2:t']], ['C', 'server-C', 'new', ['api-3:s<api-2']]] },

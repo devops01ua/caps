@@ -24,7 +24,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);display:fle
 .bar .sp{flex:1}
 .bar button{font:600 14px var(--f-mono);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:7px;padding:6px 11px;cursor:pointer}
 .prog{position:absolute;left:0;bottom:0;height:4px;background:var(--accent);transition:width .4s}
-.notes{display:none;max-height:30vh;overflow:auto;padding:12px max(20px,calc((100vw - 1100px) / 2));background:var(--amber-soft);font-size:clamp(16px,1.15vw,21px);line-height:1.55;border-top:2px solid var(--amber)}
+.notes{display:none;max-height:30vh;overflow:auto;padding:12px 24px;background:var(--amber-soft);font-size:clamp(16px,1.15vw,21px);line-height:1.55;border-top:2px solid var(--amber)}
 .notes p{margin:0 0 .4em} .notes ul,.notes ol{margin:0 0 .4em;padding-left:1.3em} .notes li{margin:.1em 0}
 body.shownotes .notes{display:block}
 body.rec,body.rec *{cursor:none!important}
@@ -47,6 +47,8 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--surface-2);paddin
 .simbox{position:absolute;left:64px;top:210px;width:1152px;height:340px}
 .narr{position:absolute;left:64px;right:64px;top:562px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:26px;border-top:2px solid var(--line);padding-top:16px}
 .narr .t b{font-weight:700;color:var(--ink)}
+a,.notes code{white-space:nowrap}
+.fit{display:block;white-space:nowrap;overflow:hidden}
 .narr .k{font:600 16px var(--f-body);color:var(--accent);padding-top:3px}
 .narr .t{font-size:20px;line-height:1.45;transition:opacity .2s}
 .narr .t.fade{opacity:0}
@@ -166,11 +168,20 @@ function simSlide(p, W, GAP, slots, want, steps) {
 
 const R = {};
 R.title = R.list = () => {};
-R.demo = simSlide('d', 320, 60, 4, { app: 2 }, [
+R.demo = simSlide('d', 360, 36, 4, { app: 2 }, [
   { m: 'Two nodes, service <b>app</b> with 2 replicas.', n: [['A', 'node-A', '', ['app-1:r', 'db-1:r']], ['B', 'node-B', '', ['app-2:r']]] },
   { m: 'node-B is being replaced: pod <code>app-2</code> is Terminating, <b>a new pod starts on node-C</b>.', n: [['A', 'node-A', '', ['app-1:r', 'db-1:r']], ['B', 'node-B', 'cordon', ['app-2:t']], ['C', 'node-C', 'new', ['app-3:s<app-2']]] },
   { m: 'node-B is gone; the service kept <b>at least one ready replica</b> the whole time.', n: [['A', 'node-A', '', ['app-1:r', 'db-1:r']], ['C', 'node-C', '', ['app-3:r']]] }
 ]);
+
+/* .fit: shrink the font until the line fits its box (links and commands never wrap) */
+function fitText(root) {
+  root.querySelectorAll('.fit').forEach(el => {
+    el.style.fontSize = ''; let f = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > el.clientWidth && f > 11) { f -= 0.5; el.style.fontSize = f + 'px'; }
+  });
+}
+document.fonts.ready.then(() => fitText(stage));
 
 /* navigation: renderer R[id](k) rebuilds the whole state for step k */
 const slides = [...document.querySelectorAll('.slide')];
