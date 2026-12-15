@@ -16,7 +16,7 @@
     {
       "name": "interactive-html-deck-lite",
       "source": "./directory",
-      "description": "The same skill alone, for the Claude plugin directory: animated step-by-step diagrams, notes and PDF, without the helper scripts.",
+      "description": "The same method as text only, for the Claude plugin directory: animated step-by-step diagrams, notes and PDF, without the template, example and helper scripts.",
       "category": "productivity"
     }
   ]

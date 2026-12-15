@@ -6,12 +6,9 @@ description: Use when asked for an interactive presentation, a deck, slides, a t
 # Interactive HTML deck
 
 ## Overview
-A deck here is a fixed 16:9 stage (1280x720, scaled to the window) with step builds and diagrams that move. It is not a scrolling page with cards, buttons and forms: audiences read that as a web page, not a presentation. The result is one self-contained HTML file with no build step.
+A deck here is a fixed 16:9 stage, 1280 by 720, scaled to the window, with step builds and diagrams that move. It is not a scrolling page with cards, buttons and forms: audiences read that as a web page, not a presentation. The result is one self-contained HTML file with no build step.
 
-Files next to this one:
-- `template.md`: the HTML page in one fenced block (copy the block into `deck.html`): the stage, the controls and the Sim engine for "objects in boxes" (pods on nodes, jobs on workers).
-- `example.md`: the HTML page in one fenced block: a 6-slide deck with the other engines (Graph, MeaningMap, Lists, Terminal, bars) and notes open by default. Copy its `<style>` and the engine part of its `<script>`; replace the slides and the `R` renderers.
-- The full plugin (https://github.com/devops01ua/caps/tree/main/plugins/interactive-html-deck) adds `icons.py`, which builds the icon map below, and `check_deck.sh`, which runs the slide check below. This lite version ships no scripts, so you do both steps directly.
+This lite version holds the rules only, so you write the page yourself from the structure below. The full plugin in the same GitHub repository adds a starting template, an example deck, an icon builder and a slide check.
 
 ## Before building
 Ask, or restate and confirm, these things:
@@ -25,29 +22,40 @@ Developer audience: 7-9 slides told from the developer's daily actions, no opera
 
 A deck grows with follow-up requests, so check that each addition still belongs in it.
 
-**Read alone:** open the notes panel by default (`<body class="shownotes">`). The narration strip carries each step's message in full sentences, and the notes hold sources, dates and caveats. The first slide's notes say how to read the deck.
+**Read alone:** open the notes panel by default. The narration strip carries each step's message in full sentences, and the notes hold sources, dates and caveats. The first slide's notes say how to read the deck.
+
+## Page structure
+One HTML file with inline style and script, no libraries:
+1. **Stage:** a 1280 by 720 box, centred and scaled to the window with a CSS transform, so every slide keeps its layout on any screen.
+2. **Slides:** one section element per slide, each with an id and a data attribute for its number of steps. Only the current slide is visible.
+3. **Renderers:** a map from slide id to a function that takes step k and draws the whole state for that step from scratch. Navigation calls it on every step change, so going back works as well as going forward. Never draw state incrementally.
+4. **Navigation:** keys, clicks and swipes move a step counter; at the last step of a slide the next action opens the next slide at step 1.
+5. **Address fragment:** the current slide and step are kept in the address fragment (slide 5, step 3 reads as s5-3), so a link opens that exact state.
+6. **Bottom bar:** a counter such as "5/21 · step 3/6" and a progress bar.
+7. **Notes:** an aside element per slide, shown in a full-width panel when the notes class is on the body.
+8. **Print mode:** with a print query parameter or in the print dialog, every slide renders at its last step, one 1280 by 720 page each, notes hidden.
+
+Draw the stage with plain DOM elements and one SVG layer for edges, and let CSS transitions do the movement. Write the engines once; each slide then only supplies data (which boxes are lit, where each item sits), so every slide behaves the same way.
 
 ## Slide recipe
 Each slide has these parts, in this order:
-1. **eyebrow**: the section and its position, e.g. "Problem · 2 of 3 · onboarding".
-2. **h2**: one message, at most 2 lines at 30px. A longer one runs into the scenario line.
-3. **Scenario box (`.uc`)**: one line under the title, always visible. It says what is happening.
-4. **Stage**: an animated diagram or one picture. Never a bullet list.
-5. **Narration strip (`.narr`)**: the step label on the left, 1-2 sentences on the right. It changes with every step.
-6. **`<aside>`**: notes, shown with N. Detail and sources live here, not on the slide.
-
-`data-steps="N"` on the section. Each slide id has a renderer `R[id](k)` that draws state k from scratch, so both ← and → work. Never draw state incrementally.
+1. **Eyebrow:** the section and its position, e.g. "Problem · 2 of 3 · onboarding".
+2. **Title:** one message, at most 2 lines at 30px. A longer one runs into the scenario line.
+3. **Scenario line:** one line under the title, always visible. It says what is happening.
+4. **Stage:** an animated diagram or one picture. Never a bullet list.
+5. **Narration strip:** the step label on the left, 1-2 sentences on the right. It changes with every step.
+6. **Notes:** detail and sources live here, not on the slide.
 
 Layout that fits:
 
 | part | position |
 |---|---|
-| h2 | 30px, slide padding 44px |
-| `.uc` | top 154px |
-| stage | top 210px, 1152 x 340 |
-| `.narr` | top 562px |
+| title | 30px, slide padding 44px |
+| scenario line | top 154px |
+| stage | top 210px, 1152 by 340 |
+| narration strip | top 562px |
 
-**Title slide:** the title, one sentence under it, then up to six short chips (two or three words each) for what the deck covers, and at most one call-to-action card (an install command, a link, a date). Never a paragraph that lists things: if the sentence has a comma-separated list, the list goes into chips. Everything on the left stays inside its column; the right half holds one small diagram or the main logo.
+**Title slide:** the title, one sentence under it, then up to six short chips (two or three words each) for what the deck covers, and at most one call-to-action card (a link or a date). Never a paragraph that lists things: if the sentence has a comma-separated list, the list goes into chips. Everything on the left stays inside its column; the right half holds one small diagram or the main logo.
 
 ## Story order
 - **Problem decks:**
@@ -69,63 +77,54 @@ Layout that fits:
   3. The exceptions found so far, as a timeline with the outcome of each.
   4. The fresh data and exactly how it was collected (source, time window, threshold, volume).
   5. The state of the list by owner, with every status the source has (confirmed, unconfirmed, new, needs a decision). Re-read the source just before building; a missing status category is the first thing the audience notices.
-  6. Last slide: **Action items**, written as neutral actions ("Agree the validation deadline", "Name the owners of ..."), never "Question for <name>", even when one person decides. An open question for the room is an item too; keep your own proposals for it in the notes so the room answers first. Include the standing rule the teams must follow after the meeting (e.g. "a new endpoint with a large payload needs a ticket to the platform team before release").
+  6. Last slide: **Action items**, written as neutral actions ("Agree the validation deadline", "Name the owners of ..."), never "Question for" a named person, even when one person decides. An open question for the room is an item too; keep your own proposals for it in the notes so the room answers first. Include the standing rule the teams must follow after the meeting.
 
 ## Engines
+Build each engine once per deck and drive it with a small state object per step.
+
 | Engine | Use for | State per step |
 |---|---|---|
-| Sim (`template.md`) | objects moving between boxes | `[[box, label, cls, ['item:st<from']]]` |
-| Graph (`example.md`) | architecture, flows, timelines | `{on, hi, ok, bad, warn, dim, e, f, fb}`; nodes `[x,y,w,h,title,sub,cls,iconKey]` |
-| MeaningMap (`example.md`) | "points close by meaning" (embeddings, clusters) | `{on, cls, at: {id:[x,y]}, lines: [[a,b,cls]]}` |
-| Lists (`example.md`) | rankings merging, items moving between columns | `{id: [col, row, cls]}` |
-| bars | before/after numbers | grow `width` on entry, reset on leave |
-| Terminal (`example.md`) | a command and its output: a CLI, a script, an agent's tool calls | `[{k, m, lines: [[cls, text]], hl, clear}]`; step k shows every line up to k |
+| Sim | objects moving between boxes (pods on nodes, jobs on workers) | for each box: its label, its class and the items in it, each item with a state and, when new, the box it flies in from |
+| Graph | architecture, flows, timelines | which nodes are shown, highlighted, OK, failed, warned or dimmed; which edges are drawn; which edges carry moving packets, and which of those are red |
+| Meaning map | points close by meaning (embeddings, clusters) | which points are shown, their classes and positions, and the lines between them |
+| Lists | rankings merging, items moving between columns | for each item: its column, row and class |
+| Bars | before and after numbers | bar widths grow on entry and reset on leave |
+| Terminal | a command and its output: a CLI, a script, an agent's tool calls | per step a command, its output lines with a class each, a highlight flag and a clear flag; step k shows every line up to k |
 
 Sim rules:
-- Positions are states. A step says where every object is, and CSS transitions on `transform` move them (0.6-0.7 s, `cubic-bezier(.3,.7,.2,1)`).
-- A new object flies in from its source with `name<from`.
+- Positions are states. A step says where every object is, and CSS transitions on transform move them (0.6-0.7 s, a soft ease-out curve).
+- A new object flies in from its source box.
 - Use states, not decoration: starting, terminating, pending, blocked, each with its own colour and a short label.
 
 Graph rules:
-- `e` draws an edge, `f` puts moving packets on it, `fb` makes them red.
-- An edge `'a>b~v'` or `'a>b~h'` forces the route. Without it the route is horizontal only when the boxes do not overlap in x. Force it when a curve would cross a box.
-- A point label that collides with a neighbour in MeaningMap: give it label side `'r'`, or move the point.
+- Nodes are boxes with a position, a size, a title, a subtitle, a class and an icon key.
+- An edge can force a vertical or horizontal route. Without it the route is horizontal only when the boxes do not overlap in x. Force it when a curve would cross a box.
+- A point label that collides with a neighbour in the meaning map: put the label on the other side, or move the point.
 
 Terminal rules:
 - Output comes from a real run of the real command, trimmed to what the step needs. Never type output from memory: the audience runs the same command later.
-- One command per step. The command types in, then its output follows. Mark the line the step is about with `hit` and `hl: true`, rather than adding a second highlight colour.
+- One command per step. The command types in, then its output follows. Mark the line the step is about with one highlight class, rather than adding a second highlight colour.
 - Hide hostnames, account ids and tokens before pasting. Keep paths and flags as they are.
-- `clear: true` starts a fresh screen when the story moves to a new topic. Lines past the box scroll off the top.
+- A clear flag starts a fresh screen when the story moves to a new topic. Lines past the box scroll off the top.
 
 ## Icons and logos
 Diagrams use the official icons of whatever they show, not hand-drawn shapes, and the **first** version already has them: every service, resource, client and vendor box gets its icon, and the title slide carries the main logos. Audiences notice their absence. Ask which platforms the deck covers if it is not obvious.
 
-**Where to get them** (download each set yourself into its own empty folder, under its own terms; do not commit the icon package itself to a repository you publish, only finished diagrams where the provider's terms allow it - AWS allows its icons in architecture diagrams and presentations):
-
-| Subject | Official source |
-|---|---|
-| AWS | Architecture Icons package, aws.amazon.com/architecture/icons |
-| Microsoft Azure | Azure architecture icons, learn.microsoft.com/azure/architecture/icons |
-| Google Cloud | Google Cloud icons, cloud.google.com/icons |
-| Kubernetes objects (pod, node, service, ingress) | github.com/kubernetes/community, folder `icons` |
-| CNCF projects (Prometheus, Argo, Istio, Helm...) | github.com/cncf/artwork |
-| Any company or product logo | the SVG in the header of the vendor's own site, or its press/brand page |
-| Generic things (user, laptop, server, database, queue, document) when no vendor applies | an open icon set such as Lucide or Tabler |
+**Where they come from:** each cloud provider publishes an official architecture icon package (AWS, Microsoft Azure, Google Cloud); the Kubernetes community repository has icons for pods, nodes, services and ingress; the CNCF artwork repository has the project logos (Prometheus, Argo, Istio, Helm); a vendor's own site or brand page has its logo; for generic things (user, laptop, server, database, queue, document) use an open icon set such as Lucide or Tabler. Get each set under its own terms and keep it out of any repository you publish; only finished diagrams go out, where the provider's terms allow it.
 
 Steps:
-1. Unzip or clone the set into a new empty folder. A set left in an old temp folder may have been emptied by cleanup, so check the file count before relying on it.
-2. Build the map, mixing sets as needed: for each icon (for example `lambda` = `Arch_Compute/48/Arch_AWS-Lambda_48.svg` from the AWS set, `pod` = `icons/svg/resources/labeled/pod.svg` from the Kubernetes set), read the SVG, refuse it if it contains `<script`, an `on...=` event handler or a link to an outside URL, and encode it as a `data:image/svg+xml;base64,...` URI.
-3. Replace `const ICONS = {}` with `const ICONS = {key: dataUri, ...}`. A Graph node takes the key as its 8th field.
-4. **Group boxes** (cloud, region, account, subscription, project, cluster, network, data centre) are `.grp` divs with the group icon. Use the provider's own group colours when its guide defines them; otherwise a neutral `.grp.zone` (grey dashed). AWS: Cloud `#232F3E` solid, Region `#00A4A6` dashed, Account `#E7157B` solid.
-   Useful AWS resource icons: `Res_General-Icons/Res_48_Light/Res_Mobile-client`, `Res_Client`, `Res_Internet`, `Res_User`; `Res_Networking-Content-Delivery/Res_Elastic-Load-Balancing_Application-Load-Balancer_48`; `Res_Security-Identity/Res_AWS-WAF_Managed-Rule_48` and `Res_AWS-WAF_Rule_48` for WAF rule boxes.
-5. **Logos:** check a vendor SVG for `<script` and `onload` before using it. Render it once on the light stage first: a "light" or "white" logo variant is meant for dark backgrounds and disappears on white. A wordmark is wide, so size it separately (the engine puts `data-k="<key>"` on the img, e.g. `.gn.ic img[data-k="vendor"]{width:92px;height:auto}`) and leave the node title empty.
-6. One style per diagram: do not mix a provider's flat icons with another set's outline icons in the same box row; when sets clash, use the generic set for the odd ones out.
+1. Put each set in its own new, empty folder, and check the file count before relying on it.
+2. For each icon the deck needs, read the SVG, refuse it if it contains a script element, an event handler attribute or a reference to an outside address, and inline it in the page as a base64 SVG data URI.
+3. Keep the icons in one map from key to data URI near the top of the script. A Graph node names its icon by key.
+4. **Group boxes** (cloud, region, account, subscription, project, cluster, network, data centre) are bordered boxes with the group icon. Use the provider's own group colours when its guide defines them; otherwise a neutral grey dashed box.
+5. **Logos:** render a vendor logo once on the light stage first: a "light" or "white" variant is meant for dark backgrounds and disappears on white. A wordmark is wide, so size it on its own and leave the node title empty.
+6. One style per diagram: do not mix a provider's flat icons with another set's outline icons in the same row of boxes; when sets clash, use the generic set for the odd ones out.
 
 ## Numbers
 - **Source:** every figure comes from a live read, an export, or a run made for this deck, and the notes name the source and date. An estimate is labelled "estimate" on the slide.
-- **Prices:** come from the provider's price list or pricing API for the exact region and usage type, never from memory. Remembered prices are often off by an order of magnitude.
+- **Prices:** come from the provider's price list for the exact region and usage type, never from memory. Remembered prices are often off by an order of magnitude.
 - **State changes** (a pilot goes live, a change ships, a number is re-measured):
-  1. Search the deck for stale words and old figures: `not built`, `planned`, `pilot`, `proposal`, `will`, the old numbers.
+  1. Search the deck for stale words and old figures: "not built", "planned", "pilot", "proposal", "will", the old numbers.
   2. Update them in one pass.
 
 ## Text
@@ -134,67 +133,63 @@ Steps:
   - one-line closers that repeat the slide title;
   - bold on whole sentences, or on several phrases in one step;
   - "That is the real win" style endings.
-- **Bold:** the main thought should be visible at a glance. Bold one key phrase in every narration step and every card text, plus titles, tiles and card headings. One phrase per step, not whole sentences; style it as `.narr .t b{font-weight:700;color:var(--ink)}` and `.ask span b{display:inline;font:inherit;font-weight:700}` so it does not pick up block or accent styles.
-- **Terms:** in a non-English deck, keep technical terms in English and explain each once. Use short "-" dashes, not long ones.
-- **Enumerations as lists:** never run three or more items together in one line ("replicas 2, budget 1, delay 15 s, timeout 45 s"). Write them as a list: numbered when order or steps matter, bullets otherwise. This holds on slides, in cards and in the notes. A narration sentence may still name two items in prose. In a card use `<ul>` (a mono `ul.kv` for `key: value` settings) and add `.ask li b{display:inline;font:inherit;font-weight:700}`.
+- **Bold:** the main thought should be visible at a glance. Bold one key phrase in every narration step and every card text, plus titles, tiles and card headings. One phrase per step, not whole sentences, and style the bold inline so it does not pick up block or accent styles.
+- **Terms:** in a non-English deck, keep technical terms in English and explain each once. Use short dashes, not long ones.
+- **Enumerations as lists:** never run three or more items together in one line. Write them as a list: numbered when order or steps matter, bullets otherwise. This holds on slides, in cards and in the notes. A narration sentence may still name two items in prose. Settings in a card go in a monospace key-value list.
 - **Real names:** any setting, field, command or input the audience must use is copied from its current source (the code on the main branch, the form, the API spec), not from memory or an older deck. A name that is almost right sends people to search for something that does not exist.
 
 ## Look
-- **Theme:** one light, high-contrast theme that survives a projector.
-  - stage `#fbfcfe` on `#d9dee6`;
-  - ink `#0f1726`, accent blue `#1d5bd6`;
-  - amber `#c05a00` for warnings, red `#c62828` for errors, green `#11804a` for OK.
-- **Notes panel:** full width, with a font that grows with the screen (`clamp(16px,1.15vw,21px)`). Every main thought starts on its own line: one `<p>` or list item per thought, never one long paragraph. Each paragraph has one bold key phrase, like the slides.
-- **Links and commands never wrap:** an inline link stays on one line (`a{white-space:nowrap}`); a command, URL or path on its own line gets `class="fit"`, and `fitText()` shrinks its font until it fits. If it would go below 13px, give it a wider box (a full-width card) instead.
-- **Reduced motion:** with the system setting `prefers-reduced-motion`, steps change without travel and flow packets are hidden. The state of every step must still read without the movement.
-- **Fill the stage:** the last step of a slide, which is also its screenshot and PDF page, must not leave half the stage empty.
+- **Theme:** one light, high-contrast theme that survives a projector:
+  - a near-white stage on a light grey page;
+  - near-black ink and one strong blue accent;
+  - amber for warnings, red for errors, green for OK, all dark enough to read on white.
+- **Notes panel:** full width, with a font that grows with the screen (16 to 21px). Every main thought starts on its own line: one paragraph or list item per thought, never one long paragraph. Each paragraph has one bold key phrase, like the slides.
+- **Links and commands never wrap:** an inline link stays on one line; a command, address or path on its own line shrinks its font until it fits. If it would go below 13px, give it a wider box (a full-width card) instead.
+- **Reduced motion:** when the system asks for reduced motion, steps change without travel and flow packets are hidden. The state of every step must still read without the movement.
+- **Fill the stage:** the last step of a slide, which is also its PDF page, must not leave half the stage empty.
   - Size boxes so the widest step fills the 1152px stage.
   - When items move out of a column, leave them there as ghosts (dimmed, outlined), so the source stays readable.
   - Keep related blocks (bars and their tiles) within about 40px of each other.
 - **No dark theme:** dark slides wash out on projectors and in screen shares.
-- **Type scale** (px on the 1280x720 stage; a 1080p full screen shows 1.5x):
-  - h1 54-56, line-height 1.08; h2 30, line-height 1.18, at most 2 lines;
-  - narration and body 20-22, line-height 1.45; scenario line 18;
-  - card text 16-17, line-height 1.4-1.45;
+- **Type scale** (px on the 1280 by 720 stage; a 1080p full screen shows 1.5 times that):
+  - main title 54-56, line height 1.08; slide title 30, line height 1.18, at most 2 lines;
+  - narration and body 20-22, line height 1.45; scenario line 18;
+  - card text 16-17, line height 1.4-1.45;
   - floor: **nothing on the stage under 15px** (diagram subtitles, edge labels, legends, list tags). If a label does not fit at 15px, shorten it or widen the box; do not shrink the font.
-- **Fonts:** one sans for text (Onest) and one mono for names (JetBrains Mono), loaded with `display=swap` and only the weights used (400, 500, 600, 700; mono 400, 600). Preconnect both `fonts.googleapis.com` and `fonts.gstatic.com` (`crossorigin`). Keep a system fallback in the stack so the deck works offline.
-- **Text rendering:** `text-wrap:balance` on headings, `text-wrap:pretty` on body text, `font-variant-numeric:tabular-nums` on counters, tiles and bar values so numbers do not jump between steps, `font-synthesis:none`.
+- **Fonts:** one sans for text (Onest) and one mono for names (JetBrains Mono), loaded with swap display and only the weights used. Keep a system fallback in the stack so the deck works offline.
+- **Text rendering:** balanced wrapping on headings, pretty wrapping on body text, tabular numbers on counters, tiles and bar values so numbers do not jump between steps, and no synthesized bold or italics.
 
 ## Controls
-- → / Space / PageDown / Enter / click: next step. ← / PageUp: back. Home and End.
-- N: notes, F: fullscreen. If the audience types in another keyboard layout, bind those keys too (the files bind Cyrillic `т` and `а`).
-- Hash `#s5` or `#s5-3` opens slide 5 at step 3.
+- Right arrow, Space, Page Down, Enter or a click: next step. Left arrow or Page Up: back. Home and End.
+- N: notes, F: full screen. If the audience types in another keyboard layout, bind the keys in that position too.
 - Touch: swipe left for the next step, right for back; a tap is a click.
-- Bottom bar: counter "5/21 · step 3/6" and a progress bar.
 
-For a recorded deck: keyboard only, `cursor:none`, no click targets, and the bottom-right corner left empty for a face cam.
+For a recorded deck: keyboard only, a hidden cursor, no click targets, and the bottom-right corner left empty for a face cam.
 
 ## Ship
 0. **Before the first publish, check:** one bold key phrase per step; icons and logos on every service and vendor box; every slide passes "does this audience need it?"; the last slide is action items; the plain-language pass is done.
-1. **Build from parts** once the deck has more than a few slides: `css-base.css` (from the example), `custom.css`, `body.html`, `engine.js`, `icons.js`, `render.js`, `nav.js`, and a small script that concatenates them into `deck.html`. Cut the engine and navigation out of the example by searching for their markers, not by line numbers, and syntax-check the built script (`node -e "new Function(js)"`) before taking screenshots. Do not name a custom class `big`: the example CSS has `.big{color:var(--muted)}`, which greys out everything inside.
-2. **Back up first.** Before big edits, copy the file as `deck.vNN-before-<what>.html`.
-3. **Check every slide.** For slide i with N steps, take a screenshot of `deck.html#si-N` with headless Chrome (`--headless=new --hide-scrollbars --window-size=1320,780 --virtual-time-budget=6000`) and `--screenshot`, and read its counter from `--dump-dom` (the text of `<span id="where">`). Read every PNG. Look for:
-   - the h2 over the `.uc` line;
+1. **Build from parts** once the deck has more than a few slides: base styles, custom styles, slide markup, engines, icons, renderers and navigation as separate pieces joined into one HTML file. Syntax-check the joined script before looking at slides. Do not reuse a class name that a base style already greys out.
+2. **Back up first.** Before big edits, keep a copy of the file named after the version and the change.
+3. **Check every slide.** Open each slide at its last step in a browser, or capture it with a headless browser at a 1320 by 780 window after the transitions finish, and look at every capture. Read the step counter from the page itself: a headless capture can show the step before the one asked for. Look for:
+   - the title over the scenario line;
    - text past the narration strip;
    - labels on top of each other;
    - edges through boxes;
-   - truncated `.uc` lines.
-
-   Headless capture can show the step before the one asked for. The printed counter from the DOM dump is the truth.
-4. **PDF for people who cannot open HTML:** Ctrl+P in the browser, or headless Chrome with `--no-pdf-header-footer --print-to-pdf=deck.pdf` on `deck.html?print`. Each slide is one 1280x720 page at its last step; notes are not printed. Anything an engine draws on the next animation frame needs a print rule, like `.map .ml{opacity:1}` in the files.
+   - truncated scenario lines.
+4. **PDF for people who cannot open HTML:** print from the browser in print mode. Each slide is one page at its last step; notes are not printed. Anything an engine draws on the next animation frame needs a print rule that shows it at once.
 5. **Publish** the single HTML file wherever the audience reads it. For a page that is already shared, every update is visible at once: say so before editing, and list what changed.
-6. **Links.** After inserting a slide, say that the `#sN` links have shifted.
+6. **Links.** After inserting a slide, say that the slide links have shifted.
 
 ## Common mistakes
 | Mistake | Fix |
 |---|---|
-| Scrolling page with cards | Fixed 1280x720 stage + builds |
-| Bullet lists as the content | An animated diagram + a narration strip |
+| Scrolling page with cards | Fixed 1280 by 720 stage with builds |
+| Bullet lists as the content | An animated diagram and a narration strip |
 | Scenario revealed step by step | Scenario line always visible under the title |
-| Renderer mutates the previous state | Rebuild the whole state for step k |
-| Two-line h2 at 34px or two-line `.uc` overlaps the stage | h2 30px, `.uc` one line, layout table above |
+| Renderer changes the previous state | Rebuild the whole state for step k |
+| Two-line title at 34px or a two-line scenario overlaps the stage | Title 30px, scenario one line, layout table above |
 | 12-13px labels nobody at the back can read | 15px floor; shorten the label instead |
-| Notes hidden in a deck read alone | `body.shownotes` by default |
+| Notes hidden in a deck read alone | Notes open by default |
 | Price or count from memory | Price list or live read, date in the notes |
 | "not built yet" left after the thing shipped | Search for stale words on every state change |
 | Hand-drawn service boxes | Official icons inlined as data URIs |
@@ -202,12 +197,12 @@ For a recorded deck: keyboard only, `cursor:none`, no click targets, and the bot
 | Main thoughts not bold | One bold key phrase per narration step and card |
 | No icons or vendor logos in the first version | Icons on every service and vendor box from the start |
 | Operations internals on a developer slide | Move them to the notes |
-| "Question for <name>" on the last slide | Neutral action items |
+| "Question for" a named person on the last slide | Neutral action items |
 | A status category of the source list left out | Re-read the source, show every status |
 | Three or more items in one line | A numbered or bulleted list |
 | A field or setting name from memory | Copy it from the current source |
 | Half the stage empty on the last step | Wider boxes, ghosts in the source columns |
-| A command or link split over two lines | `class="fit"`, or a full-width card |
+| A command or link split over two lines | Shrink to fit, or a full-width card |
 | Notes as one long paragraph | One thought per line, one bold phrase each |
-| Counter "wrong" in a screenshot | Read the counter from `--dump-dom` |
+| Counter "wrong" in a capture | Read the counter from the page |
 | Demo in a separate page | Interactive demo slides inside the same deck |
