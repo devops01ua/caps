@@ -5,7 +5,7 @@ The AWS icons are inlined into docs/index.html only (a diagram, which AWS allows
 "We allow customers and partners to use these toolkits and assets to create architecture diagrams").
 The icon package itself is not committed. Get it from https://aws.amazon.com/architecture/icons/
 Slides about the skill itself live in docs/slides/. The terminal slide replays docs/term-output.json:
-after a change that adds or removes slides, run docs/term_output.py with the same argument, then this script again.
+after a change of slides or steps, run docs/term_output.py with the same argument, then this script again.
 """
 import json, re, subprocess, sys
 from pathlib import Path
@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SK = ROOT / "plugins/interactive-html-deck/skills/interactive-html-deck"
 PKG = Path(sys.argv[1]) if len(sys.argv) > 1 else sys.exit(__doc__)
+VERSION = json.loads((SK.parent.parent / ".claude-plugin/plugin.json").read_text())["version"]
 ex = (SK / "example.html").read_text()
 tp = (SK / "template.html").read_text()
 
@@ -53,28 +54,28 @@ s = rep(s, "<title>Hybrid search example</title>",
 s = rep(s, "</style>", sim_css + """
 .ask span b,.ask li b{display:inline;font:inherit;font-weight:700;color:var(--ink)}
 .narr .t b{font-weight:700;color:var(--ink)}
-</style>""")
+""" + (ROOT / "docs/slides/demo.css").read_text() + """</style>""")
 
 # ---------- title ----------
 s = rep(s, '<div class="eyebrow" style="margin-top:28px">Example deck · hybrid search</div>',
-        '<div class="eyebrow" style="margin-top:28px">Claude Code skill · interactive-html-deck</div>')
+        '<div class="eyebrow" style="margin-top:28px">Claude Code skill · interactive-html-deck ' + VERSION + '</div>')
 s = rep(s, '<h1 style="margin-top:22px;max-width:600px">How does hybrid search find a page?</h1>',
-        '<h1 style="margin-top:22px;max-width:600px">Decks that move, in one HTML file</h1>')
+        '<h1 style="margin-top:22px;max-width:600px">Can a slide show how a process moves?</h1>')
 s = rep(s, '<p class="sub">It searches <b>by words and by meaning</b>, then merges the two lists. Each slide shows one engine of this skill.</p>',
-        '<p class="sub">Claude builds presentations that <b>show a process moving</b>, as one HTML file you share by link.</p>')
+        '<p class="sub">Yes: Claude builds a deck where <b>the diagram changes on every step</b>, as one HTML file.</p>')
 s = rep(s, '<div class="chips"><span>Graph</span><span>Map of meaning</span><span>Lists</span><span>Terminal</span><span>Bars</span></div>',
-        '<div class="chips"><span>Animated diagrams</span><span>Official cloud icons</span><span>Terminal replay</span><span>Speaker notes</span><span>Print to PDF</span><span>Every slide checked</span></div>')
+        '<div class="dm-agenda"><div><i>3 min</i><b>How a deck gets made</b><span>map, rules, story order</span></div><div><i>5 min</i><b>What can move</b><span>six kinds of animated slide</span></div><div><i>2 min</i><b>Use it</b><span>controls, next steps</span></div></div>')
 hint = s[s.index('<p style="position:absolute;left:64px;bottom:44px;'):]
 hint = hint[:hint.index('</p>') + 4]
-s = rep(s, hint, '''<div class="cta" style="top:458px">
+s = rep(s, hint, '''<div class="cta" style="top:474px">
     <div class="lab">Install in Claude Code</div>
     <code class="fit">/plugin install interactive-html-deck --marketplace devops01ua/caps</code>
     <a class="fit" href="https://github.com/devops01ua/caps/tree/main/plugins/interactive-html-deck">github.com/devops01ua/caps →</a>
   </div>
   ''' + hint)
 
-for old, new in [("MeaningMap engine · 2 of 5", "MeaningMap engine · 5 of 8"),
-                 ("Lists engine · 3 of 5", "Lists engine · 6 of 8"), ("Bars · 5 of 5", "Bars · 7 of 8")]:
+for old, new in [("MeaningMap engine · 2 of 5", "MeaningMap engine · 7 of 10"),
+                 ("Lists engine · 3 of 5", "Lists engine · 8 of 10"), ("Bars · 5 of 5", "Bars · 9 of 10")]:
     s = rep(s, old, new)
 
 
@@ -87,14 +88,14 @@ def section(s, sid):
 # slides about the skill itself replace the example's graph and terminal slides
 DOCS = ROOT / "docs"
 s = rep(s, section(s, "term"), "")
-s = rep(s, section(s, "built"), (DOCS / "slides/flow_term.html").read_text())
-# real output of icons.py and check_deck.sh on this deck: docs/term-output.json, refreshed by docs/term_output.sh
+s = rep(s, section(s, "built"), (DOCS / "slides/flow_term.html").read_text().replace("<!-- term -->", (DOCS / "slides/rules_kinds.html").read_text() + "<!-- term -->"))
+# real output of icons.py and check_deck.sh on this deck: docs/term-output.json, refreshed by docs/term_output.py
 TERM = json.loads((DOCS / "term-output.json").read_text())
 
 # ---------- new slides: AWS graph, Sim ----------
 aws_slide = f'''<!-- aws -->
-<section class="slide" data-steps="4" data-id="aws">
-  <div class="eyebrow">Graph engine with AWS icons · 3 of 8</div>
+<section class="slide" data-steps="4" data-id="aws" data-src="Source: illustrative architecture, AWS Architecture Icons 07/31/2026">
+  <div class="eyebrow">Graph engine with AWS icons · 5 of 10</div>
   <h2>A search on AWS: official icons, group boxes, and a service that fails</h2>
   <div class="uc"><b>Scenario.</b> A user searches the docs site; a minute earlier an author uploaded a new page.</div>
   <div class="simbox g" id="g-aws">
@@ -107,8 +108,8 @@ aws_slide = f'''<!-- aws -->
 
 '''
 sim_slide = '''<!-- sim -->
-<section class="slide" data-steps="4" data-id="sim">
-  <div class="eyebrow">Sim engine · 4 of 8</div>
+<section class="slide" data-steps="4" data-id="sim" data-src="Source: illustrative example">
+  <div class="eyebrow">Sim engine · 6 of 10</div>
   <h2>Objects move between boxes: a server is replaced while the service keeps running</h2>
   <div class="uc"><b>Scenario.</b> The search API runs as 2 copies; one of the servers under it has to be replaced tonight.</div>
   <div class="simbox" id="s-sim"></div>
@@ -121,15 +122,15 @@ s = rep(s, "<!-- 3 -->", aws_slide + sim_slide)
 
 close = '''
 <!-- close -->
-<section class="slide" data-steps="4" data-id="close">
+<section class="slide" data-steps="3" data-id="close" data-src="Source: github.com/devops01ua/caps">
   <div class="eyebrow">Last slide · action items</div>
   <h2>A deck ends with what the room does next</h2>
   <div style="position:absolute;left:64px;right:64px;top:150px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
-    <div class="ask" data-step="1"><div class="no">1</div><div><b>Install the plugin</b><span>One command in Claude Code, <b>shown below</b>.</span></div></div>
-    <div class="ask" data-step="2"><div class="no">2</div><div><b>Ask for a deck</b><span>Say who it is for and <b>the one thing they should do after it</b>. Claude asks the rest: live or read alone, language, how much internal detail.</span></div></div>
-    <div class="ask" data-step="3"><div class="no">3</div><div><b>Check every slide</b><span><code>check_deck.sh</code> takes <b>a screenshot of the last step of each slide</b>, so overlaps are caught before the audience sees them.</span></div></div>
+    <div class="ask" data-step="0"><div class="no">1</div><div><b>Install the plugin</b><span>One command in Claude Code, <b>shown below</b>.</span></div></div>
+    <div class="ask" data-step="1"><div class="no">2</div><div><b>Ask for a deck</b><span>Say who it is for and <b>the one thing they should do after it</b>.<br>Claude asks the rest.</span></div></div>
+    <div class="ask" data-step="2"><div class="no">3</div><div><b>Check before sharing</b><span>Run <code>check_deck.sh</code> with <code>all</code> and <b>look at every step</b>.<br>Read who can open the page.</span></div></div>
   </div>
-  <div class="cta" data-step="1" style="top:410px;width:1152px"><div class="lab">Install in Claude Code</div><code class="fit">/plugin install interactive-html-deck --marketplace devops01ua/caps</code></div>
+  <div class="cta" data-step="0" style="top:410px;width:1152px"><div class="lab">Install in Claude Code</div><code class="fit">/plugin install interactive-html-deck --marketplace devops01ua/caps</code></div>
   <div class="narr"><div class="k" id="close-k"></div><div class="t" id="close-t"></div></div>
   <aside></aside>
 </section>
@@ -152,21 +153,20 @@ R.aws = graphSlide('aws', {
   eb: [668, 254, 180, 62, 'EventBridge', 'object created', '', 'eb']
 }, ['user>cf', 'cf>apigw', 'apigw>fn', 'fn>bedrock', 'fn>os', 's3>eb', 'eb>os'], [
   { k: 'Request', on: 'user cf apigw fn', f: 'user>cf cf>apigw apigw>fn', m: 'The search goes through <b>CloudFront and API Gateway</b> to one Lambda function.' },
-  { k: 'Both searches', on: 'user cf apigw fn bedrock os', e: 'user>cf cf>apigw apigw>fn', f: 'fn>bedrock fn>os', hi: 'bedrock os', m: 'Lambda gets the query embedding from Bedrock and <b>asks OpenSearch by words and by vector</b> at once.' },
-  { k: 'New page', on: '*', e: 'user>cf cf>apigw apigw>fn fn>bedrock fn>os', f: 's3>eb eb>os', ok: 'os', m: 'The page uploaded to S3 fires an EventBridge event, so <b>the index catches up within a minute</b>.' },
-  { k: 'Failure', on: '*', e: 'user>cf cf>apigw apigw>fn s3>eb eb>os', fb: 'fn>bedrock', f: 'fn>os', bad: 'bedrock', warn: 'fn', m: 'Bedrock throttles: the function <b>falls back to words only</b>, and the user still gets an answer.' }
+  { k: 'Both searches', on: 'user cf apigw fn bedrock os', e: 'user>cf cf>apigw apigw>fn', f: 'fn>bedrock fn>os', hi: 'bedrock os', m: 'Lambda gets the query embedding from Bedrock.<br>Then it <b>asks OpenSearch by words and by vector</b> at once.' },
+  { k: 'New page', on: '*', e: 'user>cf cf>apigw apigw>fn fn>bedrock fn>os', f: 's3>eb eb>os', ok: 'os', m: 'The page uploaded to S3 fires an EventBridge event.<br>So <b>the index catches up within a minute</b>.' },
+  { k: 'Failure', on: '*', e: 'user>cf cf>apigw apigw>fn s3>eb eb>os', fb: 'fn>bedrock', f: 'fn>os', bad: 'bedrock', warn: 'fn', m: 'Bedrock throttles, so the function <b>falls back to words only</b>.<br>The user still gets an answer.' }
 ]);
 R.sim = simSlide('s', 360, 36, 4, { api: 2 }, [
   { k: 'Start', m: 'Two servers, the search API in <b>2 copies</b>, one on each.', n: [['A', 'server-A', '', ['api-1:r', 'db-1:r']], ['B', 'server-B', '', ['api-2:r']]] },
   { k: 'New server', m: 'A replacement <b>comes up first</b>, empty, before anything is stopped.', n: [['A', 'server-A', '', ['api-1:r', 'db-1:r']], ['B', 'server-B', '', ['api-2:r']], ['C', 'server-C', 'new', []]] },
-  { k: 'Move', m: 'server-B stops taking work; its copy is <b>stopping while a new copy starts</b> on server-C.', n: [['A', 'server-A', '', ['api-1:r', 'db-1:r']], ['B', 'server-B', 'cordon', ['api-2:t']], ['C', 'server-C', 'new', ['api-3:s<api-2']]] },
+  { k: 'Move', m: 'server-B stops taking work.<br>Its copy is <b>stopping while a new copy starts</b> on server-C.', n: [['A', 'server-A', '', ['api-1:r', 'db-1:r']], ['B', 'server-B', 'cordon', ['api-2:t']], ['C', 'server-C', 'new', ['api-3:s<api-2']]] },
   { k: 'Done', m: 'server-B is gone and the API had <b>at least one ready copy the whole time</b>.', n: [['A', 'server-A', '', ['api-1:r', 'db-1:r']], ['C', 'server-C', '', ['api-3:r']]] }
 ]);
-''' + (DOCS / "slides/render.js").read_text().replace('__ICONS__', json.dumps(TERM['icons'])).replace('__DECK__', json.dumps(TERM['deck'])) + '''R.close = k => narrate('close', ['Close', 'Install', 'Ask', 'Check'][k], [
-  'Three neutral actions, <b>one per step</b>.',
+''' + (DOCS / "slides/render.js").read_text().replace('__ICONS__', json.dumps(TERM['icons'])).replace('__DECK__', json.dumps(TERM['deck'])).replace('__ALL__', json.dumps(TERM['all'])) + '''R.close = k => narrate('close', ['Install', 'Ask', 'Check'][k], [
   'One command in Claude Code, <b>no hooks, servers or network calls</b>.',
   'The intake questions keep the deck <b>to one goal</b>.',
-  'Screenshots plus the DOM counter are <b>the truth about every slide</b>.'][k]);
+  'Two checks before the link goes out: <b>every step, and who can open it</b>.'][k]);
 
 /* ---------- navigation ---------- */'''
 s = rep(s, "/* ---------- navigation ---------- */", renderers)
@@ -176,6 +176,8 @@ for sid, html in re.findall(r'<aside data-for="([^"]+)">(.*?)</aside>', (DOCS / 
     i = s.index(f'data-id="{sid}"'); a = s.index("<aside>", i); b = s.index("</aside>", a) + len("</aside>")
     s = s[:a] + f"<aside>{html}</aside>" + s[b:]
 
+s = s.replace("__VERSION__", VERSION)
+assert "__" not in re.sub(r'base64,[^\"]*', '', s).replace("__proto__", ""), "placeholder left"
 out = ROOT / "docs/index.html"
 out.write_text(s)
 print("wrote", out, len(s), "bytes")

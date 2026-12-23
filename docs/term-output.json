@@ -16,47 +16,73 @@
   ],
   [
    "",
-   "s1: 1/10 -> out/s1.png"
+   "s1: 1/12 -> out/s1.png"
   ],
   [
    "hit",
-   "s2: 2/10 · step 4/4 -> out/s2.png"
+   "s2: 2/12 · step 5/5 -> out/s2.png"
   ],
   [
    "",
-   "s3: 3/10 · step 3/3 -> out/s3.png"
+   "s3: 3/12 · step 5/5 -> out/s3.png"
   ],
   [
    "",
-   "s4: 4/10 · step 4/4 -> out/s4.png"
+   "s4: 4/12 · step 4/4 -> out/s4.png"
   ],
   [
    "",
-   "s5: 5/10 · step 4/4 -> out/s5.png"
+   "s5: 5/12 · step 4/4 -> out/s5.png"
   ],
   [
    "",
-   "s6: 6/10 · step 3/3 -> out/s6.png"
+   "s6: 6/12 · step 4/4 -> out/s6.png"
   ],
   [
-   "",
-   "s7: 7/10 · step 3/3 -> out/s7.png"
-  ],
-  [
-   "",
-   "s8: 8/10 · step 2/2 -> out/s8.png"
-  ],
-  [
-   "",
-   "s9: 9/10 · step 2/2 -> out/s9.png"
-  ],
-  [
-   "",
-   "s10: 10/10 · step 4/4 -> out/s10.png"
+   "gr",
+   "… 6 more slides"
   ],
   [
    "ok",
    "pdf: out/deck.pdf"
+  ]
+ ],
+ "all": [
+  [
+   "cm",
+   "$ bash check_deck.sh docs/index.html out/ all"
+  ],
+  [
+   "gr",
+   "… the lines above, then one per step"
+  ],
+  [
+   "",
+   "CHECK #s1: ok"
+  ],
+  [
+   "",
+   "CHECK #s2: ok"
+  ],
+  [
+   "",
+   "CHECK #s2-2: ok"
+  ],
+  [
+   "",
+   "CHECK #s2-3: ok"
+  ],
+  [
+   "",
+   "CHECK #s2-4: ok"
+  ],
+  [
+   "",
+   "CHECK #s2-5: ok"
+  ],
+  [
+   "gr",
+   "… 34 more steps, 0 of 40 with something to look at"
   ]
  ]
 }

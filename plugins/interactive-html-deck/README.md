@@ -6,7 +6,7 @@ Each deck is a fixed 16:9 stage (1280x720, scaled to the window). Slides build i
 
 Why this one: other HTML deck skills make styled slides with entrance effects. This one is for decks that explain how something works, so the diagram itself changes on every step, back and forward, and a script screenshots every slide before anyone sees it. The comparison and the reasons are below.
 
-Live demo: https://devops01ua.github.io/caps/ - arrow keys or click to step, N for notes. It is built from `example.html` and `template.html` by `docs/build.py`; slide 3 shows an architecture graph with official AWS Architecture Icons.
+Live demo: https://devops01ua.github.io/caps/ - arrow keys or click to step, N for notes. It is built from `example.html` and `template.html` by `docs/build.py`; slide 3 shows the newest rules as before and after, slide 6 an architecture graph with official AWS Architecture Icons.
 
 ## How it differs from other deck skills
 

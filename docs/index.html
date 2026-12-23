@@ -51,6 +51,7 @@ code{font-family:var(--f-mono);font-size:.88em;background:var(--surface-2);paddi
 .narr .t{font-size:20px;line-height:1.45;transition:opacity .2s}
 .narr .t.fade{opacity:0}
 .src{position:absolute;left:64px;bottom:22px;font:15px var(--f-mono);color:var(--muted)}
+.foot{position:absolute;left:64px;right:64px;bottom:18px;display:flex;justify-content:space-between;font:15px var(--f-body);color:var(--muted)}
 
 /* graph engine */
 .g{position:absolute}
@@ -205,18 +206,40 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
 
 .ask span b,.ask li b{display:inline;font:inherit;font-weight:700;color:var(--ink)}
 .narr .t b{font-weight:700;color:var(--ink)}
+/* demo-only classes, all with the prefix dm- so they never meet the engines' names */
+.dm-agenda{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px;width:600px}
+.dm-agenda div{border:2px solid var(--line);border-radius:12px;background:var(--surface);padding:10px 13px}
+.dm-agenda i{display:block;font:700 18px var(--f-body);color:var(--accent)} .dm-agenda b{display:block;font:600 16px/1.25 var(--f-body);margin-top:3px} .dm-agenda span{display:block;font:15px/1.3 var(--f-body);color:var(--muted);margin-top:4px}
+.dm-names{position:absolute;left:0;top:0;width:290px;display:grid;gap:10px}
+.dm-names div{height:59px;display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:12px;background:var(--surface);padding:0 14px;font:600 16px/1.2 var(--f-body);color:var(--muted)}
+.dm-names i{font:700 20px var(--f-body);color:var(--accent)} .dm-names .dm-now{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)} .dm-names .dm-past{border-color:var(--ok);color:var(--ink)}
+.dm-card{position:absolute;top:0;width:388px;height:335px;border:2px solid;border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;justify-content:center;gap:12px;animation:dm-in .45s both}
+.dm-card em{position:absolute;left:22px;top:16px;font:600 16px var(--f-body)} .dm-card b{font:700 24px/1.25 var(--f-body)} .dm-card span{font:19px/1.45 var(--f-body);color:var(--ink)} .dm-card span b{font:inherit;font-weight:700}
+.dm-before{left:322px;border-color:var(--bad);background:var(--bad-soft)} .dm-before em{color:var(--bad)}
+.dm-after{left:764px;border-color:var(--ok);background:var(--ok-soft);animation-delay:.25s} .dm-after em{color:var(--ok)}
+.dm-arrow{position:absolute;left:710px;top:0;width:54px;height:335px;display:grid;place-items:center;font:700 30px var(--f-body);color:var(--muted)}
+.dm-clash,.dm-mono{background:#0f1726;border-radius:10px;padding:12px 14px;height:76px;position:relative} .dm-clash span,.dm-mono span{font:16px/1.6 var(--f-mono);color:#dbe4f2;display:block;white-space:nowrap} .dm-clash span{position:absolute;left:14px;top:24px}
+.dm-row{display:grid;grid-template-columns:210px repeat(5,1fr);gap:12px;height:104px;margin-bottom:14px;transition:opacity .4s} .dm-off{opacity:.3}
+.dm-kind{align-self:center} .dm-kind b{display:block;font:700 22px var(--f-body)} .dm-kind span{font:16px/1.3 var(--f-body);color:var(--muted)}
+.dm-chip{border:2px solid var(--line);border-radius:12px;background:var(--surface);display:flex;align-items:center;padding:8px 12px;font:600 16px/1.3 var(--f-body)} .dm-hot{border-color:var(--accent);background:var(--accent-soft)}
+@keyframes dm-in{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.dm-card{animation:none}}
+@media print{.dm-card{animation:none!important}}
+/* nothing on the stage under 15px */
+.grp{font-size:15px} .ask code,.narr .t code{font-size:15px}
+#stage .cta code{font-size:15px;letter-spacing:-.02em} .slide[data-id="title"] .cta{width:640px}
 </style>
 </head>
 <body class="shownotes">
 <div class="viewport" id="vp"><div class="stage" id="stage">
 <!-- 1 -->
 <section class="slide" data-steps="1" data-id="title">
-  <div class="eyebrow" style="margin-top:28px">Claude Code skill · interactive-html-deck</div>
-  <h1 style="margin-top:22px;max-width:600px">Decks that move, in one HTML file</h1>
-  <p class="sub">Claude builds presentations that <b>show a process moving</b>, as one HTML file you share by link.</p>
-  <div class="chips"><span>Animated diagrams</span><span>Official cloud icons</span><span>Terminal replay</span><span>Speaker notes</span><span>Print to PDF</span><span>Every slide checked</span></div>
+  <div class="eyebrow" style="margin-top:28px">Claude Code skill · interactive-html-deck 0.6.1</div>
+  <h1 style="margin-top:22px;max-width:600px">Can a slide show how a process moves?</h1>
+  <p class="sub">Yes: Claude builds a deck where <b>the diagram changes on every step</b>, as one HTML file.</p>
+  <div class="dm-agenda"><div><i>3 min</i><b>How a deck gets made</b><span>map, rules, story order</span></div><div><i>5 min</i><b>What can move</b><span>six kinds of animated slide</span></div><div><i>2 min</i><b>Use it</b><span>controls, next steps</span></div></div>
   <div class="g" id="g-title" style="left:690px;top:170px;width:530px;height:400px"></div>
-  <div class="cta" style="top:458px">
+  <div class="cta" style="top:474px">
     <div class="lab">Install in Claude Code</div>
     <code class="fit">/plugin install interactive-html-deck --marketplace devops01ua/caps</code>
     <a class="fit" href="https://github.com/devops01ua/caps/tree/main/plugins/interactive-html-deck">github.com/devops01ua/caps →</a>
@@ -226,18 +249,38 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
 </section>
 
 <!-- flow -->
-<section class="slide" data-steps="4" data-id="flow">
-  <div class="eyebrow">How a deck gets made · 1 of 8</div>
+<section class="slide" data-steps="5" data-id="flow" data-src="Source: SKILL.md of version 0.6.1">
+  <div class="eyebrow">How a deck gets made · 1 of 10</div>
   <h2>You name the audience and the goal; the skill turns that into a checked deck</h2>
   <div class="uc"><b>Scenario.</b> A team lead needs a 10-minute briefing on a server replacement, also read later by people who missed it.</div>
   <div class="simbox g" id="g-flow"></div>
   <div class="narr"><div class="k" id="flow-k"></div><div class="t" id="flow-t"></div></div>
-  <aside><p>What the skill <b>asks first</b>:</p><ul><li>who the audience is;</li><li>the one goal, and what the audience should do after it;</li><li>live, recorded or read alone;</li><li>the language, and how much internal detail it may show.</li></ul><p>Every slide follows <b>the same six-part recipe</b> from the skill.</p><p><b>The check is a script</b>: it screenshots the last step of every slide, so an overlap is fixed before anyone sees it.</p></aside>
+  <aside><p>What the skill <b>asks first</b>:</p><ul><li>who the audience is;</li><li>the one goal, and what the audience should do after it;</li><li>live, recorded or read alone;</li><li>the language, and how much internal detail it may show.</li></ul><p>Every slide follows <b>the same seven-part recipe</b>: section, title, scenario, stage, narration, notes, source footer.</p><p><b>The check is a script</b>: it captures every step, so an overlap is fixed before anyone sees it.</p></aside>
+</section>
+
+<!-- rules -->
+<section class="slide" data-steps="5" data-id="rules" data-src="Source: SKILL.md of version 0.6.1">
+  <div class="eyebrow">Rules · 2 of 10</div>
+  <h2>Five drafts that looked fine, and the rule each one left in the skill</h2>
+  <div class="uc"><b>How a rule gets in.</b> Something goes wrong in a real deck, and the fix is written down for the next one.</div>
+  <div class="simbox" id="rules-box"></div>
+  <div class="narr"><div class="k" id="rules-k"></div><div class="t" id="rules-t"></div></div>
+  <aside><p>The drafts are <b>shortened and renamed</b>; the full rules are in <code>SKILL.md</code>.</p><p>Rule 1 came with <b>version 0.6.0</b>, rules 2, 4 and 5 with <b>0.6.1</b>; rule 3 is older.</p><p>Also new in 0.6:</p><ul><li>the first two slides explain the meeting to someone who joins cold;</li><li>a source footer with the slide number;</li><li>recipes for review and design decks.</li></ul></aside>
+</section>
+
+<!-- kinds -->
+<section class="slide" data-steps="4" data-id="kinds" data-src="Source: SKILL.md of version 0.6.1, section Story order">
+  <div class="eyebrow">Story order · 3 of 10</div>
+  <h2>The kind of meeting decides the order of the slides</h2>
+  <div class="uc"><b>Scenario.</b> The same team has three meetings this month: look back, agree a design, sign off a list.</div>
+  <div class="simbox" id="kinds-box"></div>
+  <div class="narr"><div class="k" id="kinds-k"></div><div class="t" id="kinds-t"></div></div>
+  <aside><p>The skill has <b>two more orders</b>:</p><ul><li><b>Problem:</b> a live example, why it happens, terms, solution, checklist;</li><li><b>Explain in simple words:</b> how it was, how often it hurt, the idea, what was built, before and after.</li></ul><p>The last slide is always <b>action items</b>.</p></aside>
 </section>
 
 <!-- term -->
-<section class="slide" data-steps="3" data-id="term">
-  <div class="eyebrow">Terminal engine · 2 of 8</div>
+<section class="slide" data-steps="4" data-id="term" data-src="Source: real runs of icons.py and check_deck.sh on this deck, trimmed">
+  <div class="eyebrow">Terminal engine · 4 of 10</div>
   <h2>A command and its real output, one step at a time</h2>
   <div class="uc"><b>Scenario.</b> The two tools that ship with the skill, run on the deck you are reading.</div>
   <div class="term" id="term-term"></div>
@@ -246,8 +289,8 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
 </section>
 
 <!-- aws -->
-<section class="slide" data-steps="4" data-id="aws">
-  <div class="eyebrow">Graph engine with AWS icons · 3 of 8</div>
+<section class="slide" data-steps="4" data-id="aws" data-src="Source: illustrative architecture, AWS Architecture Icons 07/31/2026">
+  <div class="eyebrow">Graph engine with AWS icons · 5 of 10</div>
   <h2>A search on AWS: official icons, group boxes, and a service that fails</h2>
   <div class="uc"><b>Scenario.</b> A user searches the docs site; a minute earlier an author uploaded a new page.</div>
   <div class="simbox g" id="g-aws">
@@ -259,8 +302,8 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
 </section>
 
 <!-- sim -->
-<section class="slide" data-steps="4" data-id="sim">
-  <div class="eyebrow">Sim engine · 4 of 8</div>
+<section class="slide" data-steps="4" data-id="sim" data-src="Source: illustrative example">
+  <div class="eyebrow">Sim engine · 6 of 10</div>
   <h2>Objects move between boxes: a server is replaced while the service keeps running</h2>
   <div class="uc"><b>Scenario.</b> The search API runs as 2 copies; one of the servers under it has to be replaced tonight.</div>
   <div class="simbox" id="s-sim"></div>
@@ -269,8 +312,8 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
 </section>
 
 <!-- 3 -->
-<section class="slide" data-steps="3" data-id="meaning">
-  <div class="eyebrow">MeaningMap engine · 5 of 8</div>
+<section class="slide" data-steps="3" data-id="meaning" data-src="Source: illustrative example">
+  <div class="eyebrow">MeaningMap engine · 7 of 10</div>
   <h2>Pages about the same topic sit close together, even when the words differ</h2>
   <div class="uc"><b>What an embedding is.</b> A model turns text into a list of numbers, a point on a "map of meaning".</div>
   <div class="simbox map" id="map-meaning"></div>
@@ -279,8 +322,8 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
 </section>
 
 <!-- 4 -->
-<section class="slide" data-steps="3" data-id="fuse">
-  <div class="eyebrow">Lists engine · 6 of 8</div>
+<section class="slide" data-steps="3" data-id="fuse" data-src="Source: illustrative example">
+  <div class="eyebrow">Lists engine · 8 of 10</div>
   <h2>Two ranked lists merge: full keyword matches stay first, a vote orders the rest</h2>
   <div class="uc"><b>Scenario.</b> The query "network policy blocks egress" goes to both searches at once.</div>
   <div class="simbox" id="fuse-box"></div>
@@ -289,8 +332,8 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
 </section>
 
 <!-- 6 -->
-<section class="slide" data-steps="2" data-id="result">
-  <div class="eyebrow">Bars · 7 of 8</div>
+<section class="slide" data-steps="2" data-id="result" data-src="Source: illustrative numbers">
+  <div class="eyebrow">Bars · 9 of 10</div>
   <h2>Before and after on the same set of queries</h2>
   <div id="res-rows" style="position:absolute;left:64px;right:64px;top:172px"></div>
   <div class="tiles" style="top:410px;grid-template-columns:repeat(3,1fr);gap:14px" data-step="1">
@@ -302,13 +345,13 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
 </section>
 
 <!-- ctl -->
-<section class="slide" data-steps="2" data-id="ctl">
-  <div class="eyebrow">Controls and outputs · 8 of 8</div>
+<section class="slide" data-steps="2" data-id="ctl" data-src="Source: the controls of this deck">
+  <div class="eyebrow">Controls and outputs · 10 of 10</div>
   <h2>One HTML file works on a projector, in a browser tab, on a phone and on paper</h2>
   <div style="position:absolute;left:64px;right:64px;top:150px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
-    <div class="ask" data-step="0"><div class="no">→</div><div><b>Step through</b><span>→, Space, click or <b>swipe</b>; ← goes back. <code>#s5-3</code> opens slide 5 at step 3.</span></div></div>
-    <div class="ask" data-step="0"><div class="no">N</div><div><b>Read alone</b><span>N shows the notes. A deck sent by link <b>opens with them</b>, so it works without a presenter.</span></div></div>
-    <div class="ask" data-step="0"><div class="no">F</div><div><b>Full screen</b><span>The stage <b>keeps 16:9</b> and scales to any screen; nothing on it is under 15px.</span></div></div>
+    <div class="ask" data-step="0"><div class="no">→</div><div><b>Step through</b><span>→, Space, click or <b>swipe</b>.<br>← goes back.<br><code>#s5-3</code> opens slide 5 at step 3.</span></div></div>
+    <div class="ask" data-step="0"><div class="no">N</div><div><b>Read alone</b><span>N shows the notes.<br>A deck sent by link <b>opens with them</b>, so it works without a presenter.</span></div></div>
+    <div class="ask" data-step="0"><div class="no">F</div><div><b>Full screen</b><span>The stage <b>keeps 16:9</b> and scales to any screen.<br>Nothing on it is under 15px.</span></div></div>
     <div class="ask" data-step="1"><div class="no">P</div><div><b>Print to PDF</b><span>Ctrl+P, or <code>check_deck.sh</code>, gives <b>one page per slide</b> at its last step.</span></div></div>
     <div class="ask" data-step="1"><div class="no">~</div><div><b>Reduced motion</b><span>With the system setting on, <b>steps change without movement</b>.</span></div></div>
     <div class="ask" data-step="1"><div class="no">1</div><div><b>One file</b><span>Only the fonts load from outside; without them it <b>falls back to system fonts</b> and works offline.</span></div></div>
@@ -318,15 +361,15 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
 </section>
 
 <!-- close -->
-<section class="slide" data-steps="4" data-id="close">
+<section class="slide" data-steps="3" data-id="close" data-src="Source: github.com/devops01ua/caps">
   <div class="eyebrow">Last slide · action items</div>
   <h2>A deck ends with what the room does next</h2>
   <div style="position:absolute;left:64px;right:64px;top:150px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
-    <div class="ask" data-step="1"><div class="no">1</div><div><b>Install the plugin</b><span>One command in Claude Code, <b>shown below</b>.</span></div></div>
-    <div class="ask" data-step="2"><div class="no">2</div><div><b>Ask for a deck</b><span>Say who it is for and <b>the one thing they should do after it</b>. Claude asks the rest: live or read alone, language, how much internal detail.</span></div></div>
-    <div class="ask" data-step="3"><div class="no">3</div><div><b>Check every slide</b><span><code>check_deck.sh</code> takes <b>a screenshot of the last step of each slide</b>, so overlaps are caught before the audience sees them.</span></div></div>
+    <div class="ask" data-step="0"><div class="no">1</div><div><b>Install the plugin</b><span>One command in Claude Code, <b>shown below</b>.</span></div></div>
+    <div class="ask" data-step="1"><div class="no">2</div><div><b>Ask for a deck</b><span>Say who it is for and <b>the one thing they should do after it</b>.<br>Claude asks the rest.</span></div></div>
+    <div class="ask" data-step="2"><div class="no">3</div><div><b>Check before sharing</b><span>Run <code>check_deck.sh</code> with <code>all</code> and <b>look at every step</b>.<br>Read who can open the page.</span></div></div>
   </div>
-  <div class="cta" data-step="1" style="top:410px;width:1152px"><div class="lab">Install in Claude Code</div><code class="fit">/plugin install interactive-html-deck --marketplace devops01ua/caps</code></div>
+  <div class="cta" data-step="0" style="top:410px;width:1152px"><div class="lab">Install in Claude Code</div><code class="fit">/plugin install interactive-html-deck --marketplace devops01ua/caps</code></div>
   <div class="narr"><div class="k" id="close-k"></div><div class="t" id="close-t"></div></div>
   <aside><p>Action items are <b>neutral actions</b>, never "Question for &lt;name&gt;".</p><p>Open questions for the room are items too; <b>your own proposals go to the notes</b>, so the room answers first.</p><p>Source: <a href="https://github.com/devops01ua/caps">github.com/devops01ua/caps</a>, MIT.</p></aside>
 </section>
@@ -492,7 +535,7 @@ R.built = graphSlide('built', {
 }, ['doc>job', 'job>kw', 'job>emb', 'emb>vec~h', 'cli>kw', 'cli>vec~v'], [
   { k: 'Index', on: 'doc job kw emb vec', f: 'doc>job job>kw job>emb emb>vec~h', m: 'A sync job picks up <b>only the changed page</b> and sends it to both indexes: words to the keyword index, meaning through the embedding model to the vector index.' },
   { k: 'Search', on: '*', e: 'doc>job job>kw job>emb emb>vec~h', f: 'cli>kw cli>vec~v', m: 'A search asks <b>both indexes at the same time</b>.' },
-  { k: 'Done', on: '*', ok: 'kw vec', e: '*', m: 'Both indexes are current. <b>Green marks the parts that answer the query</b>.' }
+  { k: 'Done', on: '*', ok: 'kw vec', e: '*', m: 'Both indexes are current.<br><b>Green marks the parts that answer the query</b>.' }
 ]);
 
 R.meaning = mapSlide('meaning', [
@@ -507,7 +550,7 @@ R.meaning = mapSlide('meaning', [
   a1: [560, 260, 'no data'], a2: [650, 290, 'heartbeat'],
   q: [576, 20, 'query: "NetworkPolicy blocks egress"', 'q']
 }, [
-  { k: 'The map', on: 'inc dec np v1 v2 n1 n2 a1 a2', m: 'Every page is a point. <b>Pages on the same topic sit close together</b>, even when they use different words.' },
+  { k: 'The map', on: 'inc dec np v1 v2 n1 n2 a1 a2', m: 'Every page is a point.<br><b>Pages on the same topic sit close together</b>, even when they use different words.' },
   { k: 'Query', on: '*', cls: { q: 'q' }, at: { q: [345, 150] }, m: 'The query becomes a point too, and lands <b>next to the networking pages</b>.' },
   { k: 'Nearest', on: '*', cls: { q: 'q', inc: 'ok', dec: 'ok', np: 'ok' }, at: { q: [345, 150] }, lines: [['q', 'inc', 'ok'], ['q', 'dec', 'ok'], ['q', 'np', 'ok']], m: 'The search returns the nearest points, including <b>the outage report</b> that spells it "network policy".' }
 ]);
@@ -633,14 +676,14 @@ R.aws = graphSlide('aws', {
   eb: [668, 254, 180, 62, 'EventBridge', 'object created', '', 'eb']
 }, ['user>cf', 'cf>apigw', 'apigw>fn', 'fn>bedrock', 'fn>os', 's3>eb', 'eb>os'], [
   { k: 'Request', on: 'user cf apigw fn', f: 'user>cf cf>apigw apigw>fn', m: 'The search goes through <b>CloudFront and API Gateway</b> to one Lambda function.' },
-  { k: 'Both searches', on: 'user cf apigw fn bedrock os', e: 'user>cf cf>apigw apigw>fn', f: 'fn>bedrock fn>os', hi: 'bedrock os', m: 'Lambda gets the query embedding from Bedrock and <b>asks OpenSearch by words and by vector</b> at once.' },
-  { k: 'New page', on: '*', e: 'user>cf cf>apigw apigw>fn fn>bedrock fn>os', f: 's3>eb eb>os', ok: 'os', m: 'The page uploaded to S3 fires an EventBridge event, so <b>the index catches up within a minute</b>.' },
-  { k: 'Failure', on: '*', e: 'user>cf cf>apigw apigw>fn s3>eb eb>os', fb: 'fn>bedrock', f: 'fn>os', bad: 'bedrock', warn: 'fn', m: 'Bedrock throttles: the function <b>falls back to words only</b>, and the user still gets an answer.' }
+  { k: 'Both searches', on: 'user cf apigw fn bedrock os', e: 'user>cf cf>apigw apigw>fn', f: 'fn>bedrock fn>os', hi: 'bedrock os', m: 'Lambda gets the query embedding from Bedrock.<br>Then it <b>asks OpenSearch by words and by vector</b> at once.' },
+  { k: 'New page', on: '*', e: 'user>cf cf>apigw apigw>fn fn>bedrock fn>os', f: 's3>eb eb>os', ok: 'os', m: 'The page uploaded to S3 fires an EventBridge event.<br>So <b>the index catches up within a minute</b>.' },
+  { k: 'Failure', on: '*', e: 'user>cf cf>apigw apigw>fn s3>eb eb>os', fb: 'fn>bedrock', f: 'fn>os', bad: 'bedrock', warn: 'fn', m: 'Bedrock throttles, so the function <b>falls back to words only</b>.<br>The user still gets an answer.' }
 ]);
 R.sim = simSlide('s', 360, 36, 4, { api: 2 }, [
   { k: 'Start', m: 'Two servers, the search API in <b>2 copies</b>, one on each.', n: [['A', 'server-A', '', ['api-1:r', 'db-1:r']], ['B', 'server-B', '', ['api-2:r']]] },
   { k: 'New server', m: 'A replacement <b>comes up first</b>, empty, before anything is stopped.', n: [['A', 'server-A', '', ['api-1:r', 'db-1:r']], ['B', 'server-B', '', ['api-2:r']], ['C', 'server-C', 'new', []]] },
-  { k: 'Move', m: 'server-B stops taking work; its copy is <b>stopping while a new copy starts</b> on server-C.', n: [['A', 'server-A', '', ['api-1:r', 'db-1:r']], ['B', 'server-B', 'cordon', ['api-2:t']], ['C', 'server-C', 'new', ['api-3:s<api-2']]] },
+  { k: 'Move', m: 'server-B stops taking work.<br>Its copy is <b>stopping while a new copy starts</b> on server-C.', n: [['A', 'server-A', '', ['api-1:r', 'db-1:r']], ['B', 'server-B', 'cordon', ['api-2:t']], ['C', 'server-C', 'new', ['api-3:s<api-2']]] },
   { k: 'Done', m: 'server-B is gone and the API had <b>at least one ready copy the whole time</b>.', n: [['A', 'server-A', '', ['api-1:r', 'db-1:r']], ['C', 'server-C', '', ['api-3:r']]] }
 ]);
 R.flow = graphSlide('flow', {
@@ -648,34 +691,77 @@ R.flow = graphSlide('flow', {
   ask: [210, 139, 180, 62, 'Intake', 'what Claude asks'],
   rec: [450, 40, 210, 62, 'Slides', 'recipe + story'],
   eng: [450, 238, 210, 62, 'Diagrams', 'engines + icons'],
-  chk: [720, 139, 200, 62, 'check_deck.sh', 'every slide'],
-  html: [980, 60, 172, 62, 'deck.html', 'one file'],
+  chk: [720, 139, 200, 62, 'check_deck.sh', 'every step'],
+  html: [980, 60, 172, 62, 'deck.html', 'shared by link'],
   pdf: [980, 218, 172, 62, 'deck.pdf', 'page per slide']
 }, ['you>ask', 'ask>rec', 'ask>eng', 'rec>chk', 'eng>chk', 'chk>html', 'chk>pdf'], [
   { k: 'Ask', on: 'you ask', f: 'you>ask', m: 'You say who the deck is for and <b>the one thing they should do after it</b>.' },
   { k: 'Intake', on: 'you ask rec eng', e: 'you>ask', f: 'ask>rec ask>eng', hi: 'ask', m: 'Claude asks the rest: live or <b>read alone</b>, language, how much internal detail.' },
-  { k: 'Check', on: 'you ask rec eng chk', e: 'you>ask ask>rec ask>eng', f: 'rec>chk eng>chk', warn: 'chk', m: 'A script screenshots <b>the last step of every slide</b>; overlaps get fixed before anyone sees them.' },
-  { k: 'Ship', on: '*', e: 'you>ask ask>rec ask>eng rec>chk eng>chk', f: 'chk>html chk>pdf', ok: 'html pdf', m: 'One HTML file to share by link, and <b>a PDF</b> for people who cannot open it.' }
+  { k: 'Check', on: 'you ask rec eng chk', e: 'you>ask ask>rec ask>eng', f: 'rec>chk eng>chk', warn: 'chk', m: 'A script captures <b>every step of every slide</b>.<br>Overlaps get fixed before anyone sees them.' },
+  { k: 'Ship', on: '*', e: 'you>ask ask>rec ask>eng rec>chk eng>chk', f: 'chk>html chk>pdf', ok: 'html pdf', m: 'One HTML file to share by link, and <b>a PDF</b> for people who cannot open it.' },
+  { k: 'Where it breaks', on: '*', e: 'you>ask ask>rec ask>eng chk>pdf', fb: 'rec>chk eng>chk chk>html', bad: 'rec chk html', dim: 'pdf', m: 'A claim nobody checked, a step nobody looked at, a page <b>more people can open than you think</b>.<br>The next slide shows the rules for them.' }
 ]);
+R.rules = (() => {
+  const N = ['An id on its own', 'A claim about access', 'Two thoughts in one line', 'A page you think is private', 'A reused class name'];
+  const D = [
+    ['<b>TICKET-123</b><span>overdue</span>', '<b>Alert on lost log lines</b><span>TICKET-123, overdue, no owner</span>',
+      'Plain words come first, then <b>the id with its status and owner</b>.<br>Nobody has to open the tracker to follow the slide.'],
+    ['<b>Only the platform team can merge</b><span>taken from the design</span>', '<b>Planned: only the platform team merges</b><span>Today developers can merge too, checked in the live settings</span>',
+      'A statement about access is <b>read from the live system</b> before it goes on a slide.<br>If it is only the plan, the slide says so.'],
+    ['<span>The queue filled up at 02:10; the alert fired forty minutes later, and by then two partners had called.</span>', '<span>The queue filled up at 02:10.</span><span><b>The alert fired 40 minutes later.</b></span><span>By then two partners had called.</span>',
+      'Each thought <b>starts on a new line</b>.<br>The audience reads it at a glance and goes back to the speaker.'],
+    ['<b>Created private</b><span>so update it and move on</span>', '<b>Sharing: anyone with the link</b><span>Say what the page shows, then update it</span>',
+      'Its owner may have shared the page since, so <b>who can open it is read before every update</b>.<br>Internal names on it are listed first.'],
+    ['<div class="dm-clash"><span>"orderId": "keyword"</span><span>"userId": "keyword"</span></div><span>.g also belongs to the graph engine</span>', '<div class="dm-mono"><span>"orderId": "keyword"</span><span>"userId": "keyword"</span></div><span>.dm-code, a prefix of its own</span>',
+      'A class name the engines already use <b>breaks the layout without an error</b>.<br>Custom classes get a prefix of their own.']];
+  return k => {
+    $('#rules-box').innerHTML = '<div class="dm-names">' + N.map((n, i) => `<div class="${i === k ? 'dm-now' : i < k ? 'dm-past' : ''}"><i>${i + 1}</i>${n}</div>`).join('') + '</div>' +
+      `<div class="dm-card dm-before"><em>First draft</em>${D[k][0]}</div><div class="dm-arrow">→</div><div class="dm-card dm-after"><em>After the rule</em>${D[k][1]}</div>`;
+    narrate('rules', N[k], D[k][2]);
+  };
+})();
+R.kinds = (() => {
+  const T = [
+    ['Review', 'look back at a month', ['Question, answer, agenda', 'Map with the breaks', 'What happened', 'Numbers against last period', 'Decisions with owners']],
+    ['Design', 'agree a new process', ['Today, on one real change', 'The target', 'One request through it', 'Who may do what', 'Left out, plan, actions']],
+    ['Agreement', 'sign off a list or a rule', ['Where it sits', 'How it decides', 'Exceptions so far', 'Fresh data', 'State by owner, actions']]];
+  const S = [
+    ['First two slides', 'Every deck opens with <b>the question and a map of the system</b>.<br>After that each kind of meeting has its own order.'],
+    ['Review', 'Someone who joins cold needs <b>the map before the numbers</b>.<br>Each break on the map gets its own slide.'],
+    ['Design', 'It follows one real change through the old way and the new way.<br>The slides mark <b>what is only designed and what already works</b>.'],
+    ['Agreement', 'Real requests show the rule at work: one passes, others fail.<br><b>Every status in the source list</b> is on the slide.']];
+  return k => {
+    $('#kinds-box').innerHTML = T.map(([n, w, c], i) => `<div class="dm-row ${k === 0 || i === k - 1 ? '' : 'dm-off'}"><div class="dm-kind"><b>${n}</b><span>${w}</span></div>` +
+      c.map((x, j) => `<div class="dm-chip ${i === k - 1 ? 'dm-hot' : ''}">${x}</div>`).join('') + '</div>').join('');
+    narrate('kinds', S[k][0], S[k][1]);
+  };
+})();
 R.term = termSlide('term', [
   { k: 'Icons', lines: [["cm", "$ python3 -I icons.py aws-icons/ lambda='\u2026/Arch_AWS-Lambda_48.svg' s3='\u2026/Arch_Amazon-Simple-Storage-Service_48.svg'"], ["", "const ICONS = {\"lambda\": \"data:image/svg+xml;base64,PD94bWwg\u2026\", \"s3\": \"data:image/svg+xml;base64,PD94bWwg\u2026\"};"]],
-    m: '<code>icons.py</code> turns the official AWS icon files into <b>one map inlined in the deck</b>, and refuses SVGs with scripts.' },
-  { k: 'Check', clear: true, lines: [["cm", "$ bash check_deck.sh docs/index.html out/"], ["", "s1: 1/10 -> out/s1.png"], ["hit", "s2: 2/10 \u00b7 step 4/4 -> out/s2.png"], ["", "s3: 3/10 \u00b7 step 3/3 -> out/s3.png"], ["", "s4: 4/10 \u00b7 step 4/4 -> out/s4.png"], ["", "s5: 5/10 \u00b7 step 4/4 -> out/s5.png"], ["", "s6: 6/10 \u00b7 step 3/3 -> out/s6.png"], ["", "s7: 7/10 \u00b7 step 3/3 -> out/s7.png"], ["", "s8: 8/10 \u00b7 step 2/2 -> out/s8.png"], ["", "s9: 9/10 \u00b7 step 2/2 -> out/s9.png"], ["", "s10: 10/10 \u00b7 step 4/4 -> out/s10.png"], ["ok", "pdf: out/deck.pdf"]],
-    m: '<code>check_deck.sh</code> takes <b>a screenshot of the last step of every slide</b> and prints the PDF.' },
+    m: '<code>icons.py</code> turns the official AWS icon files into <b>one map inlined in the deck</b>.<br>It refuses SVGs with scripts.' },
+  { k: 'Last steps', clear: true, lines: [["cm", "$ bash check_deck.sh docs/index.html out/"], ["", "s1: 1/12 -> out/s1.png"], ["hit", "s2: 2/12 \u00b7 step 5/5 -> out/s2.png"], ["", "s3: 3/12 \u00b7 step 5/5 -> out/s3.png"], ["", "s4: 4/12 \u00b7 step 4/4 -> out/s4.png"], ["", "s5: 5/12 \u00b7 step 4/4 -> out/s5.png"], ["", "s6: 6/12 \u00b7 step 4/4 -> out/s6.png"], ["gr", "\u2026 6 more slides"], ["ok", "pdf: out/deck.pdf"]],
+    m: '<code>check_deck.sh</code> captures <b>the last step of every slide</b> and prints the PDF.' },
   { k: 'Counter', hl: true, lines: [],
-    m: 'The counter is read from the page, so <b>"step 4/4" proves the screenshot shows the last step</b>.' }
+    m: 'The counter is read from the page.<br>So <b>"step 5/5" proves the screenshot shows the last step</b>.' },
+  { k: 'Every step', clear: true, lines: [["cm", "$ bash check_deck.sh docs/index.html out/ all"], ["gr", "\u2026 the lines above, then one per step"], ["", "CHECK #s1: ok"], ["", "CHECK #s2: ok"], ["", "CHECK #s2-2: ok"], ["", "CHECK #s2-3: ok"], ["", "CHECK #s2-4: ok"], ["", "CHECK #s2-5: ok"], ["gr", "\u2026 34 more steps, 0 of 40 with something to look at"]],
+    m: 'With <code>all</code> it captures <b>every step</b> and lists text that leaves its box or is under 15px.<br>Overlaps often sit in the middle steps.' }
 ]);
 R.ctl = k => narrate('ctl', ['On screen', 'Elsewhere'][k], [
   'Keyboard, click and swipe, <b>notes for reading alone</b>, full screen.',
-  'For paper and calm screens: <b>a PDF</b>, reduced motion, and nothing to install.'][k]);
-R.close = k => narrate('close', ['Close', 'Install', 'Ask', 'Check'][k], [
-  'Three neutral actions, <b>one per step</b>.',
+  'For paper there is <b>a PDF</b>, for calm screens reduced motion.<br>There is nothing to install.'][k]);
+R.close = k => narrate('close', ['Install', 'Ask', 'Check'][k], [
   'One command in Claude Code, <b>no hooks, servers or network calls</b>.',
   'The intake questions keep the deck <b>to one goal</b>.',
-  'Screenshots plus the DOM counter are <b>the truth about every slide</b>.'][k]);
+  'Two checks before the link goes out: <b>every step, and who can open it</b>.'][k]);
 
 /* ---------- navigation ---------- */
 const slides = [...document.querySelectorAll('.slide')];
+/* source footer: data-src on a section adds the source line and the slide number */
+slides.forEach((el, i) => {
+  if (!el.dataset.src) return;
+  const f = document.createElement('div'); f.className = 'foot'; f.innerHTML = '<span></span><span></span>';
+  f.firstChild.textContent = el.dataset.src; f.lastChild.textContent = i + 1; el.appendChild(f);
+});
 let s = 0, k = 0;
 function render() {
   slides.forEach((el, i) => el.classList.toggle('on', i === s));

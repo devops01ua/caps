@@ -1,0 +1,22 @@
+/* demo-only classes, all with the prefix dm- so they never meet the engines' names */
+.dm-agenda{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px;width:600px}
+.dm-agenda div{border:2px solid var(--line);border-radius:12px;background:var(--surface);padding:10px 13px}
+.dm-agenda i{display:block;font:700 18px var(--f-body);color:var(--accent)} .dm-agenda b{display:block;font:600 16px/1.25 var(--f-body);margin-top:3px} .dm-agenda span{display:block;font:15px/1.3 var(--f-body);color:var(--muted);margin-top:4px}
+.dm-names{position:absolute;left:0;top:0;width:290px;display:grid;gap:10px}
+.dm-names div{height:59px;display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:12px;background:var(--surface);padding:0 14px;font:600 16px/1.2 var(--f-body);color:var(--muted)}
+.dm-names i{font:700 20px var(--f-body);color:var(--accent)} .dm-names .dm-now{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)} .dm-names .dm-past{border-color:var(--ok);color:var(--ink)}
+.dm-card{position:absolute;top:0;width:388px;height:335px;border:2px solid;border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;justify-content:center;gap:12px;animation:dm-in .45s both}
+.dm-card em{position:absolute;left:22px;top:16px;font:600 16px var(--f-body)} .dm-card b{font:700 24px/1.25 var(--f-body)} .dm-card span{font:19px/1.45 var(--f-body);color:var(--ink)} .dm-card span b{font:inherit;font-weight:700}
+.dm-before{left:322px;border-color:var(--bad);background:var(--bad-soft)} .dm-before em{color:var(--bad)}
+.dm-after{left:764px;border-color:var(--ok);background:var(--ok-soft);animation-delay:.25s} .dm-after em{color:var(--ok)}
+.dm-arrow{position:absolute;left:710px;top:0;width:54px;height:335px;display:grid;place-items:center;font:700 30px var(--f-body);color:var(--muted)}
+.dm-clash,.dm-mono{background:#0f1726;border-radius:10px;padding:12px 14px;height:76px;position:relative} .dm-clash span,.dm-mono span{font:16px/1.6 var(--f-mono);color:#dbe4f2;display:block;white-space:nowrap} .dm-clash span{position:absolute;left:14px;top:24px}
+.dm-row{display:grid;grid-template-columns:210px repeat(5,1fr);gap:12px;height:104px;margin-bottom:14px;transition:opacity .4s} .dm-off{opacity:.3}
+.dm-kind{align-self:center} .dm-kind b{display:block;font:700 22px var(--f-body)} .dm-kind span{font:16px/1.3 var(--f-body);color:var(--muted)}
+.dm-chip{border:2px solid var(--line);border-radius:12px;background:var(--surface);display:flex;align-items:center;padding:8px 12px;font:600 16px/1.3 var(--f-body)} .dm-hot{border-color:var(--accent);background:var(--accent-soft)}
+@keyframes dm-in{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.dm-card{animation:none}}
+@media print{.dm-card{animation:none!important}}
+/* nothing on the stage under 15px */
+.grp{font-size:15px} .ask code,.narr .t code{font-size:15px}
+#stage .cta code{font-size:15px;letter-spacing:-.02em} .slide[data-id="title"] .cta{width:640px}
