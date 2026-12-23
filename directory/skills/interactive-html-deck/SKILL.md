@@ -89,6 +89,14 @@ Someone who joins cold must know after two slides what the meeting is about and 
   5. One slide per break point, as a diagram.
   6. What was done, and what is overdue.
   7. The decisions, each with a due date and an owner, or with the question who takes it.
+- **Design decks** (a proposed system or process that has to be agreed):
+  1. How it works today and what hurts, on one real change followed from start to finish.
+  2. The target, as the same diagram with the moved parts marked.
+  3. One request through the new flow, with the checks that stop a bad one.
+  4. Who may do what: propose, approve, apply.
+  5. What the first version leaves out, and in which order it can be added.
+  6. The plan, with what has to be in place before each step.
+  7. Action items. Mark on the slide what is only designed and what already works.
 - **Agreement decks** (a list, a rule or a rollout the room must sign off):
   1. Where the thing sits and what it does, as a diagram.
   2. How it decides, on real requests: one that passes, ones that fail and why.
@@ -158,6 +166,7 @@ Steps:
 - **One thought per line:** in the narration strip and in cards, each sentence starts on its own line. Two thoughts in one run of text read as one long sentence from the back of the room.
 - **Values stay whole:** a number, a date or a series such as 3, 3, 5 must not wrap in the middle. Put a series into a small grid, with dates in one row and values under them.
 - **Claims:** check every "longest", "most" and "first" against the whole table it comes from, and every count on a slide against the report.
+- **Access and settings:** a statement about the current state ("only the platform team can merge", "the page is private") is checked in the live system before it goes on a slide. If it is only the plan, the slide says so.
 - **Real names:** any setting, field, command or input the audience must use is copied from its current source (the code on the main branch, the form, the API spec), not from memory or an older deck. A name that is almost right sends people to search for something that does not exist.
 
 ## Look
@@ -190,7 +199,7 @@ For a recorded deck: keyboard only, a hidden cursor, no click targets, and the b
 
 ## Ship
 0. **Before the first publish, check:** one bold key phrase per step; icons and logos on every service and vendor box; every slide passes "does this audience need it?"; the last slide is action items; the plain-language pass is done.
-1. **Build from parts** once the deck has more than a few slides: base styles, custom styles, slide markup, engines, icons, renderers and navigation as separate pieces joined into one HTML file. Syntax-check the joined script before looking at slides. Do not reuse a class name that a base style already greys out.
+1. **Build from parts** once the deck has more than a few slides: base styles, custom styles, slide markup, engines, icons, renderers and navigation as separate pieces joined into one HTML file. Syntax-check the joined script before looking at slides. Give custom classes a prefix of your own, so that they never clash with the short class names of the engines: a clash breaks the layout without an error.
 2. **Back up first.** Before big edits, keep a copy of the file named after the version and the change.
 3. **Check every slide.** Open every step of each slide in a browser, or capture it with a headless browser at a 1320 by 780 window after the transitions finish, and look at every capture. Read the step counter from the page itself: a headless capture can show the step before the one asked for. Look for:
    - the title over the scenario line;
@@ -199,7 +208,7 @@ For a recorded deck: keyboard only, a hidden cursor, no click targets, and the b
    - edges through boxes;
    - truncated scenario lines.
 4. **PDF for people who cannot open HTML:** print from the browser in print mode. Each slide is one page at its last step; notes are not printed. Anything an engine draws on the next animation frame needs a print rule that shows it at once.
-5. **Publish** the single HTML file wherever the audience reads it. For a page that is already shared, every update is visible at once: say so before editing, and list what changed.
+5. **Publish** the single HTML file wherever the audience reads it. Read who can open the page before every update, also when you created it private: its owner may have shared it since. For a page that is already shared, every update is visible at once: say so before editing, name the internal details it shows (networks, roles, people), and list what changed.
 6. **Links.** After inserting a slide, say that the slide links have shifted.
 
 ## Common mistakes
@@ -231,3 +240,5 @@ For a recorded deck: keyboard only, a hidden cursor, no click targets, and the b
 | First slides full of numbers and unknown names | Question, short answer, agenda; then a map of the system |
 | Only the last step of a slide was checked | Check every step; overlaps often sit in the middle ones |
 | Demo in a separate page | Interactive demo slides inside the same deck |
+| "Only we can approve" taken from the design | Check the live setting, or write that it is planned |
+| A deck created private assumed to be still private | Read its sharing state before every update |
