@@ -1,7 +1,7 @@
 {
   "name": "interactive-html-deck-lite",
   "displayName": "Interactive HTML Deck Lite",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "A skill for presentations that explain how a system works, as one self-contained HTML file. Other HTML deck skills style the slides and fade elements in; here each step redraws the diagram, so a request travels through services, a server is replaced while its workloads move, ranked lists merge and a terminal replays real output, and stepping back works as well as forward. Speaker notes open by default when the deck is read alone; it prints to PDF and works with touch. This lite version is the method as text; the full plugin adds a template, an example deck and the icon and slide-check scripts.",
   "author": {
     "name": "devops01ua"

@@ -15,6 +15,7 @@ Ask, or restate and confirm, these things:
 - who the audience is (developers, team lead, management, a customer, a vendor, video viewers);
 - the one goal of the deck, and what the audience should do after it;
 - whether it is presented live, recorded, or **read alone**;
+- the length of the meeting, and how much of it is kept for decisions;
 - the language;
 - how much internal detail it may show (hostnames, account ids, ticket keys), and whether it will be shared by link.
 
@@ -44,7 +45,8 @@ Each slide has these parts, in this order:
 3. **Scenario line:** one line under the title, always visible. It says what is happening.
 4. **Stage:** an animated diagram or one picture. Never a bullet list.
 5. **Narration strip:** the step label on the left, 1-2 sentences on the right. It changes with every step.
-6. **Notes:** detail and sources live here, not on the slide.
+6. **Notes:** detail lives here, not on the slide.
+7. **Source footer:** a small line at the bottom with where the numbers come from and the date, and the slide number on the right, so people can say "go back to 7".
 
 Layout that fits:
 
@@ -54,8 +56,16 @@ Layout that fits:
 | scenario line | top 154px |
 | stage | top 210px, 1152 by 340 |
 | narration strip | top 562px |
+| source footer | bottom 18px |
 
-**Title slide:** the title, one sentence under it, then up to six short chips (two or three words each) for what the deck covers, and at most one call-to-action card (a link or a date). Never a paragraph that lists things: if the sentence has a comma-separated list, the list goes into chips. Everything on the left stays inside its column; the right half holds one small diagram or the main logo.
+**Title slide of a demo or a talk** (for a meeting, see the next section): the title, one sentence under it, then up to six short chips (two or three words each) for what the deck covers, and at most one call-to-action card (a link or a date). Never a paragraph that lists things: if the sentence has a comma-separated list, the list goes into chips. Everything on the left stays inside its column; the right half holds one small diagram or the main logo.
+
+## The first two slides
+Someone who joins cold must know after two slides what the meeting is about and how to read the rest.
+1. **Slide 1** has the name of the meeting and the period, the question the meeting answers, the short answer, and the contents with minutes per part. The minutes add up to the meeting length. If the answer is a count, draw it: ten squares, six red and four green, read faster than a sentence.
+2. **Slide 2** is a map of how the thing is supposed to work, then the same map with the places where it broke. Each break gets its own slide later.
+3. **Terms:** the scenario line defines a word the first time the deck depends on it ("Event: a problem that reached users, partners or internal services").
+4. **Numbers come after the map**, as a table with the previous period, this period and what the change means. A wall of number tiles at the start tells a newcomer nothing.
 
 ## Story order
 - **Problem decks:**
@@ -71,6 +81,14 @@ Layout that fits:
   5. The problem found on the way.
   6. The result before and after.
   7. "Thanks to what" as 3-4 cards.
+- **Review decks** (a monthly or quarterly review of incidents, cost, quality):
+  1. The question, the short answer and the agenda.
+  2. The map with the break points.
+  3. What happened: every event in plain words, grouped by the finding (who noticed it first, which part failed), not only by date.
+  4. The numbers against the previous period.
+  5. One slide per break point, as a diagram.
+  6. What was done, and what is overdue.
+  7. The decisions, each with a due date and an owner, or with the question who takes it.
 - **Agreement decks** (a list, a rule or a rollout the room must sign off):
   1. Where the thing sits and what it does, as a diagram.
   2. How it decides, on real requests: one that passes, ones that fail and why.
@@ -136,6 +154,10 @@ Steps:
 - **Bold:** the main thought should be visible at a glance. Bold one key phrase in every narration step and every card text, plus titles, tiles and card headings. One phrase per step, not whole sentences, and style the bold inline so it does not pick up block or accent styles.
 - **Terms:** in a non-English deck, keep technical terms in English and explain each once. Use short dashes, not long ones.
 - **Enumerations as lists:** never run three or more items together in one line. Write them as a list: numbered when order or steps matter, bullets otherwise. This holds on slides, in cards and in the notes. A narration sentence may still name two items in prose. Settings in a card go in a monospace key-value list.
+- **Ids never stand alone:** a ticket, alert or incident number comes after a few plain words that say what it is, with the status, owner or due date when that matters: "alert on lost log lines, TICKET-123, no owner". The audience should understand the slide without opening the tracker. The same holds in the notes.
+- **One thought per line:** in the narration strip and in cards, each sentence starts on its own line. Two thoughts in one run of text read as one long sentence from the back of the room.
+- **Values stay whole:** a number, a date or a series such as 3, 3, 5 must not wrap in the middle. Put a series into a small grid, with dates in one row and values under them.
+- **Claims:** check every "longest", "most" and "first" against the whole table it comes from, and every count on a slide against the report.
 - **Real names:** any setting, field, command or input the audience must use is copied from its current source (the code on the main branch, the form, the API spec), not from memory or an older deck. A name that is almost right sends people to search for something that does not exist.
 
 ## Look
@@ -170,7 +192,7 @@ For a recorded deck: keyboard only, a hidden cursor, no click targets, and the b
 0. **Before the first publish, check:** one bold key phrase per step; icons and logos on every service and vendor box; every slide passes "does this audience need it?"; the last slide is action items; the plain-language pass is done.
 1. **Build from parts** once the deck has more than a few slides: base styles, custom styles, slide markup, engines, icons, renderers and navigation as separate pieces joined into one HTML file. Syntax-check the joined script before looking at slides. Do not reuse a class name that a base style already greys out.
 2. **Back up first.** Before big edits, keep a copy of the file named after the version and the change.
-3. **Check every slide.** Open each slide at its last step in a browser, or capture it with a headless browser at a 1320 by 780 window after the transitions finish, and look at every capture. Read the step counter from the page itself: a headless capture can show the step before the one asked for. Look for:
+3. **Check every slide.** Open every step of each slide in a browser, or capture it with a headless browser at a 1320 by 780 window after the transitions finish, and look at every capture. Read the step counter from the page itself: a headless capture can show the step before the one asked for. Look for:
    - the title over the scenario line;
    - text past the narration strip;
    - labels on top of each other;
@@ -205,4 +227,7 @@ For a recorded deck: keyboard only, a hidden cursor, no click targets, and the b
 | A command or link split over two lines | Shrink to fit, or a full-width card |
 | Notes as one long paragraph | One thought per line, one bold phrase each |
 | Counter "wrong" in a capture | Read the counter from the page |
+| A ticket number with no explanation | Plain words first, then the id and its status |
+| First slides full of numbers and unknown names | Question, short answer, agenda; then a map of the system |
+| Only the last step of a slide was checked | Check every step; overlaps often sit in the middle ones |
 | Demo in a separate page | Interactive demo slides inside the same deck |

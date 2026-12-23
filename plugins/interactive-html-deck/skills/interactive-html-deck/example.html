@@ -50,6 +50,7 @@ code{font-family:var(--f-mono);font-size:.88em;background:var(--surface-2);paddi
 .narr .t{font-size:20px;line-height:1.45;transition:opacity .2s}
 .narr .t.fade{opacity:0}
 .src{position:absolute;left:64px;bottom:22px;font:15px var(--f-mono);color:var(--muted)}
+.foot{position:absolute;left:64px;right:64px;bottom:18px;display:flex;justify-content:space-between;font:15px var(--f-body);color:var(--muted)}
 
 /* graph engine */
 .g{position:absolute}
@@ -197,8 +198,8 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
 <!-- 1 -->
 <section class="slide" data-steps="1" data-id="title">
   <div class="eyebrow" style="margin-top:28px">Example deck · hybrid search</div>
-  <h1 style="margin-top:22px;max-width:600px">How hybrid search finds a page</h1>
-  <p class="sub">A short demo of <b>the engines in this skill</b> on one example: how hybrid search finds a page.</p>
+  <h1 style="margin-top:22px;max-width:600px">How does hybrid search find a page?</h1>
+  <p class="sub">It searches <b>by words and by meaning</b>, then merges the two lists. Each slide shows one engine of this skill.</p>
   <div class="chips"><span>Graph</span><span>Map of meaning</span><span>Lists</span><span>Terminal</span><span>Bars</span></div>
   <div class="g" id="g-title" style="left:690px;top:170px;width:530px;height:400px"></div>
   <p style="position:absolute;left:64px;bottom:44px;font:15px var(--f-mono);color:var(--muted)">→ / click / swipe: next step · ← back · N: notes · F: full screen</p>
@@ -206,7 +207,7 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
 </section>
 
 <!-- 2 -->
-<section class="slide" data-steps="3" data-id="built">
+<section class="slide" data-steps="3" data-id="built" data-src="Source: illustrative example">
   <div class="eyebrow">Graph engine · 1 of 5</div>
   <h2>A document is indexed twice: once by its words, once by its meaning</h2>
   <div class="uc"><b>Scenario.</b> Someone saves a new page. A minute later both indexes know about it.</div>
@@ -216,7 +217,7 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
 </section>
 
 <!-- 3 -->
-<section class="slide" data-steps="3" data-id="meaning">
+<section class="slide" data-steps="3" data-id="meaning" data-src="Source: illustrative example">
   <div class="eyebrow">MeaningMap engine · 2 of 5</div>
   <h2>Pages about the same topic sit close together, even when the words differ</h2>
   <div class="uc"><b>What an embedding is.</b> A model turns text into a list of numbers, a point on a "map of meaning".</div>
@@ -226,7 +227,7 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
 </section>
 
 <!-- 4 -->
-<section class="slide" data-steps="3" data-id="fuse">
+<section class="slide" data-steps="3" data-id="fuse" data-src="Source: illustrative example">
   <div class="eyebrow">Lists engine · 3 of 5</div>
   <h2>Two ranked lists merge: full keyword matches stay first, a vote orders the rest</h2>
   <div class="uc"><b>Scenario.</b> The query "network policy blocks egress" goes to both searches at once.</div>
@@ -236,7 +237,7 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
 </section>
 
 <!-- 5 -->
-<section class="slide" data-steps="3" data-id="term">
+<section class="slide" data-steps="3" data-id="term" data-src="Source: made-up output for the demo">
   <div class="eyebrow">Terminal engine · 4 of 5</div>
   <h2>The same query from the command line: one flag moves the outage report up</h2>
   <div class="uc"><b>Scenario.</b> An engineer checks the search from a terminal before trusting it in a chat tool.</div>
@@ -246,7 +247,7 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
 </section>
 
 <!-- 6 -->
-<section class="slide" data-steps="2" data-id="result">
+<section class="slide" data-steps="2" data-id="result" data-src="Source: illustrative numbers">
   <div class="eyebrow">Bars · 5 of 5</div>
   <h2>Before and after on the same set of queries</h2>
   <div id="res-rows" style="position:absolute;left:64px;right:64px;top:172px"></div>
@@ -419,7 +420,7 @@ R.built = graphSlide('built', {
 }, ['doc>job', 'job>kw', 'job>emb', 'emb>vec~h', 'cli>kw', 'cli>vec~v'], [
   { k: 'Index', on: 'doc job kw emb vec', f: 'doc>job job>kw job>emb emb>vec~h', m: 'A sync job picks up <b>only the changed page</b> and sends it to both indexes: words to the keyword index, meaning through the embedding model to the vector index.' },
   { k: 'Search', on: '*', e: 'doc>job job>kw job>emb emb>vec~h', f: 'cli>kw cli>vec~v', m: 'A search asks <b>both indexes at the same time</b>.' },
-  { k: 'Done', on: '*', ok: 'kw vec', e: '*', m: 'Both indexes are current. <b>Green marks the parts that answer the query</b>.' }
+  { k: 'Done', on: '*', ok: 'kw vec', e: '*', m: 'Both indexes are current.<br><b>Green marks the parts that answer the query</b>.' }
 ]);
 
 R.meaning = mapSlide('meaning', [
@@ -434,7 +435,7 @@ R.meaning = mapSlide('meaning', [
   a1: [560, 260, 'no data'], a2: [650, 290, 'heartbeat'],
   q: [576, 20, 'query: "NetworkPolicy blocks egress"', 'q']
 }, [
-  { k: 'The map', on: 'inc dec np v1 v2 n1 n2 a1 a2', m: 'Every page is a point. <b>Pages on the same topic sit close together</b>, even when they use different words.' },
+  { k: 'The map', on: 'inc dec np v1 v2 n1 n2 a1 a2', m: 'Every page is a point.<br><b>Pages on the same topic sit close together</b>, even when they use different words.' },
   { k: 'Query', on: '*', cls: { q: 'q' }, at: { q: [345, 150] }, m: 'The query becomes a point too, and lands <b>next to the networking pages</b>.' },
   { k: 'Nearest', on: '*', cls: { q: 'q', inc: 'ok', dec: 'ok', np: 'ok' }, at: { q: [345, 150] }, lines: [['q', 'inc', 'ok'], ['q', 'dec', 'ok'], ['q', 'np', 'ok']], m: 'The search returns the nearest points, including <b>the outage report</b> that spells it "network policy".' }
 ]);
@@ -514,6 +515,12 @@ document.fonts.ready.then(() => fitText(stage));
 
 /* ---------- navigation ---------- */
 const slides = [...document.querySelectorAll('.slide')];
+/* source footer: data-src on a section adds the source line and the slide number */
+slides.forEach((el, i) => {
+  if (!el.dataset.src) return;
+  const f = document.createElement('div'); f.className = 'foot'; f.innerHTML = '<span></span><span></span>';
+  f.firstChild.textContent = el.dataset.src; f.lastChild.textContent = i + 1; el.appendChild(f);
+});
 let s = 0, k = 0;
 function render() {
   slides.forEach((el, i) => el.classList.toggle('on', i === s));

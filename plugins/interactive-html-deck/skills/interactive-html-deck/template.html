@@ -52,6 +52,7 @@ a,.notes code{white-space:nowrap}
 .narr .k{font:600 16px var(--f-body);color:var(--accent);padding-top:3px}
 .narr .t{font-size:20px;line-height:1.45;transition:opacity .2s}
 .narr .t.fade{opacity:0}
+.foot{position:absolute;left:64px;right:64px;bottom:18px;display:flex;justify-content:space-between;font:15px var(--f-body);color:var(--muted)}
 
 /* sim: boxes with slots, items move between them */
 .box{position:absolute;top:0;border:2.5px solid var(--line);border-radius:16px;background:var(--surface);transition:left .7s cubic-bezier(.3,.7,.2,1),opacity .6s,border-color .4s}
@@ -87,14 +88,15 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smooth
 <div class="viewport" id="vp"><div class="stage" id="stage">
 
 <section class="slide" data-steps="1" data-id="title">
-  <div class="eyebrow" style="margin-top:28px">Topic · audience</div>
-  <h1 style="margin-top:22px;max-width:760px">The main point of the deck in one sentence</h1>
-  <p class="big" style="margin-top:28px;max-width:640px">What changes and what we need from you.</p>
+  <div class="eyebrow" style="margin-top:28px">Name of the meeting · period</div>
+  <h1 style="margin-top:22px;max-width:760px">The question this meeting answers?</h1>
+  <p class="big" style="margin-top:28px;max-width:640px">The short answer in one sentence.</p>
+  <ol class="big" style="margin-top:24px;max-width:640px;padding-left:1.2em"><li>What happened, 10 min</li><li>Why, 10 min</li><li>Decisions, 10 min</li></ol>
   <p style="position:absolute;left:64px;bottom:44px;font:15px var(--f-mono);color:var(--muted)">→ next step · ← back · N notes · F full screen</p>
-  <aside>Speaker notes: detail that does not fit on the slide.</aside>
+  <aside><p>Speaker notes: <b>detail that does not fit on the slide</b>.</p></aside>
 </section>
 
-<section class="slide" data-steps="3" data-id="demo">
+<section class="slide" data-steps="3" data-id="demo" data-src="Source: system, date">
   <div class="eyebrow">Problem · 1 of 3</div>
   <h2>One message per slide</h2>
   <div class="uc"><b>Scenario.</b> One line: what is happening on this slide.</div>
@@ -185,6 +187,12 @@ document.fonts.ready.then(() => fitText(stage));
 
 /* navigation: renderer R[id](k) rebuilds the whole state for step k */
 const slides = [...document.querySelectorAll('.slide')];
+/* source footer: data-src on a section adds the source line and the slide number */
+slides.forEach((el, i) => {
+  if (!el.dataset.src) return;
+  const f = document.createElement('div'); f.className = 'foot'; f.innerHTML = '<span></span><span></span>';
+  f.firstChild.textContent = el.dataset.src; f.lastChild.textContent = i + 1; el.appendChild(f);
+});
 let s = 0, k = 0;
 function render() {
   slides.forEach((el, i) => el.classList.toggle('on', i === s));

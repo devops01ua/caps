@@ -21,7 +21,7 @@ Most HTML deck skills (frontend-slides, html-slides and others) make styled slid
 | Speaker notes | On N, and open by default for a deck read alone | Only in the PPTX export, if any |
 | Check | `check_deck.sh` screenshots every slide in headless Chrome and prints the step counters | Manual |
 | Look | One light theme with a 15px floor, built for projectors and screen shares | Several presets, often dark |
-| Story | Recipes for problem, "explain in simple words" and agreement decks | Layout rules only |
+| Story | Recipes for problem, "explain in simple words", review and agreement decks | Layout rules only |
 
 ### Why that matters, point by point
 
@@ -66,7 +66,7 @@ One light theme, no text below 15px on the stage, high contrast, one bold key ph
 
 #### Intake questions and story recipes
 
-Before writing slides the skill asks who the audience is, what they should do after the deck, whether it is presented live or read alone, and how much internal detail it may show. Then it follows recipes for three kinds of decks: a problem that needs a decision, an "explain it in simple words" piece, and an agreement deck that ends with action items. Every figure needs a source and a date in the notes, and an estimate is labelled as one.
+Before writing slides the skill asks who the audience is, what they should do after the deck, whether it is presented live or read alone, and how much internal detail it may show. Then it follows recipes for four kinds of decks: a problem that needs a decision, an "explain it in simple words" piece, a monthly or quarterly review, and an agreement deck that ends with action items. The first two slides are for someone who joins cold: the question, the short answer and the agenda, then a map of the system. A ticket or alert number always follows a few words that say what it is. Every figure needs a source and a date in the notes, and an estimate is labelled as one.
 
 #### One file that works anywhere
 
@@ -94,7 +94,7 @@ A skill-only version without the two scripts, `interactive-html-deck-lite`, is i
 | `template.html` | Stage, controls and the Sim engine (objects in boxes) |
 | `example.html` | A 6-slide English example with the Graph, MeaningMap, Lists, Terminal and bar engines; all numbers and output are illustrative |
 | `icons.py` | Builds a `const ICONS = {...}` map from icon files you download yourself: AWS, Azure or Google Cloud architecture icons, Kubernetes/CNCF icons, vendor logos, or a generic set such as Lucide |
-| `check_deck.sh` | Takes a headless Chrome screenshot of the last step of every slide, prints each step counter and prints the deck to `deck.pdf` |
+| `check_deck.sh` | Takes a headless Chrome screenshot of the last step of every slide (every step with `all`, plus a list of overflowing or small text), prints each step counter and prints the deck to `deck.pdf` |
 
 Open `example.html` in a browser to see it: arrow keys, click or swipe to step, N for notes, F for full screen, `#s3-2` in the URL to jump to slide 3, step 2. Ctrl+P prints one page per slide at its last step. With the system's reduced-motion setting on, steps change without movement.
 

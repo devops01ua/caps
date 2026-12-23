@@ -58,9 +58,9 @@ s = rep(s, "</style>", sim_css + """
 # ---------- title ----------
 s = rep(s, '<div class="eyebrow" style="margin-top:28px">Example deck · hybrid search</div>',
         '<div class="eyebrow" style="margin-top:28px">Claude Code skill · interactive-html-deck</div>')
-s = rep(s, '<h1 style="margin-top:22px;max-width:600px">How hybrid search finds a page</h1>',
+s = rep(s, '<h1 style="margin-top:22px;max-width:600px">How does hybrid search find a page?</h1>',
         '<h1 style="margin-top:22px;max-width:600px">Decks that move, in one HTML file</h1>')
-s = rep(s, '<p class="sub">A short demo of <b>the engines in this skill</b> on one example: how hybrid search finds a page.</p>',
+s = rep(s, '<p class="sub">It searches <b>by words and by meaning</b>, then merges the two lists. Each slide shows one engine of this skill.</p>',
         '<p class="sub">Claude builds presentations that <b>show a process moving</b>, as one HTML file you share by link.</p>')
 s = rep(s, '<div class="chips"><span>Graph</span><span>Map of meaning</span><span>Lists</span><span>Terminal</span><span>Bars</span></div>',
         '<div class="chips"><span>Animated diagrams</span><span>Official cloud icons</span><span>Terminal replay</span><span>Speaker notes</span><span>Print to PDF</span><span>Every slide checked</span></div>')

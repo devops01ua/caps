@@ -9,7 +9,7 @@ A Claude Code skill for presentations that explain how a system works, built as 
 | Builds inside a slide | Each step draws a full state; back and forward both work | Elements fade in once when the slide opens |
 | Animation | The process moves: packets along edges, workloads between servers, rows between ranked lists, a terminal replay | Entrance effects on text and cards |
 | Speaker notes | One key away, and open by default for a deck read alone | Only in the PPTX export, if any |
-| Story | Intake questions and recipes for problem, "explain in simple words" and agreement decks | Layout rules only |
+| Story | Intake questions and recipes for problem, "explain in simple words", review and agreement decks | Layout rules only |
 
 Why this matters:
 
